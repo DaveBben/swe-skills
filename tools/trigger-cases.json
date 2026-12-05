@@ -1,0 +1,2042 @@
+[
+ {
+  "prompt": "add a weekly email digest that sends the top videos from each channel",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I'd like vidtrack to keep a history of view counts so I can see how a video grew over its first week. Right now refresh just overwrites views.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "can we get slack alerts when one of the trackd channels posts something new",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add a `vidtrack export` command so I can pull the videos table into a spreadsheet.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "We should switch from SQLite to Postgres before more people start using this. Can you do that?",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Build a leaderboard of the fastest-growing channels.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "i want to be able to group chanels into lists like 'cooking' and 'tech' and filter by them",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Let's flesh out the digest idea in briefs/digest/brief.md so someone could actually build it.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add a stats command to the CLI.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Make the nightly refresh also pick up Shorts and keep them separate from normal uploads.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you add a way to remove a channel? Not sure if we should keep its old videos or drop them.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The top-videos ranking should use views gained in the last 24h, not total views. Change it.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I want a little dashboard I can leave open on a second monitor showing what's doing well today.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Import my YouTube subscriptions so I don't have to run add-channel 200 times.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Help me scope a 'compare two channels' feature before anyone writes code.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "We need to notice when a channel goes quiet, like no uploads for a month. Some kind of report.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add an HTTP API in front of the SQLite file so the marketing site can read from it.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "could vidtrack predict which videos are about to blow up? thinkng out loud but id love that",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "When I add a channel, backfill all its old videos, not just what the next refresh happens to find.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Write a brief for tracking comment counts alongside views.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Our API key keeps running out of quota partway through the nightly refresh. Let's support several keys and spread the channels across them.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Old videos are piling up in the db. Add some kind of retention so we're not keeping years of rows nobody looks at.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Make vidtrack multi-user. My teammates want their own channel lists.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add charts of views over time per channel.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Interview me about what the weekly digest should contain, I haven't thought it through.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Change what 'yesterday' means for top videos to the viewer's local day instead of UTC.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can we host this somewhere so I don't have to run the CLI from my laptop every morning?",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Let's add a monthly PDF report for each channel that I can send to the creators.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I want videos tagged with topics automatically from their titles.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add support for tracking playlists, not just channels.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before we build anything, plan out how the digest should handle channels that posted nothing that week.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Store channels by their YouTube channel id properly. Right now we key on the URL and the same channel shows up twice when someone pastes a different URL format.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Hey, product wants a 'rising stars' section: small channels (under 50k subs, say) whose latest videos are suddenly pulling way more views than usual. They'd look at it Monday mornings. I don't know if it's a CLI command, a page, or part of the digest. Can you build it?",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add a mode to the refresh that only pulls channels that uploaded recently, to save API calls.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I want a weekly summary posted to our Discord with the best videos.",
+  "expected": "alignment",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "thinking we should rip out the cron refresh and have youtube push us new uploads (pubsubhubbub) instead. if that's sane, let's do it",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "My manager asked for 'something that shows which of our partner channels are underperforming'. No more detail than that. Where do we start?",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Feature request from a user, copied verbatim: 'would be great if vidtrack could tell me the best time of day to post based on the channels I follow'. Let's make it happen.",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "ok so videos.views is just the latest number. I'd like to restructure the schema so we never lose a data point. work out the right shape and then do it",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Draft the requirements for a channel-health score. Nothing exists yet, not even a doc.",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "We're getting a second data source: TikTok. vidtrack should track those accounts too. Big change, I know.",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "pls add notifcations",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "As a creator-relations lead I'd like to see, every Monday, which of the channels we track beat their own average last week. Can vidtrack do this?",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "What would it take to search across all video titles from the CLI? Let's get it built.",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "I keep screenshotting the `list` output into slides for the Friday meeting. Can vidtrack just make the slide?",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "The rule for which channels the nightly refresh skips is a mess. Maybe skip dormant ones, maybe refresh big ones more often. Let's decide and change it.",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "new idea: let people star videos and get a ping when a starred video crosses 1M views",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Need an admin page to add and remove channels instead of the CLI.",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Could you sit with me and work out what the digest email should and shouldn't include? I'll answer questions.",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "We're thinking of selling this as a small SaaS for agencies. Before any code, what are we actually building?",
+  "expected": "alignment",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "How many quota units does one nightly refresh actually burn? Measure it against the real API, don't guess from the docs.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "does the uploads playlist include shorts? try it on a couple of our channels and tell me",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before we commit to anything for the digest, find out whether the YouTube API gives historical daily views for channels we don't own.",
+  "expected": null,
+  "held_out": false,
+  "source": "generated, relabelled: a docs lookup, not a spike"
+ },
+ {
+  "prompt": "What's actually in the videos table? I suspect duplicate rows and null published_at but I've never looked properly.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "If the web page reads the SQLite file while the nightly refresh is writing, does anything lock up? Try it with a copy of the db.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Quick spike: is SQLite fast enough for the top-videos query with a million videos in it?",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "videos.list takes up to 50 ids per call. Is 50 actually the fastest batch size or do we hit timeouts? Try a few sizes.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can the refresh get through 5,000 channels in under an hour? Fake the channels if you need to, I just want a number.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "What happens to the db if the API starts returning quotaExceeded halfway through a refresh? Some channels would have fresh numbers and some stale ones, I think, but I don't actually know. Simulate it against a throwaway copy of the SQLite file and tell me what state we're left in. Don't change refresh.py.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Mock up what the weekly digest email could look like so I can react to it. Doesn't need to be wired to anything.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "is the published_at from the api always UTC? check a few videos from channels in different countries",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Could we use the channel RSS feeds instead of the API to spot new uploads and save quota? See if it actually works.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Does `forHandle` on channels.list really resolve @handles to channel ids? Throw a few at it.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "How big will the SQLite file be after a year of nightly refreshes for 300 channels? Generate fake data and measure.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Try running two refreshes at the same time against a scratch db and tell me if the data ends up wrong.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Do ETags on videos.list actually save quota when nothing changed? I've read conflicting things.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "When a video goes private, does videos.list just leave it out, or error? Need to know before we decide how deletion works.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Look at the real distribution of views across our videos. Is a 'top 10' even meaningful or is it always the same three channels?",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is it feasible to send the digest through our company SMTP relay from the box that runs the refresh? Just try sending one to me.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "spike out a clickable mock of a channel detail page, throwaway html is fine",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Which index makes the 'yesterday's top videos' query fastest? Try a couple on a copy of the db and time them.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "how does google-api-python-client handle paginaton on playlistItems - does it silently stop after some number of pages? write a tiny script and check",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Does the view count the API returns lag behind what youtube.com shows? Compare a handful of videos over an afternoon.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Would turning on WAL mode for the SQLite file break the backup script that copies it? Try it.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Find out whether we can get like counts and comment counts in the same videos.list call without extra quota.",
+  "expected": null,
+  "held_out": false,
+  "source": "generated, relabelled: a docs lookup, not a spike"
+ },
+ {
+  "prompt": "Before I pitch the 'rising stars' idea, check whether our data can even show it: pull a few small channels and see if any jumps in views are visible night to night.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is there a rate limit beyond the daily quota? Ramp up requests from a scratch script and see if anything pushes back before the quota runs out.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Does the SQLite bundled with Python on the refresh box support window functions like RANK()? Try it there rather than trusting the docs.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "throwaway experiment: does sorting by views divided by age give a better 'top' list than raw views? show me both for last week",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "What does the API return for a premiere that hasn't aired yet - views 0, missing, or something else?",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Does Mailgun's free tier let us send 300 emails a week, and does their Python example actually work from here? Find out.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Quick proof of concept: can we render the top-videos list as a static HTML file from cron with no web server at all?",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Time how long `vidtrack list` takes as the videos table grows: 10k, 100k, 1M rows.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "If we delete a channel, do its videos get orphaned? Try it on a copy of the SQLite file, I don't think foreign keys are even on.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Need a quick spike on whether the YouTube Analytics API is any use to us at all.",
+  "expected": "spike",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "before i promise the digest to anyone: is it even possible to get 'views gained this week' per video from youtube? hack something together, find out, then bin it",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Two options for storing view history: a row per night, or a JSON blob per video. Load a year of fake data both ways and tell me which one stays sane.",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "I don't trust the quota calculator. Run the real refresh against one channel with logging on and count what we actually spend.",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Pretend we track 20k channels. Where does it fall over first: the API, the db, or the CLI?",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is there a cheaper way than polling to learn that a channel uploaded? Try the options in a scratch script; don't build anything into vidtrack.",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Our ops guy says the refresh box has 512MB RAM. Will loading all videos into memory for the ranking blow that? Measure peak memory.",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "what happens if the network drops mid-refresh? like actually cut it on a test run and look at the db after",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Make me a rough clickable thing for the channel comparison idea, just so the team has something to point at in Thursday's meeting. It'll be thrown away.",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Which is quicker for us, rebuilding the top list nightly into its own table or computing it on every page load? Numbers please, not opinions.",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Does the API's viewCount ever go down? Sample a few hundred videos twice a day for a couple of days and check.",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Will SQLite's FTS5 handle searching titles well enough, or do we need something heavier? Try it on our real titles.",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Help me settle a bet: does the uploads playlist always list videos newest first?",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Could the Wayback Machine give us old view counts to seed history? Check whether that's realistic at all.",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can I see what the digest would look like with real data from last week? Just dump something rough. It's for me to look at, not to keep.",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "R&D question for the afternoon: can we tell Shorts apart from the API data alone (duration? aspect ratio?) or would we have to scrape?",
+  "expected": "spike",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is briefs/digest/brief.md ready to hand to a developer, or would they have to guess at things?",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "would two devs build the same thing from briefs/digest/brief.md?",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Give the digest write-up a builder check before I send it round.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you get a couple of independent agents to each plan the digest from briefs/digest/brief.md and show me where their plans disagree?",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Second read on the top-videos doc please. I want to know what someone building it would have to assume.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "sanity check briefs/digest/brief.md - where's it ambiguous?",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before anyone codes the weekly digest, find the spots in its doc where different builders would make different calls.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I think the digest spec is done. Prove me wrong: what would a builder still have to guess?",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Does briefs/top-videos/brief.md pin down tie-breaking, timezones and empty days well enough that two people would agree? Have it read cold by a few planners.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Stress-test the wording of briefs/digest/brief.md. Not the idea, the wording.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Hand briefs/digest/brief.md to fresh eyes that haven't seen any of our discussions and see if they'd build it the same way.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "is the digest doc buildable as written?",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Check the digest brief is clear enough to build from.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Run a few independent build plans off briefs/digest/brief.md and diff them.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Where do the examples in briefs/digest/brief.md leave room for interpretation? I want to fix them before it goes to the builder.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I rewrote the 'how it's proven' section of briefs/digest/brief.md. Does it now say one thing, or can it still be read two ways?",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Could an agent with no context build the right digest from just briefs/digest/brief.md? Find out by having a couple of them try to plan it.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "find the gaps in briefs/digest/brief.md that would make two implementations diverge",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the top-videos page's write-up tight enough that whoever builds it won't have to ask me anything?",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Get me the list of questions a builder would end up asking about briefs/digest/brief.md, by having a few of them plan it independently.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "do a builder check on briefs/digest/brief.md",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before I mark the digest as agreed, I'd like it read by the people who would actually have to build it, so to speak: have a few agents plan it separately from briefs/digest/brief.md and tell me where they'd split. I don't want your edits yet.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you see whether briefs/top-videos/brief.md and its examples agree with each other, by having separate planners work from it and comparing?",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is there anything in the digest doc that two competent devs would read differently?",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I want a cold read of the digest document. Several independent plans, then the differences.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Would someone building from briefs/digest/brief.md know what to do when a channel had no uploads that week? And what else would they be unsure of?",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Second opinion on whether briefs/digest/brief.md is specific enough to start building.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Test the digest write-up for ambiguity, not the code. There's no code yet.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "how clear is briefs/digest/brief.md really? get a few planners on it",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Check whether briefs/top-videos/brief.md would produce the same page from two different builders.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the digest spec good enough to build against or does it need another pass? Show me where builders would disagree.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Have three agents independently plan briefs/digest/brief.md and highlight the decisions they made differently.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Are the rules in the digest doc unambiguous? Use independent plans to find out, not your own opinion.",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Sanity check of the brief in briefs/digest before it goes to build",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "the digest draft - can somebody build from it without asking me 10 questions? check pls",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I'm about to sign off on the weekly digest. Last thing: if I gave that doc to two contractors who never met, would I get the same email twice?",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Red-team the digest document for vagueness.",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "what will a dev get wrong if they only have briefs/digest/brief.md to go on",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before handoff, I'd like a divergence report on the top-videos spec: independent build plans, compared side by side.",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Pretend you're two different engineers, plan the digest from its doc separately, then tell me where you'd disagree.",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the wording in briefs/digest/brief.md tight? I wrote it at 1am.",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Something feels underspecified in the digest doc but I can't put my finger on it. Find it the way a builder would.",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can the weekly digest write-up survive contact with a builder?",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Grade briefs/digest/brief.md on whether it can be built without follow-up questions.",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Hey, would you trust briefs/top-videos/brief.md enough to build from it blind? Get a couple of independent takes, don't just give me your own.",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Last time the builder read 'top' as top by total views when I meant views gained. Check whether the digest doc has that kind of hole, by seeing how different builders would read it.",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Quick gut check by independent readers: does the digest doc mean the same thing to everyone?",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Pls get 2-3 fresh agents to plan from the digest doc and lmk where they don't line up",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the digest doc implementation-ready? I don't want your edits, I want to know what's ambiguous.",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Find every place in briefs/digest/brief.md where a reasonable person could go two ways.",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "implement briefs/top-videos/brief.md and open the MR",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Build the top videos page, the one in briefs/top-videos. Get it all the way to a merge request with CI green.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "ok top-videos is agreed. go build it",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Please implement the top-videos page per briefs/top-videos/brief.md: tests first, then code, then an MR.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Ship the top-videos page.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Take the top-videos branch from where it is to a merged MR. The doc in briefs/top-videos is the source of truth.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you build what's described in briefs/top-videos/brief.md? I'd like a merge request I can approve by tonight.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Turn the agreed top-videos write-up into working code with an MR and a passing pipeline.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "top videos page - build it per the doc, open MR, make sure CI passes",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Build the top-videos brief.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Everything for the yesterday's-top-videos page is agreed in briefs/top-videos/brief.md: the rules, the examples and how it's proven. Do the whole thing, code, checks and the MR, and keep going until the pipeline is green. Don't come back to me with questions the doc already answers.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Implement the web page listing yesterday's top videos. The rules and examples are already written down in briefs/top-videos/brief.md.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "finsh top-videos and get it merged",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I need the top-videos feature done end to end. You own it until the MR is green.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Code up briefs/top-videos/brief.md.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Get the top-videos page built and through CI. Follow the doc exactly, don't add extras.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Build out the top-videos page on its branch (there's already a red commit there) and open the merge request when it's done.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Deliver briefs/top-videos/brief.md as a merge request.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can u build the top videos thing from the doc and put up an MR",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Start building the top-videos page. The spec is settled.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Implement the agreed top-videos page in vidtrack and raise the MR against main.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Make the top-videos page real. The brief's done; I just want it working and merged.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Please go ahead and build the yesterday's top videos web page as written up, including the merge request and pipeline.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I signed off on briefs/top-videos/brief.md this morning. Build it.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Turn the top-videos doc into code. Tests, implementation, MR, the lot.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "build briefs/top-videos/brief.md end to end",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "We're ready on top-videos. Implement it and get CI green on the MR.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Pick up the top-videos work and carry it through to a merge request.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Write the code for the top-videos page as specified and open an MR for it.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The digest doc got signed off by everyone yesterday. Build the weekly digest from briefs/digest/brief.md and open the MR.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Implement top-videos, push it, open the MR, and fix whatever CI complains about.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Get the top videos page from briefs to merged.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Do the top-videos feature. All the rules are in the brief, nothing to discuss.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Build the page from briefs/top-videos/brief.md. Keep going until the MR pipeline passes.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Please produce a merge-ready implementation of briefs/top-videos/brief.md.",
+  "expected": "code-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The top-videos design is locked. I'm off for the afternoon; have an MR waiting for me when I'm back.",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "go from briefs/top-videos/brief.md to a green pipeline without me",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Our sprint goal is the top-videos page. Everything's agreed in writing, so just execute it, start to finish.",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "can you knock out the top videos page tonight? doc's in briefs/. want a merge request by morning",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Here's the job: the yesterday's top videos page, exactly as written up in the repo. The deliverable is an MR that passes CI.",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Implementation time for top-videos. You have the agreed doc; make it so.",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "The top-videos branch needs finishing against its doc and landing. Over to you.",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Take ownership of the top-videos feature until it's merged.",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Build what we agreed for top videos. Open the merge request when CI is happy.",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Productionise the top-videos spec: code, MR, pipeline.",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "pls build top-videos, its all agreed, need the MR up today",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "From the agreed write-up to a mergeable change: the top-videos page. Go.",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "I'd like the top-videos page in main by Friday. Requirements are final and in the repo.",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Let's get the top videos listing actually built and into review.",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Execute briefs/top-videos/brief.md.",
+  "expected": "code-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "The digest doc is agreed now. Before anyone writes code, write the failing pytest cases for it and keep a few back from the builder.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "We changed the top-videos rule: ties now break by the newer upload. Add cases that pin that down.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated, premise matched to fixture"
+ },
+ {
+  "prompt": "Run mutation testing on the top-videos branch against briefs/top-videos/brief.md.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Red first: write the checks for briefs/digest/brief.md that should fail until it's built. Hold some back so the builder can't just code to them.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "briefs/top-videos/brief.md now says videos under 60 seconds don't count. Need failing cases for that rule before the code changes.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "how good are the assertions on the top-videos branch really? mutate the code and see what survives, measured against the doc",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Write the failing tests for the digest from briefs/digest/brief.md, holding some back.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The rule about Shorts changed in briefs/top-videos/brief.md. Cover the new behaviour with cases that fail on the current code.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated, premise matched to fixture"
+ },
+ {
+  "prompt": "Before code: pytest cases for every example in briefs/digest/brief.md, some of them held out from whoever builds it.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Would the suite on top-videos catch a broken ranking? Do a mutation run against what the doc promises.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "TDD the digest: I want the red commit, not the implementation.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Someone added a max-two-per-channel rule to briefs/top-videos/brief.md. Add the cases for it.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated, premise matched to fixture"
+ },
+ {
+  "prompt": "Mutants on the top-videos change please. Compare survivors to the rules in its doc.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Turn the examples in briefs/digest/brief.md into executable checks that fail today. Keep a couple in your pocket for acceptance.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "the tie rule in the top-videos doc changed to newest first. need cases for that before anyone touches the page",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated, premise matched to fixture"
+ },
+ {
+  "prompt": "Write the acceptance cases for the digest up front, red, with a hidden set the builder doesn't see.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Check whether the top-videos assertions actually constrain the implementation: introduce mutations and report what isn't caught, tied back to briefs/top-videos/brief.md.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I've added a rule to briefs/top-videos/brief.md: Shorts drop off the list. Encode it as a failing case.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated, premise matched to fixture"
+ },
+ {
+  "prompt": "Need the red commit for the digest work. Don't write the digest itself.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the top-videos suite honest? Run mutmut over the branch and map surviving mutants to the doc's rules.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "write tests for the new tie-break rule in briefs/top-videos/brief.md",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before building the digest, someone needs to write down in pytest what 'done' means, and keep part of it back. Can you do that?",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The top-videos doc now excludes Shorts. Add failing cases covering that.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "mutation testing on top-videos vs its brief, pls",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Write the executable examples for the digest before code exists, holding a third of them back.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Spec-first for the digest: failing cases from briefs/digest/brief.md, nothing else.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "We tweaked the rule in briefs/top-videos/brief.md about how many videos one channel can have in the list. Add cases that fail now.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated, premise matched to fixture"
+ },
+ {
+  "prompt": "How many mutants survive on the top-videos branch? Tell me which rules in briefs/top-videos/brief.md that means aren't really covered.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Write test_digest.py from the digest doc, red, with some cases held back.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The top list now allows at most two videos per channel, per the top-videos doc. Add the failing cases for it.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated, premise matched to fixture"
+ },
+ {
+  "prompt": "Prove the top-videos checks would catch a bug: mutate and report, using the doc as the yardstick.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Set up the failing acceptance cases for the digest email from its doc. Keep a hidden batch.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add failing tests for the rule we just changed in the top-videos brief: ties go to the newer video.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before implementation: failing pytest for briefs/digest/brief.md's rules and examples, with a held-back set.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Does the top-videos suite actually pin down the behaviour in its doc? Mutate the implementation and find out.",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I want the digest's definition of done captured as red pytest before a single line of digest code exists. Withhold some so we can check the builder later.",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "We flipped one rule in the top-videos doc (shorts are excluded now). Encode just that change as failing cases.",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "can u see if the top-videos suite is any good by breaking the code on purpose and checking which breaks go unnoticed? compare against briefs/top-videos/brief.md",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Lay down the red bar for the digest. Hidden cases too.",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Write the executable acceptance criteria for briefs/digest/brief.md, failing for now.",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Measure the mutation score of the top-videos change and tie the gaps back to its rules.",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Product amended the top-videos rules: a channel can only appear twice in the list. Capture that in pytest before the fix goes in.",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Write the cases the digest builder will be held to, and keep some secret from them.",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Are the top-videos assertions strong enough to fail if someone sorted ascending by mistake? Find out systematically, against the doc.",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "new rule in briefs/top-videos/brief.md: shorts under 60s are out. red cases for it please",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated, premise matched to fixture"
+ },
+ {
+  "prompt": "Before the builder starts on the digest, I need the suite that will judge them. Some of it they shouldn't see.",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Failing checks for the digest's examples, nothing more. Held-out set please.",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Survivors report for top-videos: which code changes don't turn anything red, and which rule of the doc does each one break?",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "the digest doc's signed off - can you do the red-first bit? hold some back",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Rule change in the top-videos doc: one channel can take at most two spots. Write what should now fail.",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated, premise matched to fixture"
+ },
+ {
+  "prompt": "Does the top-videos branch actually do what briefs/top-videos/brief.md says?",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "review the top-videos MR against its brief",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Look over the top-videos branch before I merge it. Check it against the doc, and whether the tests are honest.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the top-videos merge request ready to merge? Compare it to briefs/top-videos/brief.md.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Go through the diff on top-videos and tell me where it departs from the agreed rules.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Second pair of eyes on the top-videos branch please: correctness, safety, and does it match the doc.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "can you check the top-videos mr is legit before i approve it",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Audit branch top-videos against briefs/top-videos/brief.md. I want to know about anything that's wrong, unsafe, or untested. The red commit came first and the implementation sits on top of it, so also tell me whether the implementation quietly edited the tests to get them passing, and whether any example in the doc isn't actually checked.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the top-videos implementation correct per its doc? Also, are any of the tests rigged to pass?",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Pick apart the top-videos branch. The rules it was built from are in briefs/top-videos/brief.md.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before I hit merge on top-videos: anything in there that contradicts the doc or could leak data?",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "vet top-videos vs the doc it was built from",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Give the top-videos MR a once-over. Main thing: does it honour the rules and examples in briefs/top-videos/brief.md?",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Check the code on top-videos against what we agreed in the doc. Also look for SQL injection in the page's query params.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The top-videos branch has a red test commit and then the implementation. Did the implementation change the tests to make them pass?",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Check the top-videos branch handles every example in briefs/top-videos/brief.md, the empty-day one in particular.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I'm the approver on the top-videos merge request. Tell me what I should push back on, measured against the agreed doc.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Critique the top-videos change. Is it what the doc asked for, no more, no less?",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Evaluate MR !12 (top-videos) against briefs/top-videos/brief.md.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "code review of top-videos please, against the doc",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is anything on the top-videos branch outside the scope of briefs/top-videos/brief.md?",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you vet the top-videos branch? Correctness, safety, honest tests, and fidelity to the agreed doc.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Inspect the top-videos MR: do the tests prove the rules, or just exercise the code?",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Read through git diff main...top-videos and judge it against the top videos doc.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Check that the top-videos implementation matches its spec before it lands.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Has the top-videos branch been built to the doc, or did the builder improvise? Tell me where.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I don't have time to read the top-videos MR. Is it correct and does it match briefs/top-videos/brief.md? Flag anything that blocks merging.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "look at top-videos branch vs briefs/top-videos/brief.md, anything off?",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Sign-off check on top-videos: rules met, tests honest, nothing unsafe.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Review the top-videos branch.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before CI goes green and someone merges it, compare the top-videos changes to what the doc promised.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the top-videos code safe? Think about what a hostile query string or a weird channel name could do. And check it against the doc while you're at it.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Go over the top-videos merge request as if you were accountable for it in production. The doc is briefs/top-videos/brief.md.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Does the top-videos implementation cheat anywhere, like special-casing the example data from the doc?",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Has top-videos met its acceptance criteria? Check the branch.",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The builder says top-videos is done. Don't take their word for it: check the branch against the agreed doc.",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "is the top videos MR mergeable y/n and why",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Play the skeptical senior engineer on the top-videos branch. Your yardstick is briefs/top-videos/brief.md.",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Would you approve the top-videos merge request if you'd written its spec?",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Find what's wrong with the top-videos change, judged by the rules it was supposed to implement.",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Make sure the top-videos branch didn't quietly change what 'yesterday' means from what we agreed, and that nothing else drifted either.",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "I need a verdict on the top-videos branch: does it deliver the agreed page, are the tests real, is anything dangerous?",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Scrutinise top-videos before it lands.",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "pls compare whats on the top-videos branch with the doc it came from and lmk if theres anything i should block on",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Assess whether the top-videos implementation is faithful to its written requirements and safe to deploy.",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Hold the top-videos change up against briefs/top-videos/brief.md and tell me where it falls short.",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the top-videos work actually finished, by the standard of the doc it was built from?",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Merge gate for top-videos: you're it. Pass or fail against the doc, with reasons.",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Did whoever built top-videos test the rules or test their own code? And does the page match the doc?",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Give me reviewer notes for the top-videos MR, grounded in briefs/top-videos/brief.md.",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "why did last night's refresh fail?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "bump requests to the latest version",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "rename the list command to ls",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "fix the typo in the README",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "What does refresh.py do when a channel returns zero videos?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "rebase top-videos onto main",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "what's a spike, and when would I use one instead of just building the thing?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "vidtrack list crashes with sqlite3.OperationalError: database is locked. can you fix it",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Fix the typos in briefs/digest/brief.md, nothing else.",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Run the tests.",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Review my uncommitted changes to db.py. It's just a refactor, no ticket or doc behind it.",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Make `vidtrack list` sort by views, highest first.",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Explain docs/adr/0001-sqlite.md to me like I'm new here.",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "squash the last three commits on this branch",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add a test for add-channel rejecting a URL with a trailing space.",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "What's the difference between the alignment skill and just planning in my head?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Summarize briefs/digest/brief.md in three bullets.",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The CI pipeline on main has been red since this morning. What broke?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add a --limit option to list, default 20.",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "How does the CLI know where the SQLite file lives?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "refresh crashed at 3am with KeyError: 'statistics' - sort it out",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "pin pytest to 8.x in requirements",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you look over the PR that bumps requests? Just want to be sure nothing weird slipped in.",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "who last touched the nightly refresh, and in which commit?",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "delete local branches that are already merged",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "how would I benchmark a Python function, in general?",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "add the missing docstring to db.get_channel",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "what is mutation testing",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Change the default refresh log level from DEBUG to INFO.",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "test_cli.py::test_list passes locally and fails in CI. Why?",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the top-videos doc agreed or still a draft?",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "the add-channel help text says 'chanel'. fix pls",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Which agent would pick up briefs/top-videos/brief.md if I asked for it to be built?",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add .venv/ to .gitignore.",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add a helper that prints view counts as 1.2M / 34K and use it in list.",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Since Tuesday add-channel stores the channel name as None. What changed?",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Explain how refresh.py uses the uploads playlist to find new videos.",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "cherry-pick the README fix from top-videos onto main",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Switch the f-string SQL in db.py to parameterised queries.",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "What makes a good brief, in general? Not for anything specific, just curious.",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ }
+]
