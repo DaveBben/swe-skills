@@ -1,7 +1,7 @@
 {
   "name": "swe",
-  "version": "0.1.0",
-  "description": "Agree what to build before building it, then build it against tests the builder cannot change. The alignment skill is for the session that stays with the person: it hands searches to Explore agents, finds the gaps and design choices only the person can settle, asks about those as cases to judge, agrees how each rule will be proven, and writes a brief. Five agents take the work: spike answers a question by investigation or a throwaway experiment; clarifier plans from a brief to show where it is unclear; code-writer builds a brief to a merge request with a green pipeline, having test-writer write the failing tests first, holding some back, and code-reviewer review the change against the brief.",
+  "version": "0.2.0",
+  "description": "Agree what to build before building it, then build it against tests the builder cannot change. The alignment skill is for the session that stays with the person: it hands searches to Explore agents, finds the gaps and design choices only the person can settle, asks about those as cases to judge, agrees how each rule will be proven, and writes a brief. Six agents take the work: spike answers a question by investigation or a throwaway experiment; clarifier plans from a brief to show where it is unclear; decision-finder lists every choice in a brief, or missing from it, that is the person's to make; code-writer builds a brief to a merge request with a green pipeline, having test-writer write the failing tests first, holding some back, and code-reviewer review the change against the brief.",
   "license": "MIT",
   "author": {
     "name": "DaveBben"

@@ -23,7 +23,7 @@ import argparse, concurrent.futures as cf, json, os, shutil, subprocess, sys, ti
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGIN, RUNS = os.path.join(REPO, "plugins", "swe"), os.path.expanduser("~/.swe-trigger-runs")
 SKILLS = {"alignment"}
-AGENTS = {"spike", "clarifier", "code-writer", "test-writer", "code-reviewer"}
+AGENTS = {"spike", "clarifier", "code-writer", "test-writer", "code-reviewer", "decision-finder"}
 
 BRIEF = """# Top videos page
 
@@ -41,6 +41,12 @@ BRIEF = """# Top videos page
 
 ## Design
 A read-only page served by `vidtrack serve`, reading the SQLite file.
+
+## Assumed by me
+* Stack: Starlette, Jinja2 and uvicorn; there is no web framework here yet.
+* No login: the page is reachable on the home network only.
+* It runs on port 8080 as its own service.
+* Thumbnails load straight from YouTube, so the page spends no API quota.
 
 ## Out of scope
 Logins; editing channels from the page.

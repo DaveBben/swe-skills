@@ -68,8 +68,9 @@ Aligned means two builders reading the brief would build the same thing, and the
 ## How much to do
 * **Clear change, no questions:** one check proves it done, no design test holds, and every word has one reading in this codebase. "Make the export button blue." State your assumptions and build.
 * **One split, one round:** the same, except one or two readings split. "Show recent videos first": by upload date or by when the tracker found them? Ask, then build, with no builder check.
-* **A feature:** several rules, or a design test holds. Ask until you see no more splits yourself, then run the builder check, since you will have missed some: launch two clarifier agents to independently explore the brief and the code it names, and each write a plan.
+* **A feature:** several rules, or a design test holds. Ask until you see no more splits yourself, then run the builder check, since you will have missed some: launch two clarifier agents to independently explore the brief and the code it names, and each write a plan, and beside them a decision-finder agent, which lists every choice in the brief, or missing from it, that is the person's.
   * A difference between their picks or examples is a gap, and so is a guess either of them names, even when both agree. Ask the person only the gaps in what they decide, as cases. Look up what the code answers. Decide the rest and list it as an assumption.
+  * Bring the person each choice the decision-finder lists that meets a design test, with the choices one first design brings put together as one set of options. A choice that meets a test never stays in your assumptions.
 * **A vague idea or a product:** the person cannot yet say who it is for or what done looks like. Ask the why, cut it into features, and align each one.
 * **Stop** when a builder check leaves nothing to ask the person, or the person says go. Whatever is still open becomes a stated assumption. Keep checking the work after that: people check less once they have been asked.
 * **Cut it in two** when a round's answers open as many gaps as they close, or a third builder check still finds gaps to ask about.

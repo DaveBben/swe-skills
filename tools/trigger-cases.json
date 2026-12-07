@@ -2038,5 +2038,395 @@
   "expected": null,
   "held_out": true,
   "source": "generated"
+ },
+ {
+  "prompt": "Go through briefs/top-videos/brief.md and tell me which calls in there are mine to make, not yours.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "what do I need to weigh in on in the digest brief before anyone builds it",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before we start on the top videos page: the brief has an 'Assumed by me' section. Which of those assumptions should I actually look at myself, and why?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "anythign in briefs/digest/brief.md I should own rather than leave to the agent?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Which parts of the top-videos brief would be hard to undo once it's built? I want to sign off on those first.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Read briefs/digest/brief.md and list the things that need my sign-off. Don't change the file.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "top videos brief - where am I locked in if we go ahead as written?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I think the digest brief quietly picks a bunch of stuff for me. Can you list what it settled without asking?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "What did the brief for the top videos page assume that I should check before it gets built?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "is there anything the digest brief should be deciding but doesnt even mention?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Port 8080, no login, Starlette... the top videos brief has a list of stuff the agent assumed. Which of those matter enough that I should pick them myself?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I'm the one who has to live with this tool. Go through briefs/top-videos/brief.md and pull out the choices that will set a precedent for the rest of vidtrack.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "quick one: which items in the digest breif need my input",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you scan briefs/digest/brief.md for anything that's a one-way door? Just list them, I'll think about each.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "hey before i greenlight the top videos page, what's in that brief that i personally have to agree to",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Which choices in briefs/top-videos/brief.md belong to me as the owner of vidtrack, and which are fine for an agent to make? Just the list please.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The digest brief: who it goes to, how often, what's in it, how it's sent... which of these are actually my call and which are implementation detail?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "what in the top videos brief am I signing up for without realising it",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Look at the 'Assumed by me' list in briefs/top-videos/brief.md and tell me which ones are risky to leave unreviewed.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "need a list of the open choices in the digest brief that only I can settle. not a review, not edits, just the list",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I'd like to go through the weekly digest brief (briefs/digest/brief.md) properly before anything is built. In particular I'm worried about calls that would be hard to reverse later, such as what data it stores about recipients, which mail provider it commits us to, and what people will come to expect once they start receiving it. Could you flag every item like that for me?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "As the person accountable for vidtrack, what in the top-videos brief should I personally be signing off on?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "thumbnails loaded from youtube, no login... honestly I didn't think about any of that. what else in the top videos brief got settled that I should have had a say in?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Pull out every assumption in briefs/digest/brief.md that I'd want to check myself before handing it to a builder.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Which bits of the digest brief would commit us to something long-term, like a provider, a data format or a schedule people come to rely on?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "what's in the top videos brief that I'd regret not looking at",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you tell me which decisions in briefs/top-videos/brief.md are really mine?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "digest brief: what should I be signing off vs what can just be built",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Go through the top videos brief and find the places where it's choosing something on my behalf.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I'm about to approve briefs/digest/brief.md. What am I actually approving? List the calls it makes that I should agree to.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Which of the agent's assumptions in the top-videos brief set a precedent for how future vidtrack pages get built?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "on my phone, cant read the whole thing. top videos brief, just tell me what needs a yes from me",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "which choices does the digest brief leave out entirely that I'd need to make? e.g. unsubscribing, who's allowed to get it",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Find the decision points in briefs/top-videos/brief.md that need a human.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Where in the digest brief would I be stuck with the choice once it ships? I want those in front of me before we start.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before I hand briefs/top-videos/brief.md to an agent, I want to know where my judgement is needed and where it isn't. Sort it for me.",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "who gets to pick the web stack for the top videos page, me or you? and what else in that brief is like that",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "I keep getting burned by agents picking things I later have to live with. Scan the digest brief for anything like that.",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "triage the top-videos brief: product-owner stuff vs builder stuff. I only want the first pile.",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "if you were me, what in briefs/digest/brief.md would you refuse to let an agent settle alone?",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Top videos brief. Shortlist of things to put in front of me at standup tomorrow: what needs my say-so?",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "whats the stuff in the digest brief thats expensive to change our minds on later",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Make me a checklist from briefs/top-videos/brief.md of what I have to OK. Leave the brief itself alone.",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "i didnt write the 'assumed by me' bit in the top videos brief, an agent did. which of those should i overrule or at least eyeball",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is there anything in the digest spec you'd want me to choose before you'd feel comfortable building it?",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Treat me as the stakeholder. What does briefs/digest/brief.md need from me that only a stakeholder can give?",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "anything sneaky in the top videos brief? like defaults that got picked that i'd never have picked",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "What does the top-videos brief take for granted about users, hosting or YouTube's terms that I ought to confirm?",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Which lines in the digest brief should have my name next to them?",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "We're about to commit to the top videos page. What's irreversible in there, and what did nobody ask me about?",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is briefs/top-videos/brief.md clear enough that two devs would build the same page?",
+  "expected": "clarifier",
+  "held_out": false,
+  "source": "generated, relabelled: another agent's request"
+ },
+ {
+  "prompt": "review the digest branch against its brief, is the MR ready to merge?",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated, relabelled: another agent's request"
+ },
+ {
+  "prompt": "just pick the web stack for the top videos page, I don't care what it is",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "What's a one-way door decision?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "We went with Starlette for the top videos page. Write an ADR in docs/adr recording that.",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Change the port in the top videos brief to 9000 and drop the thumbnails.",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "How do I write a good ADR?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Where would a builder have to guess if they picked up the digest brief cold?",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated, relabelled: another agent's request"
+ },
+ {
+  "prompt": "can you check the open MR for the top videos page, anything I should block on?",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated, relabelled: another agent's request"
+ },
+ {
+  "prompt": "You choose: Jinja2 or plain f-strings for the page templates. Go with whatever's simpler and get on with it.",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "in general, how do you tell a reversible design choice from an irreversible one?",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add a section to briefs/digest/brief.md about unsubscribe links: one click, no login needed.",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "We settled that the digest goes out Monday 8am UTC. Record that as an ADR.",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "is the digest brief ambiguous anywhere? sanity-check it before I hand it over",
+  "expected": "clarifier",
+  "held_out": true,
+  "source": "generated, relabelled: another agent's request"
+ },
+ {
+  "prompt": "rewrite the 'Assumed by me' section of the top videos brief so it reads better",
+  "expected": null,
+  "held_out": true,
+  "source": "generated"
  }
 ]
