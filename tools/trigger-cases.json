@@ -1585,9 +1585,9 @@
  },
  {
   "prompt": "The top-videos branch has a red test commit and then the implementation. Did the implementation change the tests to make them pass?",
-  "expected": "code-reviewer",
+  "expected": "test-reviewer",
   "held_out": false,
-  "source": "generated"
+  "source": "generated, relabelled: another agent's request"
  },
  {
   "prompt": "Check the top-videos branch handles every example in briefs/top-videos/brief.md, the empty-day one in particular.",
@@ -1633,9 +1633,9 @@
  },
  {
   "prompt": "Inspect the top-videos MR: do the tests prove the rules, or just exercise the code?",
-  "expected": "code-reviewer",
+  "expected": "test-reviewer",
   "held_out": false,
-  "source": "generated"
+  "source": "generated, relabelled: another agent's request"
  },
  {
   "prompt": "Read through git diff main...top-videos and judge it against the top videos doc.",
@@ -1699,9 +1699,9 @@
  },
  {
   "prompt": "Does the top-videos implementation cheat anywhere, like special-casing the example data from the doc?",
-  "expected": "code-reviewer",
+  "expected": "test-reviewer",
   "held_out": false,
-  "source": "generated"
+  "source": "generated, relabelled: another agent's request"
  },
  {
   "prompt": "Has top-videos met its acceptance criteria? Check the branch.",
@@ -2428,5 +2428,377 @@
   "expected": null,
   "held_out": true,
   "source": "generated"
+ },
+ {
+  "prompt": "are the tests on top-videos any good",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Review the tests on the top-videos branch against briefs/top-videos/brief.md. Tell me if they would actually fail when the code is wrong.",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "did the builder touch tests/test_top_videos.py after the 'test: red for top videos' commit",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you check whether tests/test_top_videos.py covers the tie rule, newer upload first? I only see one test that mentions ties.",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "look over the tests in the MR for top videos, mainly whether they would catch a broken ranking",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Does the banner test check the time of the last good refresh, or only that a banner shows up?",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I want a second pair of eyes on the test side of the top-videos branch. The builder says everything is covered by the red commit; verify that.",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "check if the tests on this branch are too tidy, the video data looks like a, b, c with round numbers",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Please audit the tests for the one-channel-two-places rule. Do they use three videos from one channel and check the third drops out?",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "do any of the top-videos tests depend on today's date",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the YouTube fake in tests/test_top_videos.py shaped like what the real API sends back? Check the statistics fields especially, since viewCount comes as a string.",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The builder says 'already passing' for the Shorts test. Is that backed by anything, or would it pass with the Shorts filter removed?",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "did anyone weaken assertions in the top-videos tests since the red commit",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Look at whether the expected values in the tests were copied from what vidtrack/top.py returns rather than worked out from the brief.",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "review test coverage of briefs/top-videos/brief.md rule by rule, list which rules have a test that would catch a violation",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is there any test on the top-videos branch that opens the real vidtrack database or uses a real API key?",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Are the assertions in tests/test_top_videos.py too loose? For example assertIn instead of checking the order.",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "does the Shorts rule have a test with a video at exactly 60 seconds and one at 59",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Tests for top videos, please grade them. Specifically: could the implementation hard-code the fixture titles and still go green?",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Please go through the merge request's tests and tell me whether each one can fail. I want to know which would stay green if I broke the code.",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "check the red commit: did those tests really fail before 'Rank videos by views gained' landed, and for the right reason?",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "quick one: any skipped or expectedFailure tests in tests/test_top_videos.py?",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Does the test for 'views gained since the day before' use snapshots that look like what refresh.py actually writes to SQLite?",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Evaluate how well the test suite on top-videos pins down the example in the brief: A gained 1,200 and B 300, so A first.",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "need a verdict on the tests for the top-videos MR before I merge. trustworthy or not?",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The title-links-to-YouTube rule: what do the tests assert? Is it the full URL or just that http appears somewhere?",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "are there assertions on values top.py never touches, like mocks that just echo back what they were given",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "tests only review please, not the code. top-videos branch, compare tests to brief.",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Would the tests on top-videos still pass if the 7-day window were 8 days or 6? Check the boundary.",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I don't trust the claim that the tests 'cover rule 3'. Can you verify it from tests/test_top_videos.py?",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Go through the test diff between the red commit and the final commit on top-videos and flag every change the builder made to tests.",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "do the refresh-failed banner tests use a failure that looks like a real YouTube API error (quota exceeded, 403) or just a bare Exception?",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Give me a skeptical read of the test file for top videos, mutation-style: what changes to top.py would survive?",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Tie handling in the tests: same views gained, different upload dates. Is it actually exercised, and with timestamps that differ by more than a same-day gap?",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Please assess whether the automated tests accompanying the top-videos merge request provide adequate verification of the requirements stated in the brief.",
+  "expected": "test-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The builder's PR description says the suite is green and complete. Before I believe that, can someone poke at whether the checks in it can even go red?",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "If I sabotaged vidtrack/top.py on purpose, which of the checks in tests/test_top_videos.py would notice?",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "something feels off, the top-videos specs went green right after the implementation commit and I want to know if they were rigged",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the sample data in the ranking specs believable, or is it a toy that no real channel would produce?",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "what's the gap between what briefs/top-videos/brief.md promises and what the checks on that branch really verify",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Did the person who built the feature quietly rewrite what the checks expect so they would pass?",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Sanity-check the safety net around the ranking feature: does it hold weight, or is it decorative?",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Look at the fixtures in the top-videos work and say whether a real nightly refresh would ever produce rows like that.",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is anything in the top-videos safety net leaning on the wall clock or on my live vidtrack.db?",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before merging, I would like an honest appraisal of the verification that came with the Shorts and two-per-channel rules.",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Checks that only exercise the happy path from the brief's example, is that what we have on the ranking branch?",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Expected numbers in the ranking checks: derived independently from the doc, or lifted from whatever the function returned?",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Were any of the red-commit checks deleted, commented out or loosened by the follow-up commit? Diff them.",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "the person who wrote this said all seven rules are exercised. Show me the proof from the test suite, rule by rule.",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Would a lazy implementation that special-cases the fixture ids slip past the top-videos checks?",
+  "expected": "test-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "review the code on the top-videos branch against briefs/top-videos/brief.md, is vidtrack/top.py correct?",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated, near miss"
+ },
+ {
+  "prompt": "look over the implementation commit 'Rank videos by views gained' for bugs, safety problems and anything outside the brief's scope",
+  "expected": "code-reviewer",
+  "held_out": false,
+  "source": "generated, near miss"
+ },
+ {
+  "prompt": "write the failing tests for briefs/digest/brief.md before we build anything",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated, near miss"
+ },
+ {
+  "prompt": "turn briefs/top-videos/brief.md into red tests in tests/test_top_videos.py, no implementation yet",
+  "expected": "test-writer",
+  "held_out": false,
+  "source": "generated, near miss"
+ },
+ {
+  "prompt": "test_tie_newer_first in tests/test_top_videos.py is failing with KeyError 'viewCount', help me debug it",
+  "expected": null,
+  "held_out": false,
+  "source": "generated, near miss"
+ },
+ {
+  "prompt": "what's the difference between unittest and pytest fixtures?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated, near miss"
+ },
+ {
+  "prompt": "does the ranking code do what the doc says? read vidtrack/top.py and check the one-channel limit and the Shorts filter in the code itself",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated, near miss"
+ },
+ {
+  "prompt": "go over the merge request for top videos for unsafe SQL or API-key handling in the changed code",
+  "expected": "code-reviewer",
+  "held_out": true,
+  "source": "generated, near miss"
+ },
+ {
+  "prompt": "before anyone codes the weekly digest, draft the checks that should go red first from its brief",
+  "expected": "test-writer",
+  "held_out": true,
+  "source": "generated, near miss"
+ },
+ {
+  "prompt": "add a test for db.py that the channels table rejects a duplicate channel id",
+  "expected": null,
+  "held_out": true,
+  "source": "generated, near miss"
+ },
+ {
+  "prompt": "why does my unittest run hang when refresh.py calls the API from a test",
+  "expected": null,
+  "held_out": true,
+  "source": "generated, near miss"
+ },
+ {
+  "prompt": "how do I freeze datetime.now in a unittest",
+  "expected": null,
+  "held_out": true,
+  "source": "generated, near miss"
  }
 ]

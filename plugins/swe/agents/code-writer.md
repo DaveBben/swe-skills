@@ -43,14 +43,14 @@ You were given the brief's path, the repository's path, the base branch and a br
 ## 5. Review
 
 * **Skip review only when one line describes the whole diff,** such as "bumps the client to 2.3".
-* **Otherwise launch the code-reviewer agent** with the repository's path, your branch, its base branch and the brief's path. Give it nothing from your own reasoning.
+* **Otherwise launch the code-reviewer and test-reviewer agents together,** each with the repository's path, your branch, its base branch and the brief's path. The code-reviewer reviews the code and the test-reviewer the tests. Give the test-reviewer also the test-writer's table of which test proves which rule, without the held-back line. Give neither anything from your own reasoning.
 * **Settle each finding:**
-  * **Blocking:** fix the behaviour, never a test. If the finding says a test changed after the red commit, undo that change.
+  * **Blocking:** fix the behaviour, never a test. If the finding says a test changed after the red commit, undo that change. If the fault is in a test itself, such as one that reads production data, launch the test-writer again to fix it.
   * **Non-blocking:** fix it, or say in your report why not.
-  * **Test gap:** launch the test-writer again for that rule, naming the wrong build. Then make its new tests pass.
+  * **Test gap:** launch the test-writer again for that rule, naming the test and the wrong build it lets pass. Then make its new and changed tests pass.
   * **Question:** answer it from the brief or the code. If you can't, it goes in your report.
   * **Suggestion:** take it or leave it, and say which.
-* **Launch a fresh code-reviewer once more** if a fix changed behaviour.
+* **Launch both reviewers fresh once more** if a fix changed behaviour or a test.
 
 ## 6. Open the merge request
 
@@ -59,7 +59,7 @@ You were given the brief's path, the repository's path, the base branch and a br
 * **The body says:**
   * what changed, and which of the brief's rules it delivers;
   * how it was proved: the tests and the command that runs them;
-  * each code-reviewer finding and how it was settled;
+  * each reviewer's finding and how it was settled;
   * any test you think is wrong;
   * what you are unsure of.
 * **Keep it reviewable:** about 400 changed lines. Moves, renames and formatter runs go in a merge request of their own.
