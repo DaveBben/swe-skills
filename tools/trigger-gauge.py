@@ -23,7 +23,7 @@ import argparse, concurrent.futures as cf, json, os, shutil, subprocess, sys, ti
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGIN, RUNS = os.path.join(REPO, "plugins", "swe"), os.path.expanduser("~/.swe-trigger-runs")
 SKILLS = {"alignment"}
-AGENTS = {"spike", "clarifier", "code-writer", "test-writer", "code-reviewer", "decision-finder", "test-reviewer"}
+AGENTS = {"spike", "clarifier", "code-writer", "code-reviewer", "decision-finder", "test-reviewer"}
 
 BRIEF = """# Top videos page
 
@@ -185,7 +185,7 @@ def self_test():
     assert fires(ev(skill("swe:alignment"), parent="x")) == [], "a subagent's own calls are not counted"
     assert passed(["skill:alignment", "agent:clarifier"], "agent:clarifier"), "the skill may launch the agent"
     assert passed(["agent:Explore", "agent:spike"], "agent:spike"), "a built-in agent first is allowed"
-    assert not passed(["agent:code-writer", "agent:test-writer"], "agent:test-writer")
+    assert not passed(["agent:code-writer", "agent:test-reviewer"], "agent:test-reviewer")
     assert passed(["agent:Explore", "agent:general-purpose"], None) and not passed(["agent:spike"], None)
     assert passed(["skill:alignment"], "alignment") and not passed(["agent:spike", "skill:alignment"], "alignment")
     assert not passed(["skill:alignment"], None) and passed(["skill:other"], None), "only swe skills count"

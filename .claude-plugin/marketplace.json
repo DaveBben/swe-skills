@@ -4,13 +4,13 @@
   "owner": {
     "name": "DaveBben"
   },
-  "description": "A Claude Code plugin for building software with agents: agree what to build with the person, then build it against tests the builder cannot change.",
+  "description": "A Claude Code plugin for building software with agents: agree what to build with the person, then build it test-first, with separate agents reviewing the code and its tests.",
   "plugins": [
     {
       "name": "swe",
       "source": "./plugins/swe",
-      "description": "Agree what to build before building it, then build it against tests the builder cannot change. The alignment skill is for the session that stays with the person: it hands searches to Explore agents, finds the gaps and design choices only the person can settle, asks about those as cases to judge, agrees how each rule will be proven, and writes a brief. Seven agents take the work: spike answers a question by investigation or a throwaway experiment; clarifier plans from a brief to show where it is unclear; decision-finder lists every choice in a brief, or missing from it, that is the person's to make; code-writer builds a brief to a merge request with a green pipeline, having test-writer write the failing tests first, holding some back, while code-reviewer reviews the change against the brief and test-reviewer reviews its tests.",
-      "version": "0.3.0",
+      "description": "Agree what to build before building it, then build it test-first, with separate agents reviewing the code and its tests. The alignment skill is for the session that stays with the person: it hands searches to Explore agents, finds the gaps and design choices only the person can settle, asks about those as cases to judge, agrees how each rule will be proven, and writes a brief. Six agents take the work: spike answers a question by investigation or a throwaway experiment; clarifier plans from a brief to show where it is unclear; decision-finder lists every choice in a brief, or missing from it, that is the person's to make; code-writer builds a brief to a merge request with a green pipeline, writing the failing tests first and never changing them to pass, while code-reviewer reviews the change against the brief and test-reviewer reviews its tests.",
+      "version": "0.4.0",
       "license": "MIT",
       "skills": [
         "./skills/alignment"

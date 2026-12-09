@@ -9,8 +9,9 @@ Definition of done: `claude plugin validate .`
 * `.claude-plugin/marketplace.json`: the marketplace, `swe-skills`, with its one plugin.
 * `plugins/swe/.claude-plugin/plugin.json` and a README.
 * `plugins/swe/skills/alignment/`: the skill, with `references/` for the brief example and the ADR shape.
-* `plugins/swe/agents/`: `spike`, `clarifier`, `decision-finder`, `code-writer`, `test-writer`, `code-reviewer` and `test-reviewer`. The code-writer launches the test-writer, builds, launches the code-reviewer and test-reviewer together, opens the merge request and watches CI.
+* `plugins/swe/agents/`: `spike`, `clarifier`, `decision-finder`, `code-writer`, `code-reviewer` and `test-reviewer`. The code-writer writes the failing tests, builds, launches the code-reviewer and test-reviewer together, opens the merge request and watches CI.
 * `tools/trigger-gauge.py` checks that the skill and each agent fire on the requests meant for them and stay quiet on others, over `tools/trigger-cases.json`: 50 phrases per part and 57 negatives, typed into a fixture repository. The target is 9 hits in 10 for each part, on the tuning phrases and again on the held-out ones. Rerun it after changing a `description`, and never copy a phrase's wording into a description.
+* `experiments/` holds one folder per experiment on the plugin's design, each with a `SPEC.md` to run it again from nothing and a `RESULTS.md`. `experiments/harness/` holds the scripts, prompts and task list they share.
 * `research/` is local and git-ignored. `alignment-evidence.md` says what backs each line of the skill and the agents, and how strongly. `decision-load.md` backs the skill's section on the person's attention.
 
 ## Rules for changes

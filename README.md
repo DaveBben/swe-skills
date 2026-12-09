@@ -1,6 +1,6 @@
 # swe-skills
 
-One Claude Code plugin, `swe`, for building software with agents. You agree what to build with one long-lived session, and agents build it against tests the builder cannot change.
+One Claude Code plugin, `swe`, for building software with agents. You agree what to build with one long-lived session, and agents build it test-first, with separate agents reviewing the code and its tests.
 
 ## Install
 
@@ -19,11 +19,12 @@ Then start a new session, or run `/reload-plugins`.
 | **spike** agent | Answers a question before something is decided: a fact to dig out, such as an API's contract, or one only trying settles, such as whether two systems can be connected. It writes only throwaway code outside the repository and returns a finding. |
 | **clarifier** agent | Plans from a brief without building. Two run at once, and where their plans differ, the brief is unclear. |
 | **decision-finder** agent | Reads a brief and lists every choice in it, or missing from it, that is yours to make rather than an agent's, such as the first web stack in a repo filed as an assumption. It runs beside the clarifiers. |
-| **code-writer** agent | Builds an agreed brief to a merge request with a green pipeline. It has the test-writer write the failing tests, writes the least code that passes them without changing them, has the code-reviewer and test-reviewer review it, then opens the merge request and watches CI. |
-| **test-writer** agent | Writes the failing tests from the brief before any code, at the cheapest level that fails on a wrong build, and holds one more example per rule back. |
+| **code-writer** agent | Builds an agreed brief to a merge request with a green pipeline. It writes the failing tests from the brief first, at the cheapest level that fails on a wrong build, then the least code that passes them without changing them. It has the code-reviewer and test-reviewer review it, then opens the merge request and watches CI. |
 | **code-reviewer** agent | Reviews the change against the brief, read-only, and proves or drops each finding. |
 | **test-reviewer** agent | Reviews the change's tests beside the code-reviewer, read-only: whether each test fails on a wrong build, whether the code was built to the tests honestly, and whether the tests' oracles, data and claims hold up. |
 
-The session running alignment checks the merge request touches no test after the red commit, and runs the held-back tests itself.
+The session running alignment checks the merge request changes tests only in its red commits.
+
+[experiments/](experiments/) holds the experiments behind this design, each with a spec to run it again and its results.
 
 MIT license.
