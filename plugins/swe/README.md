@@ -1,6 +1,6 @@
 # swe
 
-1 skill and 6 agents for building software with Claude Code agents. The alignment skill agrees with you what to build and writes a brief. The spike agent answers open questions, clarifiers check the brief, the decision-finder lists the choices in it that are yours, and the code-writer builds it to a merge request with a green pipeline, writing the failing tests first, with reviews from the code-reviewer and the test-reviewer.
+1 skill and 4 agents for building software with Claude Code agents. You type `/swe:story` with a story. The story skill maps where it lands, asks you what could go wrong, and writes a brief. The spike agent answers open questions, and the code-writer builds the brief to a merge request with a green pipeline, writing the failing tests first, with reviews from the code-reviewer and the test-reviewer.
 
 ```bash
 claude plugin marketplace add DaveBben/swe-skills
