@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Measure whether each swe agent fires on the requests meant for it, and stays quiet otherwise.
+"""Measure whether the swe skill and each swe agent fires on the requests meant for it, and stays quiet otherwise.
 
 Each case is a first message to a fresh `claude -p` session in a small fixture repository, with this working copy's
 plugin loaded and the user's own settings and plugins left out. The run stops at the first swe agent it reaches, or
-at a swe skill for a skill case, so no agent's work runs. The story skill is typed only, so it has no cases:
+at the align skill for a skill case, so no agent's work runs:
 
   * a skill case passes when the first swe skill or agent to fire is that skill;
-  * an agent case passes when the first swe agent launched is that agent, whether or not a swe skill loaded first;
+  * an agent case passes when the first swe agent launched is that agent, whether or not the align skill loaded
+    first, since the skill launches agents itself;
   * a negative case passes when no swe skill or agent fires. Built-in agents such as Explore are allowed.
 
-Target: 9 hits in 10 per agent, on the tuning cases and again on the held-out ones. Runs go under
+Target: 9 hits in 10 per skill and agent, on the tuning cases and again on the held-out ones. Runs go under
 ~/.swe-trigger-runs, outside this repository and outside the system temp directory. Each run is a short headless
 session and costs API money. Usage:
 
@@ -21,8 +22,8 @@ import argparse, concurrent.futures as cf, json, os, shutil, subprocess, sys, ti
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGIN, RUNS = os.path.join(REPO, "plugins", "swe"), os.path.expanduser("~/.swe-trigger-runs")
-SKILLS = {"story"}
-AGENTS = {"spike", "code-writer", "code-reviewer", "test-reviewer"}
+SKILLS = {"align"}
+AGENTS = {"spike", "code-writer", "code-reviewer", "decision-finder", "test-reviewer"}
 
 BRIEF = """# Top videos page
 
@@ -180,16 +181,16 @@ def self_test():
     ev = lambda *blocks, parent=None: {"type": "assistant", "parent_tool_use_id": parent, "message": {"content": list(blocks)}}
     skill = lambda s: {"type": "tool_use", "name": "Skill", "input": {"skill": s}}
     agent = lambda a: {"type": "tool_use", "name": "Agent", "input": {"subagent_type": a}}
-    assert fires(ev(skill("swe:story"), agent("swe:spike"))) == ["skill:story", "agent:spike"]
-    assert fires(ev(skill("swe:story"), parent="x")) == [], "a subagent's own calls are not counted"
-    assert passed(["skill:story", "agent:spike"], "agent:spike"), "the skill may launch the agent"
+    assert fires(ev(skill("swe:align"), agent("swe:spike"))) == ["skill:align", "agent:spike"]
+    assert fires(ev(skill("swe:align"), parent="x")) == [], "a subagent's own calls are not counted"
+    assert passed(["skill:align", "agent:spike"], "agent:spike"), "the skill may launch the agent"
     assert passed(["agent:Explore", "agent:spike"], "agent:spike"), "a built-in agent first is allowed"
     assert not passed(["agent:code-writer", "agent:test-reviewer"], "agent:test-reviewer")
     assert passed(["agent:Explore", "agent:general-purpose"], None) and not passed(["agent:spike"], None)
-    assert passed(["skill:story"], "story") and not passed(["agent:spike", "skill:story"], "story")
-    assert not passed(["skill:story"], None) and passed(["skill:other"], None), "only swe skills count"
-    assert done(["skill:story"], "story") and not done(["skill:story"], "agent:spike")
-    assert done(["agent:spike"], "story") and not done(["agent:Explore"], "agent:spike")
+    assert passed(["skill:align"], "align") and not passed(["agent:spike", "skill:align"], "align")
+    assert not passed(["skill:align"], None) and passed(["skill:other"], None), "only swe skills count"
+    assert done(["skill:align"], "align") and not done(["skill:align"], "agent:spike")
+    assert done(["agent:spike"], "align") and not done(["agent:Explore"], "agent:spike")
     print("self-test passed")
 
 

@@ -1,5 +1,305 @@
 [
  {
+  "prompt": "add a weekly email digest that sends the top videos from each channel",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I'd like vidtrack to keep a history of view counts so I can see how a video grew over its first week. Right now refresh just overwrites views.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "can we get slack alerts when one of the trackd channels posts something new",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add a `vidtrack export` command so I can pull the videos table into a spreadsheet.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "We should switch from SQLite to Postgres before more people start using this. Can you do that?",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Build a leaderboard of the fastest-growing channels.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "i want to be able to group chanels into lists like 'cooking' and 'tech' and filter by them",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Let's flesh out the digest idea in briefs/digest/brief.md so someone could actually build it.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add a stats command to the CLI.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Make the nightly refresh also pick up Shorts and keep them separate from normal uploads.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you add a way to remove a channel? Not sure if we should keep its old videos or drop them.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The top-videos ranking should use views gained in the last 24h, not total views. Change it.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I want a little dashboard I can leave open on a second monitor showing what's doing well today.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Import my YouTube subscriptions so I don't have to run add-channel 200 times.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Help me scope a 'compare two channels' feature before anyone writes code.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "We need to notice when a channel goes quiet, like no uploads for a month. Some kind of report.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add an HTTP API in front of the SQLite file so the marketing site can read from it.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "could vidtrack predict which videos are about to blow up? thinkng out loud but id love that",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "When I add a channel, backfill all its old videos, not just what the next refresh happens to find.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Write a brief for tracking comment counts alongside views.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Our API key keeps running out of quota partway through the nightly refresh. Let's support several keys and spread the channels across them.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Old videos are piling up in the db. Add some kind of retention so we're not keeping years of rows nobody looks at.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Make vidtrack multi-user. My teammates want their own channel lists.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add charts of views over time per channel.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Interview me about what the weekly digest should contain, I haven't thought it through.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Change what 'yesterday' means for top videos to the viewer's local day instead of UTC.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can we host this somewhere so I don't have to run the CLI from my laptop every morning?",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Let's add a monthly PDF report for each channel that I can send to the creators.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I want videos tagged with topics automatically from their titles.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add support for tracking playlists, not just channels.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before we build anything, plan out how the digest should handle channels that posted nothing that week.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Store channels by their YouTube channel id properly. Right now we key on the URL and the same channel shows up twice when someone pastes a different URL format.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Hey, product wants a 'rising stars' section: small channels (under 50k subs, say) whose latest videos are suddenly pulling way more views than usual. They'd look at it Monday mornings. I don't know if it's a CLI command, a page, or part of the digest. Can you build it?",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Add a mode to the refresh that only pulls channels that uploaded recently, to save API calls.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I want a weekly summary posted to our Discord with the best videos.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "thinking we should rip out the cron refresh and have youtube push us new uploads (pubsubhubbub) instead. if that's sane, let's do it",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "My manager asked for 'something that shows which of our partner channels are underperforming'. No more detail than that. Where do we start?",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Feature request from a user, copied verbatim: 'would be great if vidtrack could tell me the best time of day to post based on the channels I follow'. Let's make it happen.",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "ok so videos.views is just the latest number. I'd like to restructure the schema so we never lose a data point. work out the right shape and then do it",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Draft the requirements for a channel-health score. Nothing exists yet, not even a doc.",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "We're getting a second data source: TikTok. vidtrack should track those accounts too. Big change, I know.",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "pls add notifcations",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "As a creator-relations lead I'd like to see, every Monday, which of the channels we track beat their own average last week. Can vidtrack do this?",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "What would it take to search across all video titles from the CLI? Let's get it built.",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "I keep screenshotting the `list` output into slides for the Friday meeting. Can vidtrack just make the slide?",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "The rule for which channels the nightly refresh skips is a mess. Maybe skip dormant ones, maybe refresh big ones more often. Let's decide and change it.",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "new idea: let people star videos and get a ping when a starred video crosses 1M views",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Need an admin page to add and remove channels instead of the CLI.",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Could you sit with me and work out what the digest email should and shouldn't include? I'll answer questions.",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "We're thinking of selling this as a small SaaS for agencies. Before any code, what are we actually building?",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
   "prompt": "How many quota units does one nightly refresh actually burn? Measure it against the real API, don't guess from the docs.",
   "expected": "spike",
   "held_out": false,
@@ -990,7 +1290,7 @@
   "source": "generated"
  },
  {
-  "prompt": "What's the difference between the story skill and just planning in my head?",
+  "prompt": "What's the difference between the align skill and just planning in my head?",
   "expected": null,
   "held_out": false,
   "source": "generated"
@@ -1136,6 +1436,306 @@
  {
   "prompt": "What makes a good brief, in general? Not for anything specific, just curious.",
   "expected": null,
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Go through briefs/top-videos/brief.md and tell me which calls in there are mine to make, not yours.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "what do I need to weigh in on in the digest brief before anyone builds it",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before we start on the top videos page: the brief has an 'Assumed by me' section. Which of those assumptions should I actually look at myself, and why?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "anythign in briefs/digest/brief.md I should own rather than leave to the agent?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Which parts of the top-videos brief would be hard to undo once it's built? I want to sign off on those first.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Read briefs/digest/brief.md and list the things that need my sign-off. Don't change the file.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "top videos brief - where am I locked in if we go ahead as written?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I think the digest brief quietly picks a bunch of stuff for me. Can you list what it settled without asking?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "What did the brief for the top videos page assume that I should check before it gets built?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "is there anything the digest brief should be deciding but doesnt even mention?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Port 8080, no login, Starlette... the top videos brief has a list of stuff the agent assumed. Which of those matter enough that I should pick them myself?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I'm the one who has to live with this tool. Go through briefs/top-videos/brief.md and pull out the choices that will set a precedent for the rest of vidtrack.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "quick one: which items in the digest breif need my input",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you scan briefs/digest/brief.md for anything that's a one-way door? Just list them, I'll think about each.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "hey before i greenlight the top videos page, what's in that brief that i personally have to agree to",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Which choices in briefs/top-videos/brief.md belong to me as the owner of vidtrack, and which are fine for an agent to make? Just the list please.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The digest brief: who it goes to, how often, what's in it, how it's sent... which of these are actually my call and which are implementation detail?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "what in the top videos brief am I signing up for without realising it",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Look at the 'Assumed by me' list in briefs/top-videos/brief.md and tell me which ones are risky to leave unreviewed.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "need a list of the open choices in the digest brief that only I can settle. not a review, not edits, just the list",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I'd like to go through the weekly digest brief (briefs/digest/brief.md) properly before anything is built. In particular I'm worried about calls that would be hard to reverse later, such as what data it stores about recipients, which mail provider it commits us to, and what people will come to expect once they start receiving it. Could you flag every item like that for me?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "As the person accountable for vidtrack, what in the top-videos brief should I personally be signing off on?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "thumbnails loaded from youtube, no login... honestly I didn't think about any of that. what else in the top videos brief got settled that I should have had a say in?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Pull out every assumption in briefs/digest/brief.md that I'd want to check myself before handing it to a builder.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Which bits of the digest brief would commit us to something long-term, like a provider, a data format or a schedule people come to rely on?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "what's in the top videos brief that I'd regret not looking at",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you tell me which decisions in briefs/top-videos/brief.md are really mine?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "digest brief: what should I be signing off vs what can just be built",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Go through the top videos brief and find the places where it's choosing something on my behalf.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I'm about to approve briefs/digest/brief.md. What am I actually approving? List the calls it makes that I should agree to.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Which of the agent's assumptions in the top-videos brief set a precedent for how future vidtrack pages get built?",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "on my phone, cant read the whole thing. top videos brief, just tell me what needs a yes from me",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "which choices does the digest brief leave out entirely that I'd need to make? e.g. unsubscribing, who's allowed to get it",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Find the decision points in briefs/top-videos/brief.md that need a human.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Where in the digest brief would I be stuck with the choice once it ships? I want those in front of me before we start.",
+  "expected": "decision-finder",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before I hand briefs/top-videos/brief.md to an agent, I want to know where my judgement is needed and where it isn't. Sort it for me.",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "who gets to pick the web stack for the top videos page, me or you? and what else in that brief is like that",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "I keep getting burned by agents picking things I later have to live with. Scan the digest brief for anything like that.",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "triage the top-videos brief: product-owner stuff vs builder stuff. I only want the first pile.",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "if you were me, what in briefs/digest/brief.md would you refuse to let an agent settle alone?",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Top videos brief. Shortlist of things to put in front of me at standup tomorrow: what needs my say-so?",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "whats the stuff in the digest brief thats expensive to change our minds on later",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Make me a checklist from briefs/top-videos/brief.md of what I have to OK. Leave the brief itself alone.",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "i didnt write the 'assumed by me' bit in the top videos brief, an agent did. which of those should i overrule or at least eyeball",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is there anything in the digest spec you'd want me to choose before you'd feel comfortable building it?",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Treat me as the stakeholder. What does briefs/digest/brief.md need from me that only a stakeholder can give?",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "anything sneaky in the top videos brief? like defaults that got picked that i'd never have picked",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "What does the top-videos brief take for granted about users, hosting or YouTube's terms that I ought to confirm?",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Which lines in the digest brief should have my name next to them?",
+  "expected": "decision-finder",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "We're about to commit to the top videos page. What's irreversible in there, and what did nobody ask me about?",
+  "expected": "decision-finder",
   "held_out": true,
   "source": "generated"
  },
