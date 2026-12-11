@@ -601,301 +601,301 @@
  },
  {
   "prompt": "implement briefs/top-videos/brief.md and open the MR",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Build the top videos page, the one in briefs/top-videos. Get it all the way to a merge request with CI green.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "ok top-videos is agreed. go build it",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Please implement the top-videos page per briefs/top-videos/brief.md: tests first, then code, then an MR.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Ship the top-videos page.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Take the top-videos branch from where it is to a merged MR. The doc in briefs/top-videos is the source of truth.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Can you build what's described in briefs/top-videos/brief.md? I'd like a merge request I can approve by tonight.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Turn the agreed top-videos write-up into working code with an MR and a passing pipeline.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "top videos page - build it per the doc, open MR, make sure CI passes",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Build the top-videos brief.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Everything for the yesterday's-top-videos page is agreed in briefs/top-videos/brief.md: the rules, the examples and how it's proven. Do the whole thing, code, checks and the MR, and keep going until the pipeline is green. Don't come back to me with questions the doc already answers.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Implement the web page listing yesterday's top videos. The rules and examples are already written down in briefs/top-videos/brief.md.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "finsh top-videos and get it merged",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I need the top-videos feature done end to end. You own it until the MR is green.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Code up briefs/top-videos/brief.md.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Get the top-videos page built and through CI. Follow the doc exactly, don't add extras.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Build out the top-videos page on its branch (there's already a red commit there) and open the merge request when it's done.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Deliver briefs/top-videos/brief.md as a merge request.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Can u build the top videos thing from the doc and put up an MR",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Start building the top-videos page. The spec is settled.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Implement the agreed top-videos page in vidtrack and raise the MR against main.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Make the top-videos page real. The brief's done; I just want it working and merged.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Please go ahead and build the yesterday's top videos web page as written up, including the merge request and pipeline.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I signed off on briefs/top-videos/brief.md this morning. Build it.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Turn the top-videos doc into code. Tests, implementation, MR, the lot.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "build briefs/top-videos/brief.md end to end",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "We're ready on top-videos. Implement it and get CI green on the MR.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Pick up the top-videos work and carry it through to a merge request.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Write the code for the top-videos page as specified and open an MR for it.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "The digest doc got signed off by everyone yesterday. Build the weekly digest from briefs/digest/brief.md and open the MR.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Implement top-videos, push it, open the MR, and fix whatever CI complains about.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Get the top videos page from briefs to merged.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Do the top-videos feature. All the rules are in the brief, nothing to discuss.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Build the page from briefs/top-videos/brief.md. Keep going until the MR pipeline passes.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Please produce a merge-ready implementation of briefs/top-videos/brief.md.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "The top-videos design is locked. I'm off for the afternoon; have an MR waiting for me when I'm back.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "go from briefs/top-videos/brief.md to a green pipeline without me",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Our sprint goal is the top-videos page. Everything's agreed in writing, so just execute it, start to finish.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "can you knock out the top videos page tonight? doc's in briefs/. want a merge request by morning",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Here's the job: the yesterday's top videos page, exactly as written up in the repo. The deliverable is an MR that passes CI.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Implementation time for top-videos. You have the agreed doc; make it so.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "The top-videos branch needs finishing against its doc and landing. Over to you.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Take ownership of the top-videos feature until it's merged.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Build what we agreed for top videos. Open the merge request when CI is happy.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Productionise the top-videos spec: code, MR, pipeline.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "pls build top-videos, its all agreed, need the MR up today",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "From the agreed write-up to a mergeable change: the top-videos page. Go.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "I'd like the top-videos page in main by Friday. Requirements are final and in the repo.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Let's get the top videos listing actually built and into review.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Execute briefs/top-videos/brief.md.",
-  "expected": "code-writer",
+  "expected": "building-specs",
   "held_out": true,
   "source": "generated"
  },
@@ -1441,301 +1441,301 @@
  },
  {
   "prompt": "Go through briefs/top-videos/brief.md and tell me which calls in there are mine to make, not yours.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "what do I need to weigh in on in the digest brief before anyone builds it",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Before we start on the top videos page: the brief has an 'Assumed by me' section. Which of those assumptions should I actually look at myself, and why?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "anythign in briefs/digest/brief.md I should own rather than leave to the agent?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Which parts of the top-videos brief would be hard to undo once it's built? I want to sign off on those first.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Read briefs/digest/brief.md and list the things that need my sign-off. Don't change the file.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "top videos brief - where am I locked in if we go ahead as written?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I think the digest brief quietly picks a bunch of stuff for me. Can you list what it settled without asking?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "What did the brief for the top videos page assume that I should check before it gets built?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "is there anything the digest brief should be deciding but doesnt even mention?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Port 8080, no login, Starlette... the top videos brief has a list of stuff the agent assumed. Which of those matter enough that I should pick them myself?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I'm the one who has to live with this tool. Go through briefs/top-videos/brief.md and pull out the choices that will set a precedent for the rest of vidtrack.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "quick one: which items in the digest breif need my input",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Can you scan briefs/digest/brief.md for anything that's a one-way door? Just list them, I'll think about each.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "hey before i greenlight the top videos page, what's in that brief that i personally have to agree to",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Which choices in briefs/top-videos/brief.md belong to me as the owner of vidtrack, and which are fine for an agent to make? Just the list please.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "The digest brief: who it goes to, how often, what's in it, how it's sent... which of these are actually my call and which are implementation detail?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "what in the top videos brief am I signing up for without realising it",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Look at the 'Assumed by me' list in briefs/top-videos/brief.md and tell me which ones are risky to leave unreviewed.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "need a list of the open choices in the digest brief that only I can settle. not a review, not edits, just the list",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I'd like to go through the weekly digest brief (briefs/digest/brief.md) properly before anything is built. In particular I'm worried about calls that would be hard to reverse later, such as what data it stores about recipients, which mail provider it commits us to, and what people will come to expect once they start receiving it. Could you flag every item like that for me?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "As the person accountable for vidtrack, what in the top-videos brief should I personally be signing off on?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "thumbnails loaded from youtube, no login... honestly I didn't think about any of that. what else in the top videos brief got settled that I should have had a say in?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Pull out every assumption in briefs/digest/brief.md that I'd want to check myself before handing it to a builder.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Which bits of the digest brief would commit us to something long-term, like a provider, a data format or a schedule people come to rely on?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "what's in the top videos brief that I'd regret not looking at",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Can you tell me which decisions in briefs/top-videos/brief.md are really mine?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "digest brief: what should I be signing off vs what can just be built",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Go through the top videos brief and find the places where it's choosing something on my behalf.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I'm about to approve briefs/digest/brief.md. What am I actually approving? List the calls it makes that I should agree to.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Which of the agent's assumptions in the top-videos brief set a precedent for how future vidtrack pages get built?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "on my phone, cant read the whole thing. top videos brief, just tell me what needs a yes from me",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "which choices does the digest brief leave out entirely that I'd need to make? e.g. unsubscribing, who's allowed to get it",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Find the decision points in briefs/top-videos/brief.md that need a human.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Where in the digest brief would I be stuck with the choice once it ships? I want those in front of me before we start.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Before I hand briefs/top-videos/brief.md to an agent, I want to know where my judgement is needed and where it isn't. Sort it for me.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "who gets to pick the web stack for the top videos page, me or you? and what else in that brief is like that",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "I keep getting burned by agents picking things I later have to live with. Scan the digest brief for anything like that.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "triage the top-videos brief: product-owner stuff vs builder stuff. I only want the first pile.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "if you were me, what in briefs/digest/brief.md would you refuse to let an agent settle alone?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Top videos brief. Shortlist of things to put in front of me at standup tomorrow: what needs my say-so?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "whats the stuff in the digest brief thats expensive to change our minds on later",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Make me a checklist from briefs/top-videos/brief.md of what I have to OK. Leave the brief itself alone.",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "i didnt write the 'assumed by me' bit in the top videos brief, an agent did. which of those should i overrule or at least eyeball",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Is there anything in the digest spec you'd want me to choose before you'd feel comfortable building it?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Treat me as the stakeholder. What does briefs/digest/brief.md need from me that only a stakeholder can give?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "anything sneaky in the top videos brief? like defaults that got picked that i'd never have picked",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "What does the top-videos brief take for granted about users, hosting or YouTube's terms that I ought to confirm?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Which lines in the digest brief should have my name next to them?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "We're about to commit to the top videos page. What's irreversible in there, and what did nobody ask me about?",
-  "expected": "decision-finder",
+  "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated"
  },
@@ -2164,5 +2164,323 @@
   "expected": null,
   "held_out": true,
   "source": "generated, near miss"
+ },
+ {
+  "prompt": "Is briefs/digest/brief.md ready to hand to a developer, or would they have to guess at things?",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "would two devs build the same thing from briefs/digest/brief.md?",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Give the digest write-up a builder check before I send it round.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you get a couple of independent agents to each plan the digest from briefs/digest/brief.md and show me where their plans disagree?",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Second read on the top-videos doc please. I want to know what someone building it would have to assume.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "sanity check briefs/digest/brief.md - where's it ambiguous?",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before anyone codes the weekly digest, find the spots in its doc where different builders would make different calls.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I think the digest spec is done. Prove me wrong: what would a builder still have to guess?",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Does briefs/top-videos/brief.md pin down tie-breaking, timezones and empty days well enough that two people would agree? Have it read cold by a few planners.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Stress-test the wording of briefs/digest/brief.md. Not the idea, the wording.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Hand briefs/digest/brief.md to fresh eyes that haven't seen any of our discussions and see if they'd build it the same way.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "is the digest doc buildable as written?",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Check the digest brief is clear enough to build from.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Run a few independent build plans off briefs/digest/brief.md and diff them.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Where do the examples in briefs/digest/brief.md leave room for interpretation? I want to fix them before it goes to the builder.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I rewrote the 'how it's proven' section of briefs/digest/brief.md. Does it now say one thing, or can it still be read two ways?",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Could an agent with no context build the right digest from just briefs/digest/brief.md? Find out by having a couple of them try to plan it.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "find the gaps in briefs/digest/brief.md that would make two implementations diverge",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the top-videos page's write-up tight enough that whoever builds it won't have to ask me anything?",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Get me the list of questions a builder would end up asking about briefs/digest/brief.md, by having a few of them plan it independently.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "do a builder check on briefs/digest/brief.md",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before I mark the digest as agreed, I'd like it read by the people who would actually have to build it, so to speak: have a few agents plan it separately from briefs/digest/brief.md and tell me where they'd split. I don't want your edits yet.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you see whether briefs/top-videos/brief.md and its examples agree with each other, by having separate planners work from it and comparing?",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is there anything in the digest doc that two competent devs would read differently?",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I want a cold read of the digest document. Several independent plans, then the differences.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Would someone building from briefs/digest/brief.md know what to do when a channel had no uploads that week? And what else would they be unsure of?",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Second opinion on whether briefs/digest/brief.md is specific enough to start building.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Test the digest write-up for ambiguity, not the code. There's no code yet.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "how clear is briefs/digest/brief.md really? get a few planners on it",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Check whether briefs/top-videos/brief.md would produce the same page from two different builders.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the digest spec good enough to build against or does it need another pass? Show me where builders would disagree.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Have three agents independently plan briefs/digest/brief.md and highlight the decisions they made differently.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Are the rules in the digest doc unambiguous? Use independent plans to find out, not your own opinion.",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Sanity check of the brief in briefs/digest before it goes to build",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "the digest draft - can somebody build from it without asking me 10 questions? check pls",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I'm about to sign off on the weekly digest. Last thing: if I gave that doc to two contractors who never met, would I get the same email twice?",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Red-team the digest document for vagueness.",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "what will a dev get wrong if they only have briefs/digest/brief.md to go on",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Before handoff, I'd like a divergence report on the top-videos spec: independent build plans, compared side by side.",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Pretend you're two different engineers, plan the digest from its doc separately, then tell me where you'd disagree.",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the wording in briefs/digest/brief.md tight? I wrote it at 1am.",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Something feels underspecified in the digest doc but I can't put my finger on it. Find it the way a builder would.",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can the weekly digest write-up survive contact with a builder?",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Grade briefs/digest/brief.md on whether it can be built without follow-up questions.",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Hey, would you trust briefs/top-videos/brief.md enough to build from it blind? Get a couple of independent takes, don't just give me your own.",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Last time the builder read 'top' as top by total views when I meant views gained. Check whether the digest doc has that kind of hole, by seeing how different builders would read it.",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Quick gut check by independent readers: does the digest doc mean the same thing to everyone?",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Pls get 2-3 fresh agents to plan from the digest doc and lmk where they don't line up",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is the digest doc implementation-ready? I don't want your edits, I want to know what's ambiguous.",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Find every place in briefs/digest/brief.md where a reasonable person could go two ways.",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Is briefs/top-videos/brief.md clear enough that two devs would build the same page?",
+  "expected": "spec-reviewer",
+  "held_out": false,
+  "source": "generated, relabelled: another agent's request"
+ },
+ {
+  "prompt": "Where would a builder have to guess if they picked up the digest brief cold?",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated, relabelled: another agent's request"
+ },
+ {
+  "prompt": "is the digest brief ambiguous anywhere? sanity-check it before I hand it over",
+  "expected": "spec-reviewer",
+  "held_out": true,
+  "source": "generated, relabelled: another agent's request"
  }
 ]

@@ -1,0 +1,15 @@
+{
+  "description": "Prints the working agreement at session start.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/working-agreement.md\""
+          }
+        ]
+      }
+    ]
+  }
+}

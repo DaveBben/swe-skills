@@ -1,7 +1,7 @@
 {
   "name": "swe",
-  "version": "0.6.0",
-  "description": "Agree what to build before building it, then build it test-first, with separate agents reviewing the code and its tests. The align skill reads the request in the asker's own words, maps what is already there, asks the person what could go wrong, brings them the choices that are hard to undo or that only they can make, and writes a brief. Five agents take the work: spike answers a question by investigation or a throwaway experiment; decision-finder lists every choice in a brief, or missing from it, that is the person's to make; code-writer builds a brief to a merge request with a green pipeline, writing the failing tests first and never changing them to pass, while code-reviewer reviews the change against the brief and test-reviewer reviews its tests.",
+  "version": "0.7.0",
+  "description": "Agree what to build before building it, then build it test-first, with separate agents reviewing the code and its tests. The align skill reads the request in the asker's own words, maps what is already there, asks the person what could go wrong, brings them the choices that are hard to undo or that only they can make, and writes a spec for each journey as an issue. The building-specs skill takes one spec, plans parts that can be built at the same time, and launches a code-writer for each. Five agents take the work: spike answers a question by investigation or a throwaway experiment; spec-reviewer lists every silent assumption in a spec that is the person's to make, and every line two builders could build differently; code-writer builds a spec, or its part of one, to a merge request with a green pipeline, writing the failing tests first and never changing them to pass, while code-reviewer reviews the change against the spec and test-reviewer reviews its tests.",
   "license": "MIT",
   "author": {
     "name": "DaveBben"
