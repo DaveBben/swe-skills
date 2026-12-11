@@ -2482,5 +2482,125 @@
   "expected": "spec-reviewer",
   "held_out": true,
   "source": "generated, relabelled: another agent's request"
+ },
+ {
+  "prompt": "can you break docs/prd-digest.md down into stories? one draft ticket per user journey pls",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated 2026-12-11: split a requirements document"
+ },
+ {
+  "prompt": "Here's a chunk of the PRD for the digest feature:\n\n- A user can run `vidtrack digest` to see new videos since their last refresh\n- A user can mute a channel from the digest without deleting it\n- A user can get the digest emailed weekly\n\nWhat separate stories are in here? Write each one up as a draft Jira ticket.",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated 2026-12-11: split a requirements document"
+ },
+ {
+  "prompt": "VID-30 is the epic for the channel tagging PRD. split the prd into stories, I want to see the individual user journeys before we put anything in the sprint",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated 2026-12-11: split a requirements document"
+ },
+ {
+  "prompt": "PM just dropped docs/prd-watch-later.md on us. i think theres like 4 or 5 stories hiding in it, can you pull them out and draft a ticket for each",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated 2026-12-11: split a requirements document"
+ },
+ {
+  "prompt": "need to turn this PRD into stories:\n\nGoal: let people export their tracked channels.\nMust: export to CSV and JSON.\nMust: choose which columns.\nShould: schedule a nightly export.\n\ndraft tickets please, one per story",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated 2026-12-11: split a requirements document"
+ },
+ {
+  "prompt": "refine VID-12 with me before I start on it. the acceptance criteria are basically empty",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated 2026-12-11: fill in a ticket"
+ },
+ {
+  "prompt": "Story VID-18 says \"As a user I want to archive a channel so it stops showing up in vidtrack list\". thats all we have. can you help me refine it, AC, edge cases, open questions, so its ready to build",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated 2026-12-11: fill in a ticket"
+ },
+ {
+  "prompt": "we have a story 'vidtrack refresh should skip channels that were refreshed in the last hour'. it needs refining, what's missing before someone can pick it up?",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated 2026-12-11: fill in a ticket"
+ },
+ {
+  "prompt": "VID-41 needs acceptance criteria and i'm not sure we know enough to write them. help me work out the unknowns on this story",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated 2026-12-11: fill in a ticket"
+ },
+ {
+  "prompt": "Backlog refinement is tomorrow and VID-27 (show video duration in vidtrack list) is a one-liner. Can we get the story into shape for an agent to build: the details, acceptance criteria, whatever's still undecided",
+  "expected": "align",
+  "held_out": false,
+  "source": "generated 2026-12-11: fill in a ticket"
+ },
+ {
+  "prompt": "product sent over a requirements doc for playlist support (docs/requirements-playlists.md). carve it up into tickets for me, one per thing a user actually does",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated 2026-12-11: split a requirements document"
+ },
+ {
+  "prompt": "Got these requirements from our PM, pasted below. It's really several pieces of work glued together, can you seperate them into individual Jira drafts?\n\n1. Track playlists as well as channels\n2. Show an unwatched count per channel\n3. Mark a video as watched from the CLI\n4. Weekly summary of what was added",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated 2026-12-11: split a requirements document"
+ },
+ {
+  "prompt": "groom VID-33 for me. right now its just a title, 'dedupe videos across channels', and nobody could pick it up as is",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated 2026-12-11: fill in a ticket"
+ },
+ {
+  "prompt": "this ticket isn't ready for dev: \"Let users set a refresh interval per channel\". flesh it out with me, what does done look like and what don't we know yet",
+  "expected": "align",
+  "held_out": true,
+  "source": "generated 2026-12-11: fill in a ticket"
+ },
+ {
+  "prompt": "summarise docs/prd-digest.md in three bullets",
+  "expected": null,
+  "held_out": false,
+  "source": "generated 2026-12-11: mentions a document or ticket, asks for neither"
+ },
+ {
+  "prompt": "whats the status of VID-12?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated 2026-12-11: mentions a document or ticket, asks for neither"
+ },
+ {
+  "prompt": "there's a typo in the title of story VID-18, 'chanel' should be 'channel'. fix it",
+  "expected": null,
+  "held_out": false,
+  "source": "generated 2026-12-11: mentions a document or ticket, asks for neither"
+ },
+ {
+  "prompt": "who is assigned to VID-27 and when was the ticket last updated",
+  "expected": null,
+  "held_out": false,
+  "source": "generated 2026-12-11: mentions a document or ticket, asks for neither"
+ },
+ {
+  "prompt": "Move VID-33 over to Done, it shipped on Friday.",
+  "expected": null,
+  "held_out": true,
+  "source": "generated 2026-12-11: mentions a document or ticket, asks for neither"
+ },
+ {
+  "prompt": "does the requirements doc for playlists say when they want it delivered? just need the date for my standup",
+  "expected": null,
+  "held_out": true,
+  "source": "generated 2026-12-11: mentions a document or ticket, asks for neither"
  }
 ]

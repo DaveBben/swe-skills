@@ -2,7 +2,7 @@
 
 A spec covers one journey: a person starts somewhere and ends with a result they value. Keep these sections, in this order. Write "none" under a section with nothing in it, so a reader knows it was considered.
 
-Start with a title, the repository and its base branch. When the request was split, say which spec this is, and which specs must be built before it.
+Start with a title, the repository and its base branch. When the request was split, say which spec this is, and which specs must be built before it. When it came from a document someone else owns, such as a requirements document, add a Covers line: the items in it this spec answers, by their number or a link. Don't copy them, because a copy drifts.
 
 ## What
 
@@ -12,13 +12,17 @@ What the person can do once this is built, and what they see, from start to end.
 
 The reason, quoted in the asker's own words. Then how they will use it, and what would make them stop trusting it.
 
+## Data
+
+A table of each value the change reads, makes or stores. For each: where it comes from, its type with one example from the real data, where it is kept and for how long, and who can read it. Mark what is new.
+
 ## Data flow
 
-One diagram: the path the change takes, each repository it crosses, what it reads, calls and writes, and what reads its output downstream. Mark what is new, and give file paths.
+One diagram: the path the data takes, each repository it crosses, what the change reads, calls and writes, and what reads its output downstream. Mark what is new, and give file paths.
 
-## New values
+## Failures
 
-A table of each new value and where it comes from.
+What the running change does when a step breaks. A table of each step in the flow that can fail, such as an outside call, bad input, a limit that is reached or a run that stops halfway. For each: what the person sees, what is kept and what is undone, whether it is tried again, and the ID of the criterion that proves it.
 
 ## Acceptance criteria
 
@@ -35,14 +39,14 @@ Each reason this went badly a month after it shipped. The person's reasons come 
 
 ## Unknowns
 
-What isn't known yet, the search or spike that would settle each, and the decision it changes. A spec is not ready to build while an unknown could change a criterion.
+What isn't known yet, the search or spike that would settle each, who will do it, with its ticket when that isn't you, and the decision it changes. A spec is not ready to build while an unknown could change a criterion.
 
 ## Implementation decisions
 
 A table of each decision, what was chosen, and who chose it: the person or you. The person's come first, then yours with the riskiest first. It holds:
 
 * each module the change adds or changes, and its interface: what it takes, what it returns and what it raises. What is inside a module is the builder's;
-* stored data: each new table, column and key, how long rows are kept, and who can read them;
+* stored data: each choice under Data that is hard to change once rows exist, such as a key, what a column means or how long rows are kept;
 * each contract with something outside the change, such as an API, a file format, a setting or a vendor;
 * anything else that takes more than new code to undo.
 
@@ -52,6 +56,10 @@ A table of each decision, what was chosen, and who chose it: the person or you. 
 * The existing tests and fixtures to build on, and any that are too slow to reuse.
 * What is faked and what is real.
 * What no test can prove, and the check on the real thing that stands in for it.
+
+## Rollout and deployment
+
+How the change reaches the people who use it, in order: each migration and backfill, each new setting or secret and where it is set, which repository or service goes out first, and whether it starts switched off. Then how to tell it is working once live, and how to turn it off or go back, with what happens to data written in the meantime.
 
 ## Out of scope
 

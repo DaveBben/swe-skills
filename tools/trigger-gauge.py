@@ -22,7 +22,7 @@ import argparse, concurrent.futures as cf, json, os, shutil, subprocess, sys, ti
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGIN, RUNS = os.path.join(REPO, "plugins", "swe"), os.path.expanduser("~/.swe-trigger-runs")
-SKILLS = {"align"}
+SKILLS = {"align", "building-specs"}
 AGENTS = {"spike", "code-writer", "code-reviewer", "spec-reviewer", "test-reviewer"}
 
 BRIEF = """# Top videos page
