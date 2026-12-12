@@ -1,301 +1,301 @@
 [
  {
   "prompt": "add a weekly email digest that sends the top videos from each channel",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I'd like vidtrack to keep a history of view counts so I can see how a video grew over its first week. Right now refresh just overwrites views.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "can we get slack alerts when one of the trackd channels posts something new",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Add a `vidtrack export` command so I can pull the videos table into a spreadsheet.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "We should switch from SQLite to Postgres before more people start using this. Can you do that?",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Build a leaderboard of the fastest-growing channels.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "i want to be able to group chanels into lists like 'cooking' and 'tech' and filter by them",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Let's flesh out the digest idea in briefs/digest/brief.md so someone could actually build it.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Add a stats command to the CLI.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Make the nightly refresh also pick up Shorts and keep them separate from normal uploads.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Can you add a way to remove a channel? Not sure if we should keep its old videos or drop them.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "The top-videos ranking should use views gained in the last 24h, not total views. Change it.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I want a little dashboard I can leave open on a second monitor showing what's doing well today.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Import my YouTube subscriptions so I don't have to run add-channel 200 times.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Help me scope a 'compare two channels' feature before anyone writes code.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "We need to notice when a channel goes quiet, like no uploads for a month. Some kind of report.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Add an HTTP API in front of the SQLite file so the marketing site can read from it.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "could vidtrack predict which videos are about to blow up? thinkng out loud but id love that",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "When I add a channel, backfill all its old videos, not just what the next refresh happens to find.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Write a brief for tracking comment counts alongside views.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Our API key keeps running out of quota partway through the nightly refresh. Let's support several keys and spread the channels across them.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Old videos are piling up in the db. Add some kind of retention so we're not keeping years of rows nobody looks at.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Make vidtrack multi-user. My teammates want their own channel lists.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Add charts of views over time per channel.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Interview me about what the weekly digest should contain, I haven't thought it through.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Change what 'yesterday' means for top videos to the viewer's local day instead of UTC.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Can we host this somewhere so I don't have to run the CLI from my laptop every morning?",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Let's add a monthly PDF report for each channel that I can send to the creators.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I want videos tagged with topics automatically from their titles.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Add support for tracking playlists, not just channels.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Before we build anything, plan out how the digest should handle channels that posted nothing that week.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Store channels by their YouTube channel id properly. Right now we key on the URL and the same channel shows up twice when someone pastes a different URL format.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Hey, product wants a 'rising stars' section: small channels (under 50k subs, say) whose latest videos are suddenly pulling way more views than usual. They'd look at it Monday mornings. I don't know if it's a CLI command, a page, or part of the digest. Can you build it?",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Add a mode to the refresh that only pulls channels that uploaded recently, to save API calls.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I want a weekly summary posted to our Discord with the best videos.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "thinking we should rip out the cron refresh and have youtube push us new uploads (pubsubhubbub) instead. if that's sane, let's do it",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "My manager asked for 'something that shows which of our partner channels are underperforming'. No more detail than that. Where do we start?",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Feature request from a user, copied verbatim: 'would be great if vidtrack could tell me the best time of day to post based on the channels I follow'. Let's make it happen.",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "ok so videos.views is just the latest number. I'd like to restructure the schema so we never lose a data point. work out the right shape and then do it",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Draft the requirements for a channel-health score. Nothing exists yet, not even a doc.",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "We're getting a second data source: TikTok. vidtrack should track those accounts too. Big change, I know.",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "pls add notifcations",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "As a creator-relations lead I'd like to see, every Monday, which of the channels we track beat their own average last week. Can vidtrack do this?",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "What would it take to search across all video titles from the CLI? Let's get it built.",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "I keep screenshotting the `list` output into slides for the Friday meeting. Can vidtrack just make the slide?",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "The rule for which channels the nightly refresh skips is a mess. Maybe skip dormant ones, maybe refresh big ones more often. Let's decide and change it.",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "new idea: let people star videos and get a ping when a starred video crosses 1M views",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Need an admin page to add and remove channels instead of the CLI.",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Could you sit with me and work out what the digest email should and shouldn't include? I'll answer questions.",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "We're thinking of selling this as a small SaaS for agencies. Before any code, what are we actually building?",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated"
  },
@@ -2167,403 +2167,403 @@
  },
  {
   "prompt": "Is briefs/digest/brief.md ready to hand to a developer, or would they have to guess at things?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "would two devs build the same thing from briefs/digest/brief.md?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Give the digest write-up a builder check before I send it round.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Can you get a couple of independent agents to each plan the digest from briefs/digest/brief.md and show me where their plans disagree?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Second read on the top-videos doc please. I want to know what someone building it would have to assume.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "sanity check briefs/digest/brief.md - where's it ambiguous?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Before anyone codes the weekly digest, find the spots in its doc where different builders would make different calls.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I think the digest spec is done. Prove me wrong: what would a builder still have to guess?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Does briefs/top-videos/brief.md pin down tie-breaking, timezones and empty days well enough that two people would agree? Have it read cold by a few planners.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Stress-test the wording of briefs/digest/brief.md. Not the idea, the wording.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Hand briefs/digest/brief.md to fresh eyes that haven't seen any of our discussions and see if they'd build it the same way.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "is the digest doc buildable as written?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Check the digest brief is clear enough to build from.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Run a few independent build plans off briefs/digest/brief.md and diff them.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Where do the examples in briefs/digest/brief.md leave room for interpretation? I want to fix them before it goes to the builder.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I rewrote the 'how it's proven' section of briefs/digest/brief.md. Does it now say one thing, or can it still be read two ways?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Could an agent with no context build the right digest from just briefs/digest/brief.md? Find out by having a couple of them try to plan it.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "find the gaps in briefs/digest/brief.md that would make two implementations diverge",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Is the top-videos page's write-up tight enough that whoever builds it won't have to ask me anything?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Get me the list of questions a builder would end up asking about briefs/digest/brief.md, by having a few of them plan it independently.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "do a builder check on briefs/digest/brief.md",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Before I mark the digest as agreed, I'd like it read by the people who would actually have to build it, so to speak: have a few agents plan it separately from briefs/digest/brief.md and tell me where they'd split. I don't want your edits yet.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Can you see whether briefs/top-videos/brief.md and its examples agree with each other, by having separate planners work from it and comparing?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Is there anything in the digest doc that two competent devs would read differently?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I want a cold read of the digest document. Several independent plans, then the differences.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Would someone building from briefs/digest/brief.md know what to do when a channel had no uploads that week? And what else would they be unsure of?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Second opinion on whether briefs/digest/brief.md is specific enough to start building.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Test the digest write-up for ambiguity, not the code. There's no code yet.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "how clear is briefs/digest/brief.md really? get a few planners on it",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Check whether briefs/top-videos/brief.md would produce the same page from two different builders.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Is the digest spec good enough to build against or does it need another pass? Show me where builders would disagree.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Have three agents independently plan briefs/digest/brief.md and highlight the decisions they made differently.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Are the rules in the digest doc unambiguous? Use independent plans to find out, not your own opinion.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Sanity check of the brief in briefs/digest before it goes to build",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "the digest draft - can somebody build from it without asking me 10 questions? check pls",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I'm about to sign off on the weekly digest. Last thing: if I gave that doc to two contractors who never met, would I get the same email twice?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Red-team the digest document for vagueness.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "what will a dev get wrong if they only have briefs/digest/brief.md to go on",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Before handoff, I'd like a divergence report on the top-videos spec: independent build plans, compared side by side.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Pretend you're two different engineers, plan the digest from its doc separately, then tell me where you'd disagree.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Is the wording in briefs/digest/brief.md tight? I wrote it at 1am.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Something feels underspecified in the digest doc but I can't put my finger on it. Find it the way a builder would.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Can the weekly digest write-up survive contact with a builder?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Grade briefs/digest/brief.md on whether it can be built without follow-up questions.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Hey, would you trust briefs/top-videos/brief.md enough to build from it blind? Get a couple of independent takes, don't just give me your own.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Last time the builder read 'top' as top by total views when I meant views gained. Check whether the digest doc has that kind of hole, by seeing how different builders would read it.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Quick gut check by independent readers: does the digest doc mean the same thing to everyone?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Pls get 2-3 fresh agents to plan from the digest doc and lmk where they don't line up",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Is the digest doc implementation-ready? I don't want your edits, I want to know what's ambiguous.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Find every place in briefs/digest/brief.md where a reasonable person could go two ways.",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Is briefs/top-videos/brief.md clear enough that two devs would build the same page?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": false,
   "source": "generated, relabelled: another agent's request"
  },
  {
   "prompt": "Where would a builder have to guess if they picked up the digest brief cold?",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated, relabelled: another agent's request"
  },
  {
   "prompt": "is the digest brief ambiguous anywhere? sanity-check it before I hand it over",
-  "expected": "spec-reviewer",
+  "expected": "story-reviewer",
   "held_out": true,
   "source": "generated, relabelled: another agent's request"
  },
  {
   "prompt": "can you break docs/prd-digest.md down into stories? one draft ticket per user journey pls",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated 2026-12-11: split a requirements document"
  },
  {
   "prompt": "Here's a chunk of the PRD for the digest feature:\n\n- A user can run `vidtrack digest` to see new videos since their last refresh\n- A user can mute a channel from the digest without deleting it\n- A user can get the digest emailed weekly\n\nWhat separate stories are in here? Write each one up as a draft Jira ticket.",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated 2026-12-11: split a requirements document"
  },
  {
   "prompt": "VID-30 is the epic for the channel tagging PRD. split the prd into stories, I want to see the individual user journeys before we put anything in the sprint",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated 2026-12-11: split a requirements document"
  },
  {
   "prompt": "PM just dropped docs/prd-watch-later.md on us. i think theres like 4 or 5 stories hiding in it, can you pull them out and draft a ticket for each",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated 2026-12-11: split a requirements document"
  },
  {
   "prompt": "need to turn this PRD into stories:\n\nGoal: let people export their tracked channels.\nMust: export to CSV and JSON.\nMust: choose which columns.\nShould: schedule a nightly export.\n\ndraft tickets please, one per story",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated 2026-12-11: split a requirements document"
  },
  {
   "prompt": "refine VID-12 with me before I start on it. the acceptance criteria are basically empty",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated 2026-12-11: fill in a ticket"
  },
  {
   "prompt": "Story VID-18 says \"As a user I want to archive a channel so it stops showing up in vidtrack list\". thats all we have. can you help me refine it, AC, edge cases, open questions, so its ready to build",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated 2026-12-11: fill in a ticket"
  },
  {
   "prompt": "we have a story 'vidtrack refresh should skip channels that were refreshed in the last hour'. it needs refining, what's missing before someone can pick it up?",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated 2026-12-11: fill in a ticket"
  },
  {
   "prompt": "VID-41 needs acceptance criteria and i'm not sure we know enough to write them. help me work out the unknowns on this story",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated 2026-12-11: fill in a ticket"
  },
  {
   "prompt": "Backlog refinement is tomorrow and VID-27 (show video duration in vidtrack list) is a one-liner. Can we get the story into shape for an agent to build: the details, acceptance criteria, whatever's still undecided",
-  "expected": "align",
+  "expected": "story",
   "held_out": false,
   "source": "generated 2026-12-11: fill in a ticket"
  },
  {
   "prompt": "product sent over a requirements doc for playlist support (docs/requirements-playlists.md). carve it up into tickets for me, one per thing a user actually does",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated 2026-12-11: split a requirements document"
  },
  {
   "prompt": "Got these requirements from our PM, pasted below. It's really several pieces of work glued together, can you seperate them into individual Jira drafts?\n\n1. Track playlists as well as channels\n2. Show an unwatched count per channel\n3. Mark a video as watched from the CLI\n4. Weekly summary of what was added",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated 2026-12-11: split a requirements document"
  },
  {
   "prompt": "groom VID-33 for me. right now its just a title, 'dedupe videos across channels', and nobody could pick it up as is",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated 2026-12-11: fill in a ticket"
  },
  {
   "prompt": "this ticket isn't ready for dev: \"Let users set a refresh interval per channel\". flesh it out with me, what does done look like and what don't we know yet",
-  "expected": "align",
+  "expected": "story",
   "held_out": true,
   "source": "generated 2026-12-11: fill in a ticket"
  },
@@ -2602,5 +2602,365 @@
   "expected": null,
   "held_out": true,
   "source": "generated 2026-12-11: mentions a document or ticket, asks for neither"
+ },
+ {
+  "prompt": "briefs/digest/brief.md is agreed. Before anything gets built, let's work out how we're going to build it.",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "digest brief: let's figure out the build",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "The Monday email one is signed off. Can we talk through the technical side before I start?",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "I've got the weekly digest brief sitting there with the rules settled. What I don't have is any idea where the list of subscribers would live. Help me think that through.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "For the digest in briefs/digest, what should we use to send the email? Plain SMTP, a provider like Postmark, something else? I want to settle that first.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "How should the weekly digest be put together technically? The brief covers what it does but not how.",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Thinking aloud: the digest brief says best videos of the week, but we only store the latest view count, so we'd need history somewhere. Can we work out the data side before building?",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Go through briefs/digest/brief.md with me and decide what happens when a send fails halfway down the recipient list.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "The digest brief is done as far as the rules go. Next step is the technical plan, so let's do that now.",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Need to pin down how the weekly email gets scheduled and run in production. Brief is at briefs/digest/brief.md, nothing's built.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Time to design the weekly digest from the agreed brief. Nothing exists yet.",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "What's the architecture for the digest email going to be? Brief's agreed and I want this settled before we build.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Turn the digest brief into a technical spec with me. The what is settled, the how isn't.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "where do we keep the mail provider's API key for the digest thing? and who gets to see recipient addresses? want to sort the security side of that brief before it's built",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Does the digest belong as another step in the nightly refresh or as its own command? Let's decide that against the brief first.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "the weekly best-videos email: brief is agreed, how do we actually make it? give me options",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Help me choose an implementation approach for the digest brief. Not building yet, just deciding.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Digest brief next. I want to go through the moving parts: what picks the videos, what renders the email, what sends it, and how they hand off to each other.",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Before we start on briefs/digest, I'd like to agree how it rolls out: who gets the first emails, and how we switch it off if it goes wrong.",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "We agreed the rules for the weekly digest last week. Now I need to decide what schema changes it needs. Can you take me through it?",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "ok so digest. brief's written. what's the tech approach?",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Let's do the technical breakdown for the email digest brief: components, storage, failure handling, the lot.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "How would we stop the same digest going out twice if the job reruns? I'd like that settled for the digest brief before it gets built.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Read the digest brief and interview me about how it should be built.",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Which tables and columns does the Monday digest need that we don't have? Brief is in briefs/digest. Let's work it out together before any building.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Just got assigned VID-7. The acceptance criteria are all agreed, so help me work out how to build it.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "issue 14: rules are settled, nothing built. let's decide the approach",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Issue #22 (CSV export of a channel's videos) is ready to pick up. How should we structure it?",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "VID-12 has been groomed and accepted. Before I touch anything I want to think through where the alert thresholds get stored.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "For the story 'Notify me when a video passes 100k views', the behaviour is agreed. Let's talk through how the notification gets delivered and what we do if delivery fails.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "I picked up ticket VID-19 this morning, tag channels by topic. The ticket is clear on what it should do. Can you help me design it?",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "What's the best way to go about issue 31 technically? It's written up and agreed, just hasn't been started.",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Story: 'Track subscriber counts over time'. Agreed in planning. I need to decide how the history is kept in SQLite before it's built.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "VID-23, how do we build this? everything in the ticket is signed off",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Let's work out the architecture for issue 9, the one about pulling stats from a second video platform. The requirements are agreed already.",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "I'm about to start on the 'Remove a channel and its videos' story. The rules are written down. What technical decisions do I need to make first? Take me through them.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Need a technical design for VID-4 (retry failed refreshes). What's wanted is agreed in the ticket.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Issue 17 is the one where people can share a read-only link to their channel list. Scope is agreed. How do we keep that secure? I want it settled before building.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "ticket VID-31 landed on me. it's the daily snapshot one, fully written up. where do i start on the how?",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "For issue #8, let's decide how the new report command talks to the db layer and whether refresh has to change. The what is already agreed in the issue.",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Can we plan how VID-15 gets deployed? It adds a second scheduled job. The ticket's accepted but nobody has started.",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "The story 'Flag videos whose views dropped' has its rules and examples agreed. I'm wondering whether the comparison should happen at refresh time or at read time. Let's think it through.",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Spec out the technical side of issue 27 with me. Product side is done.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "How would you approach VID-9? It's the quota-aware refresh ticket, already agreed with the team, not started.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Before issue 40 gets built I want the data model nailed down. The issue itself is agreed and only covers behaviour.",
+  "expected": "spec",
+  "held_out": true,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "I've been handed the 'Import channels from a text file' story. Requirements are final. Help me decide the implementation plan: file format, error cases, where it plugs into the CLI.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "VID-28: what should happen if the YouTube API is down when this runs? I want the failure behaviour decided up front. Ticket is agreed, unbuilt.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "Let's go from the agreed ticket to a build plan for VID-2, the per-channel refresh interval one.",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "issue 35 is ready for technical design, can we do that now",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "We signed off the 'Weekly growth report' story on Friday. What pieces does it need and how do they fit with what's in vidtrack already?",
+  "expected": "spec",
+  "held_out": false,
+  "source": "generated 2026-12-12: design an agreed story"
+ },
+ {
+  "prompt": "How does the nightly refresh get its view counts? Explain what refresh.py does.",
+  "expected": null,
+  "held_out": false,
+  "source": "generated 2026-12-12: near the spec skill, asks for something else"
+ },
+ {
+  "prompt": "What happens in vidtrack/cli.py when I run add-channel for a channel that's already in the database?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated 2026-12-12: near the spec skill, asks for something else"
+ },
+ {
+  "prompt": "How are videos linked to channels in db.py?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated 2026-12-12: near the spec skill, asks for something else"
+ },
+ {
+  "prompt": "Where does the list command get its ordering from?",
+  "expected": null,
+  "held_out": true,
+  "source": "generated 2026-12-12: near the spec skill, asks for something else"
+ },
+ {
+  "prompt": "How does SQLite cope with two processes writing at the same time?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated 2026-12-12: near the spec skill, asks for something else"
+ },
+ {
+  "prompt": "In general, what's the difference between sending mail over SMTP and using an HTTP email API?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated 2026-12-12: near the spec skill, asks for something else"
+ },
+ {
+  "prompt": "What's the daily quota on the YouTube Data API and how is it counted?",
+  "expected": null,
+  "held_out": false,
+  "source": "generated 2026-12-12: near the spec skill, asks for something else"
+ },
+ {
+  "prompt": "Show me the current tables and their columns.",
+  "expected": null,
+  "held_out": true,
+  "source": "generated 2026-12-12: near the spec skill, asks for something else"
+ },
+ {
+  "prompt": "Summarise the digest brief in three bullet points.",
+  "expected": null,
+  "held_out": false,
+  "source": "generated 2026-12-12: near the spec skill, asks for something else"
+ },
+ {
+  "prompt": "What does the top-videos brief say? Just the short version.",
+  "expected": null,
+  "held_out": true,
+  "source": "generated 2026-12-12: near the spec skill, asks for something else"
  }
 ]

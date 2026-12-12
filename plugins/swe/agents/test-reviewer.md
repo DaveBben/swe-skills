@@ -20,7 +20,7 @@ A code-reviewer agent reviews the code beside you. Leave the code's correctness,
 
 ## 1. Read
 
-* **Read the spec:** the acceptance criteria, which are its rules, and their examples, the data, its flow and the failures, the implementation and testing decisions, and what is out of scope.
+* **Read the spec:** the acceptance criteria, which are its rules, and their examples, the design area by area, above all the data, reliability and testing, and what is out of scope.
 * **Read the repository's own rules,** then its test runner, test configuration and fixtures, then the diff's test files, then the code each test reaches, and the real callers and upstream sources that feed that code.
 * **Find the red commits,** whose messages start `test: red`. Tests change only in those.
 * **You may have been given the code-writer's table** of which test proves which rule, and the wrong build each fails. Each row is a claim to check, not a fact.

@@ -18,7 +18,7 @@ Review the change between the branch and its base, `git diff <base>...<branch>`,
 
 ## 1. Read
 
-* **Read the spec:** the acceptance criteria, which are its rules, and their examples, the data, its flow and the failures, the implementation decisions, and what is out of scope.
+* **Read the spec:** the acceptance criteria, which are its rules, and their examples, the design area by area, above all the data, the architecture and its interfaces, security and reliability, and what is out of scope.
 * **Read the repository's own rules,** then the diff's test files, then each changed file and each changed definition's users, such as a function's callers, a view on a changed table, or a module that reads a changed variable.
 
 ## 2. Find

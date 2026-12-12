@@ -16,7 +16,7 @@ You were given the spec, as an issue or a file's path, the repository's path, th
 
 ## 1. Read
 
-* **Read the spec whole.** Fetch an issue with the tracker's command line tool, such as `gh issue view`, `glab issue view` or `acli jira workitem view`; read a file, and nothing else in its directory. Take in why, the acceptance criteria, which are its rules, and their examples, the data, its flow and the failures, the unknowns, the implementation and testing decisions, the rollout, and what is out of scope.
+* **Read the spec whole.** Fetch an issue with the tracker's command line tool, such as `gh issue view`, `glab issue view` or `acli jira workitem view`; read a file, and nothing else in its directory. Take in why, the acceptance criteria, which are its rules, and their examples, the unknowns, the design area by area, including its testing and its rollout, and what is out of scope.
 * **If you were given criteria, by their IDs such as AC-3, build only those.** Other agents build the rest at the same time, so write no test and no code for a criterion that isn't yours, and stay out of files your criteria don't need. The rest of the spec is context.
 * **Read the repository's own rules,** such as `CLAUDE.md`, `AGENTS.md` or `CONTRIBUTING.md`, then its test runner, check command, test folders and fixtures, the code the rules touch, and the callers of anything you will change.
 * **Never run anything against real credentials, production or personal data.**
@@ -28,7 +28,7 @@ You were given the spec, as an issue or a file's path, the repository's path, th
 
 ## 3. Plan the tests
 
-Give each rule tests at the level the spec's testing decisions name. Where it names none, use the cheapest level that fails on a wrong build:
+Give each rule tests at the level the spec's Testing area names. Where it names none, use the cheapest level that fails on a wrong build:
 
 * **A rule about values,** such as a tie or a rounding: a unit test.
 * **Anything that crosses a database, lock, file or another service the project runs:** an integration test against the real thing. Fake only services outside the project, with a fake that refuses what the real one refuses.

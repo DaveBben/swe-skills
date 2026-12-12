@@ -1,6 +1,6 @@
 # Guide for agents
 
-`swe-skills` is one Claude Code plugin, `swe`. A session runs the align skill with the person, agrees what to build and why, and writes it down as a spec. The building-specs skill then splits a spec among the plugin's agents. It is made for Claude Code only, so skills and agents may rely on Claude Code's agents, tools and frontmatter.
+`swe-skills` is one Claude Code plugin, `swe`. A session runs the story skill with the person, agrees what to build and why, and writes it down as a story. The spec skill then works out the design with the person and adds it to the story, which makes it a spec. The building-specs skill then splits a spec among the plugin's agents. It is made for Claude Code only, so skills and agents may rely on Claude Code's agents, tools and frontmatter.
 
 Definition of done: `claude plugin validate .`
 
@@ -8,9 +8,10 @@ Definition of done: `claude plugin validate .`
 
 * `.claude-plugin/marketplace.json`: the marketplace, `swe-skills`, with its one plugin.
 * `plugins/swe/.claude-plugin/plugin.json` and a README.
-* `plugins/swe/skills/align/`: the skill that agrees a change and writes its specs, and `spec-template.md`, the sections of a spec. Claude loads the skill when a request fits its description, and the person can type `/swe:align`.
+* `plugins/swe/skills/story/`: the skill that agrees what a change must do and why, and writes its stories, and `story-template.md`, the sections of a story. Claude loads the skill when a request fits its description, and the person can type `/swe:story`.
+* `plugins/swe/skills/spec/`: the skill that holds the design discussion with the person when a story is picked up, and `spec-template.md`, the areas of the design. It adds the design to the story's issue, which makes it a spec.
 * `plugins/swe/skills/building-specs/`: the skill that builds one spec. It plans parts that can run at the same time and launches a code-writer for each.
-* `plugins/swe/agents/`: `spike`, `spec-reviewer`, `code-writer`, `code-reviewer` and `test-reviewer`. Each code-writer writes the failing tests for its part of a spec, builds, launches the code-reviewer and test-reviewer together, opens the merge request and watches CI.
+* `plugins/swe/agents/`: `spike`, `story-reviewer`, `spec-reviewer`, `code-writer`, `code-reviewer` and `test-reviewer`. Each code-writer writes the failing tests for its part of a spec, builds, launches the code-reviewer and test-reviewer together, opens the merge request and watches CI.
 * `plugins/swe/hooks/`: `hooks.json` runs at session start and prints `working-agreement.md` into the session. It reaches the session, not the agents it launches.
 * `tools/trigger-gauge.py` checks that each skill and each agent fire on the requests meant for them and stay quiet on others, over `tools/trigger-cases.json`: about 50 phrases per part and 57 negatives, typed into a fixture repository. The target is 9 hits in 10 for each part, on the tuning phrases and again on the held-out ones. Rerun it after changing a `description`, and never copy a phrase's wording into a description.
 * `experiments/` holds one folder per experiment on the plugin's design, each with a `SPEC.md` to run it again from nothing and a `RESULTS.md`. `experiments/harness/` holds the scripts, prompts and task list they share.
@@ -20,7 +21,7 @@ Definition of done: `claude plugin validate .`
 
 * **Ground every decision.** Record in `research/alignment-evidence.md` what backs a new or changed line, how strong it is, the date, and who decided it.
 * **Skills and agent prompts cite no sources.** The agents running them have never read the research.
-* **The align skill stays short.** It holds the steps one change goes through, in order, and the reason for each. Keep it under 30 lines, and change it only after the same failure has happened twice. Agents can hold longer steps, because each does one job and returns.
+* **The story and spec skills stay short.** Each holds the steps one change goes through, in order, and the reason for each. Keep each under 30 lines, and change it only after the same failure has happened twice. Agents can hold longer steps, because each does one job and returns.
 * **Check Claude Code behaviour against its docs** (`https://code.claude.com/docs/en/<page>.md`) before relying on it, and say what you verified and what you didn't. For example, a skill's `model` applies only when the person types its command.
 * **Runtime reach:** only `plugins/swe/skills/`, `plugins/swe/agents/` and `plugins/swe/hooks/working-agreement.md` reach a session or an agent. A term this repo coins is defined in the file that uses it.
 * **Version:** keep the version in `plugin.json` equal to the `marketplace.json` entry, and bump both together.

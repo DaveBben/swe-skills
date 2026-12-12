@@ -9,11 +9,12 @@
     {
       "name": "swe",
       "source": "./plugins/swe",
-      "description": "Agree what to build before building it, then build it test-first, with separate agents reviewing the code and its tests. The align skill reads the request in the asker's own words, maps what is already there, asks the person what could go wrong, brings them the choices that are hard to undo or that only they can make, and writes a spec for each journey as an issue. The building-specs skill takes one spec, plans parts that can be built at the same time, and launches a code-writer for each. Five agents take the work: spike answers a question by investigation or a throwaway experiment; spec-reviewer lists every silent assumption in a spec that is the person's to make, and every line two builders could build differently; code-writer builds a spec, or its part of one, to a merge request with a green pipeline, writing the failing tests first and never changing them to pass, while code-reviewer reviews the change against the spec and test-reviewer reviews its tests.",
-      "version": "0.8.0",
+      "description": "Agree what to build before building it, then build it test-first, with separate agents reviewing the code and its tests. The story skill reads the request in the asker's own words, asks the person what could go wrong, and writes a story for each journey as an issue: what it must do, why, and its acceptance criteria. The spec skill then holds the design discussion with the person one area at a time, from the interface, the stack and sign-in through the data, security, failures, scale and rollout: it proposes each area as it would be built, names every choice in it so nothing is assumed silently, and writes what they agree into the story. The building-specs skill takes one spec, plans parts that can be built at the same time, and launches a code-writer for each. Six agents take the work: spike answers a question by investigation or a throwaway experiment; story-reviewer lists a story's vague lines and the behaviour it does not handle; spec-reviewer lists what in a design was never settled with the person, and the decisions that cannot both hold; code-writer builds a spec, or its part of one, to a merge request with a green pipeline, writing the failing tests first and never changing them to pass, while code-reviewer reviews the change against the spec and test-reviewer reviews its tests.",
+      "version": "0.9.0",
       "license": "MIT",
       "skills": [
-        "./skills/align",
+        "./skills/story",
+        "./skills/spec",
         "./skills/building-specs"
       ],
       "author": {
