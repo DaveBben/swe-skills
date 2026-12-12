@@ -1,6 +1,6 @@
 # Guide for agents
 
-`swe-skills` is one Claude Code plugin, `swe`. A session runs the story skill with the person, agrees what to build and why, and writes it down as a story. The spec skill then works out the design with the person and adds it to the story, which makes it a spec. The building-specs skill then splits a spec among the plugin's agents. It is made for Claude Code only, so skills and agents may rely on Claude Code's agents, tools and frontmatter.
+`swe-skills` is one Claude Code plugin, `swe`. For a whole product, a session first runs the prd skill and writes a PRD whose requirements the stories link back to. A session runs the story skill with the person, agrees what to build and why, and writes it down as a story. The spec skill then works out the design with the person and adds it to the story, which makes it a spec. The building skill then splits a spec among the plugin's agents. It is made for Claude Code only, so skills and agents may rely on Claude Code's agents, tools and frontmatter.
 
 Definition of done: `claude plugin validate .`
 
@@ -8,10 +8,13 @@ Definition of done: `claude plugin validate .`
 
 * `.claude-plugin/marketplace.json`: the marketplace, `swe-skills`, with its one plugin.
 * `plugins/swe/.claude-plugin/plugin.json` and a README.
+* `plugins/swe/skills/prd/`: the skill that agrees a product's problem, goals and scope, and writes a PRD of numbered high-level requirements, and `prd-template.md`. The story skill splits an agreed PRD into stories.
 * `plugins/swe/skills/story/`: the skill that agrees what a change must do and why, and writes its stories, and `story-template.md`, the sections of a story. Claude loads the skill when a request fits its description, and the person can type `/swe:story`.
 * `plugins/swe/skills/spec/`: the skill that holds the design discussion with the person when a story is picked up, and `spec-template.md`, the areas of the design. It adds the design to the story's issue, which makes it a spec.
-* `plugins/swe/skills/building-specs/`: the skill that builds one spec. It plans parts that can run at the same time and launches a code-writer for each.
-* `plugins/swe/agents/`: `spike`, `story-reviewer`, `spec-reviewer`, `code-writer`, `code-reviewer` and `test-reviewer`. Each code-writer writes the failing tests for its part of a spec, builds, launches the code-reviewer and test-reviewer together, opens the merge request and watches CI.
+* `plugins/swe/skills/building/`: the skill that builds one spec. It plans parts that can run at the same time and launches a code-writer for each.
+* `plugins/swe/skills/bug/`: the skill that reproduces, files, triages and reviews bugs, with `references/triage.md` and `references/escape.md`. It hands a fix to a code-writer.
+* `plugins/swe/skills/spike/`: the skill that frames a spike with the person, runs it now or files it, and records its finding. It launches general-purpose subagents to do the investigation, which read `references/run.md`; `references/integration.md` holds the questions for a new third-party API.
+* `plugins/swe/agents/`: `explorer`, `story-reviewer`, `spec-reviewer`, `code-writer`, `code-reviewer` and `test-reviewer`. Each code-writer writes the failing tests for its part of a spec, builds, launches the code-reviewer and test-reviewer together, opens the merge request and watches CI.
 * `plugins/swe/hooks/`: `hooks.json` runs at session start and prints `working-agreement.md` into the session. It reaches the session, not the agents it launches.
 * `tools/trigger-gauge.py` checks that each skill and each agent fire on the requests meant for them and stay quiet on others, over `tools/trigger-cases.json`: about 50 phrases per part and 57 negatives, typed into a fixture repository. The target is 9 hits in 10 for each part, on the tuning phrases and again on the held-out ones. Rerun it after changing a `description`, and never copy a phrase's wording into a description.
 * `experiments/` holds one folder per experiment on the plugin's design, each with a `SPEC.md` to run it again from nothing and a `RESULTS.md`. `experiments/harness/` holds the scripts, prompts and task list they share.

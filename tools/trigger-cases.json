@@ -601,301 +601,301 @@
  },
  {
   "prompt": "implement briefs/top-videos/brief.md and open the MR",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Build the top videos page, the one in briefs/top-videos. Get it all the way to a merge request with CI green.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "ok top-videos is agreed. go build it",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Please implement the top-videos page per briefs/top-videos/brief.md: tests first, then code, then an MR.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Ship the top-videos page.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Take the top-videos branch from where it is to a merged MR. The doc in briefs/top-videos is the source of truth.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Can you build what's described in briefs/top-videos/brief.md? I'd like a merge request I can approve by tonight.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Turn the agreed top-videos write-up into working code with an MR and a passing pipeline.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "top videos page - build it per the doc, open MR, make sure CI passes",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Build the top-videos brief.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Everything for the yesterday's-top-videos page is agreed in briefs/top-videos/brief.md: the rules, the examples and how it's proven. Do the whole thing, code, checks and the MR, and keep going until the pipeline is green. Don't come back to me with questions the doc already answers.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Implement the web page listing yesterday's top videos. The rules and examples are already written down in briefs/top-videos/brief.md.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "finsh top-videos and get it merged",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I need the top-videos feature done end to end. You own it until the MR is green.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Code up briefs/top-videos/brief.md.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Get the top-videos page built and through CI. Follow the doc exactly, don't add extras.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Build out the top-videos page on its branch (there's already a red commit there) and open the merge request when it's done.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Deliver briefs/top-videos/brief.md as a merge request.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Can u build the top videos thing from the doc and put up an MR",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Start building the top-videos page. The spec is settled.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Implement the agreed top-videos page in vidtrack and raise the MR against main.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Make the top-videos page real. The brief's done; I just want it working and merged.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Please go ahead and build the yesterday's top videos web page as written up, including the merge request and pipeline.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I signed off on briefs/top-videos/brief.md this morning. Build it.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Turn the top-videos doc into code. Tests, implementation, MR, the lot.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "build briefs/top-videos/brief.md end to end",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "We're ready on top-videos. Implement it and get CI green on the MR.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Pick up the top-videos work and carry it through to a merge request.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Write the code for the top-videos page as specified and open an MR for it.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "The digest doc got signed off by everyone yesterday. Build the weekly digest from briefs/digest/brief.md and open the MR.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Implement top-videos, push it, open the MR, and fix whatever CI complains about.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Get the top videos page from briefs to merged.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Do the top-videos feature. All the rules are in the brief, nothing to discuss.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Build the page from briefs/top-videos/brief.md. Keep going until the MR pipeline passes.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Please produce a merge-ready implementation of briefs/top-videos/brief.md.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "The top-videos design is locked. I'm off for the afternoon; have an MR waiting for me when I'm back.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "go from briefs/top-videos/brief.md to a green pipeline without me",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Our sprint goal is the top-videos page. Everything's agreed in writing, so just execute it, start to finish.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "can you knock out the top videos page tonight? doc's in briefs/. want a merge request by morning",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Here's the job: the yesterday's top videos page, exactly as written up in the repo. The deliverable is an MR that passes CI.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Implementation time for top-videos. You have the agreed doc; make it so.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "The top-videos branch needs finishing against its doc and landing. Over to you.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Take ownership of the top-videos feature until it's merged.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Build what we agreed for top videos. Open the merge request when CI is happy.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Productionise the top-videos spec: code, MR, pipeline.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "pls build top-videos, its all agreed, need the MR up today",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "From the agreed write-up to a mergeable change: the top-videos page. Go.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "I'd like the top-videos page in main by Friday. Requirements are final and in the repo.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Let's get the top videos listing actually built and into review.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Execute briefs/top-videos/brief.md.",
-  "expected": "building-specs",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },

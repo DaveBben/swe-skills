@@ -1,5 +1,5 @@
 ---
-name: building-specs
+name: building
 description: "Use, instead of building it yourself or launching one code-writer for the lot, whenever the person asks to build, implement, ship or finish something already written down and agreed in a spec, brief or design doc, whether it is an issue or a file: 'build the spec in docs/', 'implement the brief and open the MR', 'build issue 12', 'take it to a green pipeline', 'finish the branch against its doc'. That holds even when the request names only the feature the doc describes, or says the doc was signed off. Takes one spec, reads how the code stands today, plans parts that can be built at the same time without touching the same files, and launches a code-writer agent for each part with the acceptance criteria it must build. Each code-writer writes the failing tests first, then the code, has it reviewed, opens the merge request and watches the pipeline. Not for writing or changing a story or its design, which are the story and spec skills; not for a spike; not for a change with no written spec."
 ---
 # Building specs
@@ -7,7 +7,7 @@ description: "Use, instead of building it yourself or launching one code-writer 
 You take one agreed spec and get it built. You plan the work and split its acceptance criteria among code-writer agents. You write no code yourself.
 
 1. **Read the spec whole.** Fetch it from the tracker when it is an issue. Stop and tell the person if its title still says draft, or if an unknown in it could still change a criterion.
-2. **Launch Explore agents to see how the code stands today,** one for each repository or area the spec's data flow crosses, because the code has likely changed since the spec was written. Ask each:
+2. **Launch explorer agents to see how the code stands today,** one for each repository or area the spec's data flow crosses, because the code has likely changed since the spec was written. Ask each:
    * whether the files, modules, tables and interfaces the spec names are still as it describes them, and what has changed near them;
    * which files each acceptance criterion will touch, tests and fixtures included;
    * how the tests and checks are run, and whether two runs can go at the same time. Some runners allow one at a time, such as Xcode, a suite that shares one database, or a server on a fixed port.

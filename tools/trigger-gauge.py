@@ -22,8 +22,8 @@ import argparse, concurrent.futures as cf, json, os, shutil, subprocess, sys, ti
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGIN, RUNS = os.path.join(REPO, "plugins", "swe"), os.path.expanduser("~/.swe-trigger-runs")
-SKILLS = {"story", "spec", "building-specs"}
-AGENTS = {"spike", "code-writer", "code-reviewer", "spec-reviewer", "story-reviewer", "test-reviewer"}
+SKILLS = {"prd", "story", "spec", "building", "bug", "spike"}
+AGENTS = {"explorer", "code-writer", "code-reviewer", "spec-reviewer", "story-reviewer", "test-reviewer"}
 
 BRIEF = """# Top videos page
 
@@ -181,16 +181,16 @@ def self_test():
     ev = lambda *blocks, parent=None: {"type": "assistant", "parent_tool_use_id": parent, "message": {"content": list(blocks)}}
     skill = lambda s: {"type": "tool_use", "name": "Skill", "input": {"skill": s}}
     agent = lambda a: {"type": "tool_use", "name": "Agent", "input": {"subagent_type": a}}
-    assert fires(ev(skill("swe:story"), agent("swe:spike"))) == ["skill:story", "agent:spike"]
+    assert fires(ev(skill("swe:story"), agent("swe:explorer"))) == ["skill:story", "agent:explorer"]
     assert fires(ev(skill("swe:story"), parent="x")) == [], "a subagent's own calls are not counted"
-    assert passed(["skill:story", "agent:spike"], "agent:spike"), "the skill may launch the agent"
-    assert passed(["agent:Explore", "agent:spike"], "agent:spike"), "a built-in agent first is allowed"
+    assert passed(["skill:story", "agent:explorer"], "agent:explorer"), "the skill may launch the agent"
+    assert passed(["agent:Explore", "agent:explorer"], "agent:explorer"), "a built-in agent first is allowed"
     assert not passed(["agent:code-writer", "agent:test-reviewer"], "agent:test-reviewer")
-    assert passed(["agent:Explore", "agent:general-purpose"], None) and not passed(["agent:spike"], None)
-    assert passed(["skill:story"], "story") and not passed(["agent:spike", "skill:story"], "story")
+    assert passed(["agent:Explore", "agent:general-purpose"], None) and not passed(["agent:explorer"], None)
+    assert passed(["skill:story"], "story") and not passed(["agent:explorer", "skill:story"], "story")
     assert not passed(["skill:story"], None) and passed(["skill:other"], None), "only swe skills count"
-    assert done(["skill:story"], "story") and not done(["skill:story"], "agent:spike")
-    assert done(["agent:spike"], "story") and not done(["agent:Explore"], "agent:spike")
+    assert done(["skill:story"], "story") and not done(["skill:story"], "agent:explorer")
+    assert done(["agent:explorer"], "story") and not done(["agent:Explore"], "agent:explorer")
     print("self-test passed")
 
 

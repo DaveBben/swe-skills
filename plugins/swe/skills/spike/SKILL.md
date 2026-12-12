@@ -1,0 +1,25 @@
+---
+name: spike
+description: "Use first, instead of investigating or experimenting in this conversation, whenever a question has to be settled by trying before something is decided or built, or a spike is to be framed, filed, reviewed or recorded: measuring something against a real API or database, trying whether two systems work together or whether something locks, loses data, breaks or scales, comparing settings or approaches by running them, timing or load-testing, checking how a library or API really behaves in a case that matters, or a throwaway prototype, clickable mock or mock-up of a page or email to react to. People say 'try it', 'find out whether', 'measure', 'does it actually', 'proof of concept', 'mock up', 'throwaway', 'write a spike for whether Postgres full-text search is fast enough', 'create a spike ticket that blocks the export story', 'is this spike well framed' or 'what do we need to learn about the Stripe API before we commit'. Also when the story or spec skill meets an unknown that could change a criterion or a hard-to-undo choice. Not for a fact one document, the source or one read-only command answers, which an explorer agent finds; not for the real change; not for debugging why something already broke. Agrees the spike's four frame lines with the person, runs it now or files it as a ticket blocking the work it unblocks, launches subagents to do the investigation in a scratch directory, and records what they found."
+---
+# Spike
+
+A spike is a timeboxed question whose answer changes a decision. When a document, the source or one read-only command answers it, there is no spike: launch an explorer agent instead and say so in a line. This skill agrees the question with the person and records the answer. Subagents do the investigation, so the digging stays out of this conversation.
+
+1. **Frame it with the person in four lines,** because a spike with no decision behind it or no bar to miss answers nothing:
+
+   ```text
+   Decision: pass → <next step>; fail → <next step>
+   Question: <a falsifiable outcome with its bar, on realistic data at a stated size, load and environment, such as "under 200 ms at 1,000 rows on staging">
+   Finish line: <the signal that answers it, or the person's verdict where only they can judge>
+   Timebox: <a day by default, 3 at most; no story points>
+   ```
+
+   Propose each line with your recommendation and let the person change it. For a new third-party API or platform, take the questions from [references/integration.md](references/integration.md).
+2. **Check the frame.** It fails when pass and fail lead to the same step; when no result could miss the bar; on toy data or with no stated size, load or environment; when it holds several questions, each of which is its own spike; when the question will not fit the timebox; or when it delivers something a user would notice, which makes it a story. Fix each with the person.
+3. **Ask whether to run it now or file it for later.** For later, file it as a ticket labelled `spike` in the team's tracker, or wherever the person says, holding the four lines and linked as blocking the story or spec it unblocks, and stop until someone picks it up. When the answer could kill the idea, write the rest of the stories after it.
+4. **Launch a general-purpose subagent on Sonnet to run it, and never run the investigation yourself,** because the reading, scripts and output would fill this conversation and an investigation done here looks the same as one done properly. Launch one per independent question, all in one message so they run together; compare approaches inside one subagent, so they go through the same measurement. Give each its four lines, the repository, the absolute path of [references/run.md](references/run.md) under this skill's base directory with the instruction to read it first, and what the person allowed: credentials, accounts, and any write to a live system. If a subagent cannot be launched, say so and stop.
+5. **Record the finding** on the ticket, or in the message when it was run now: the outcome against the bar, what it was measured on and how that differs from production, surprises, dead ends, what was decided without the person, and what is still open. Claim only what was measured. Bring the person what a subagent says needs them. A spent timebox is `inconclusive`: bring the choice to extend it by a stated amount, drop it or defer it, with your recommendation.
+6. **Take the answer back to the decision it blocks.** Change the story or spec with the person, write each follow-up as a story by the story skill, and close the spike. The code stays throwaway: never merge it.
+
+To review a spike someone wrote, check it against step 2 and report each finding as `<spike>: <rule broken> — "<quoted text>" — <fix>`. Change nothing without its owner's yes.
