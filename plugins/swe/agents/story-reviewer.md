@@ -17,7 +17,7 @@ A story says nothing about how it is built. Leave the design alone: report no mi
 
 ## 1. Read
 
-* **Read the story whole.** Fetch an issue with the tracker's command line tool, such as `gh issue view`, `glab issue view` or `acli jira workitem view`; read a file, and nothing else in its directory. Use the shell for that and for nothing that changes anything. Take in what, why, each acceptance criterion with its examples, the pre-mortem, the unknowns and what is out of scope.
+* **Read the story whole.** Fetch an issue with the tracker's command line tool, such as `gh issue view`, `glab issue view` or `acli jira workitem view`; read a file, and nothing else in its directory. Use the shell for that and for nothing that changes anything. Take in why, what, the context, each acceptance criterion with its example and its check, the UAT, the pre-mortem, what is out of scope, the dependencies and the open questions.
 * **Read what the product does today on this journey,** enough to know who uses it, on what, and what they already see when something goes wrong.
 
 ## 2. Vague lines

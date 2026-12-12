@@ -15,7 +15,7 @@ You were given the spec, as an issue or a file's path, and the repository's path
 
 ## 1. Read
 
-* **Read the spec whole.** Fetch an issue with the tracker's command line tool, such as `gh issue view`, `glab issue view` or `acli jira workitem view`; read a file, and nothing else in its directory. Use the shell for that and for nothing that changes anything. Take in the story's why, its acceptance criteria and their examples, its unknowns and what is out of scope, then each area of the design with who agreed it and when, and the decisions table.
+* **Read the spec whole.** Fetch an issue with the tracker's command line tool, such as `gh issue view`, `glab issue view` or `acli jira workitem view`; read a file, and nothing else in its directory. Use the shell for that and for nothing that changes anything. Take in the story's why, its acceptance criteria and their examples, its open questions and what is out of scope, then each area of the design with who agreed it and when, and the decisions table.
 * **Read what already settles choices:** the repository's own rules, such as `CLAUDE.md`, `AGENTS.md` or `CONTRIBUTING.md`, its decision records or ADRs, and its dependency manifest.
 * **Read the code the spec names,** enough to see what the change adds that the repository doesn't have yet.
 
