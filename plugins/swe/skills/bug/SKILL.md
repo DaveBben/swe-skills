@@ -54,4 +54,4 @@ A backlog of them: [references/triage.md](references/triage.md). Why one got out
 
 ## Fix
 
-When the person says fix it, launch a code-writer agent with the report as its spec. The reproduction is its first failing test, already seen failing. `Expected` and `Unchanged` are its acceptance criteria, `AC-1` and `AC-2`, and the fix is done when both hold.
+When the person says fix it, launch a code-writer agent with the report as its spec. The reproduction is its first failing test, already seen failing. `Expected` and `Unchanged` are its acceptance criteria, `AC-1` and `AC-2`, and the fix is done when both hold. It works in the checkout this session runs in and stops before it pushes: show the person the fix, and resume it to open the merge request when they say so.

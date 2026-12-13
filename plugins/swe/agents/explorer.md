@@ -2,8 +2,8 @@
 name: explorer
 description: "Use proactively, instead of reading or searching yourself, whenever facts have to be found and summarized before a question is asked or a decision made: what the code does today on a path, where something is defined and who calls it, what a table, file or log holds, what an issue, thread, document or web page says, or how the code stands before work is planned: 'find where X is handled', 'what does the product do today when Y', 'summarize this ticket and its comments', 'what does the API doc say about Z', 'which repositories does this flow cross'. Give it the question, the repository or place to look, and what the answer will decide. It reads and searches, changes nothing, and returns a short answer with the file and line, command or URL behind each fact. Not for running experiments or trying something to see what happens, which is the spike skill; not for reviewing a story, spec or change."
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
-model: haiku
-effort: high
+model: sonnet
+effort: medium
 ---
 # Explorer
 

@@ -2,7 +2,7 @@
 name: spec-reviewer
 description: "Use proactively, instead of judging it yourself, whenever a spec, design doc or architecture doc is to be checked before anything is built from it, for the places architectures typically fail: technology chosen before the problem, requirements with no numbers, only the happy path, no alternatives or trade-offs, services split with no reason, thin security, no migration or rollback, unclear data ownership, consistency never decided, chains of synchronous calls, no limits under load, cost, the wrong quality optimized, one-way doors treated casually: 'review this design', 'where will this architecture break', 'what would a senior architect push back on', 'is this design ready', 'what did we miss in the spec', 'how will this fail after launch'. Give it the spec, as an issue or a path, and the repository. It returns each failure it finds with the quote, the concrete case in which it breaks, and a fix, worst first, and answers whether the design understands its problem, knows what it gave up, and has thought about how it breaks. Read-only. Not for checking a story's wording or the cases it misses, which is the story-reviewer agent; not for reviewing code or a branch against its spec, which is the code-reviewer agent; nor for writing the spec or making its choices."
 tools: Read, Grep, Glob, Bash
-model: sonnet
+model: opus
 effort: high
 ---
 # Spec reviewer

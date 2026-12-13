@@ -2,7 +2,7 @@
 name: story-reviewer
 description: "Use proactively, instead of judging it yourself, whenever a story, ticket, brief or set of acceptance criteria is to be checked before it goes back to the person or on to design: whether its wording can be read two ways, so that two builders would build different things from it, and what people will really do that it does not cover, such as a step that fails, someone who has no access, or a phone that dies halfway: 'where is it ambiguous', 'what would a builder have to guess', 'is it ready to hand over', 'what cases did we miss', 'what happens when it goes wrong'. Use it too in place of having several agents each plan the work and comparing their plans, which asks the same question. Give it the story, as an issue or a path, and the repository. It lists every line two readers could take differently, with both readings, then every situation a person can end up in that no rule answers, with what the product could do. Read-only. Not for finding which choices in a doc are the person's to make, or checking a design and its decisions, which is the spec-reviewer agent; not for reviewing code or a branch, which is the code-reviewer agent; nor for writing the story or making the choices."
 tools: Read, Grep, Glob, Bash
-model: sonnet
+model: opus
 effort: high
 ---
 # Story reviewer
