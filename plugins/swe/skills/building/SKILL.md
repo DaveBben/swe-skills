@@ -36,7 +36,8 @@ The work happens in the checkout this session runs in, on a branch for each part
 
 1. **Ask which part to build first.** Give each part that needs nothing unbuilt as an option, with its criteria and the files it will touch.
 2. **Launch one code-writer for the part they choose.** Give it the spec, as its issue or its path, the IDs of the criteria it must build, such as AC-3 to AC-7, any test level of theirs that another part owns, the checkout's path, the base branch and a branch name. When the part needs an earlier one, or touches a file that one changed, and it is not merged yet, the base is that part's branch. The code-writer writes its failing tests first, then the code, has it reviewed, and stops before it pushes.
-3. **When it reports, show the person the part:** its branch, its changed files, the test that proves each criterion, and the command that shows the change, such as `git diff <base>...<branch>`.
+3. **When it reports, show the person the part:** its branch, the test that proves each criterion, each changed file by its path, and the command that shows the change, such as `git diff <base>...<branch>`. In the desktop app they open a file by clicking its path, and read the whole change in the Changes pane.
+   * **When you have a tool that sends files to the person, such as `SendUserFile`,** they may be reading away from the checkout. Write the change to one diff file in a temporary folder outside the repository and send it, then send any whole file they ask for.
 4. **Ask whether to open the merge request:** open it now, read the code first, or ask about it first. Answer their questions yourself from the code. Resume the code-writer with any change they ask for. Ask again until they choose to open it, then resume the code-writer to push, open the merge request and watch the pipeline.
 5. **When its pipeline is green, ask which part comes next, the same way.** Not sooner: a red pipeline is fixed in the same checkout.
 
