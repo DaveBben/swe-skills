@@ -1,6 +1,6 @@
 ---
 name: building
-description: "Use, instead of building it yourself or launching one code-writer for the lot, whenever the person asks to build, implement, ship or finish something already written down and agreed in a spec, brief or design doc, whether it is an issue or a file, alone or paired with them: 'build the spec in docs/', 'implement the brief and open the MR', 'build issue 12', 'take it to a green pipeline', 'finish the branch against its doc'. That holds even when the request names only the feature the doc describes, or says the doc was signed off. Takes one spec, reads how the code stands today, plans parts that can be built at the same time without touching the same files, and launches a code-writer agent for each part with the acceptance criteria it must build. By default it launches every part at once and reports when all are done; when the person asks to go slow, build it with them or pair, it builds one part of at most 400 changed lines at a time, in the order they choose. Each code-writer writes the failing tests first, then the code, has it reviewed, opens the merge request and watches the pipeline. Not for writing or changing a story or its design, which are the story and spec skills; not for a spike; not for a change with no written spec."
+description: "Use, instead of building it yourself or launching one code-writer for the lot, whenever the person asks to build, implement, ship or finish something already written down and agreed in a spec, brief or design doc, whether it is an issue or a file, alone or paired with them: 'build the spec in docs/', 'implement the brief and open the MR', 'build issue 12', 'take it to a green pipeline', 'finish the branch against its doc'. That holds even when the request names only the feature the doc describes, or says the doc was signed off. Takes one spec, reads how the code stands today, plans parts that can be built at the same time without touching the same files, and launches a code-writer agent for each part with the acceptance criteria it must build. By default it launches every part at once and reports when all are done; when the person asks to go slow, build it with them or pair, it builds one part at a time in their own checkout, each a natural grouping of related changes, in the order they choose, and asks before opening each merge request. Each code-writer writes the failing tests first, then the code, has it reviewed, opens the merge request and watches the pipeline. Not for writing or changing a story or its design, which are the story and spec skills; not for a spike; not for a change with no written spec."
 argument-hint: "[fast|slow]"
 ---
 # Building specs
@@ -12,7 +12,7 @@ You take one agreed spec and get it built. You plan the work, split its acceptan
 Build fast unless the skill's argument is `slow`, or the person asks to go slow, build it with them, pair or pair program.
 
 * **Fast** builds every part it can at once and reports when all are done.
-* **Slow** is pair programming. The person picks each part and reads it before the next, so no part is more than 400 changed lines, the most a person can take in at once.
+* **Slow** is pair programming. The person picks each part, watches it built in their own checkout, and reads it before its merge request opens.
 
 The person can switch from slow to fast at any time. Both modes read and plan the same way.
 
@@ -32,7 +32,8 @@ A part is one merge request: the criteria it builds, the files it will touch, an
 * every criterion is in exactly one part;
 * parts that run at the same time touch no file in common. Watch the files everything shares, such as a schema file, a lock file, a route table or a common fixture;
 * where the tests can run only one at a time, those parts run one after another;
-* each part passes the repository's checks on its own, and is small enough to review: about 400 changed lines in fast mode, and at most 400, tests included, in slow mode;
+* each part passes the repository's checks on its own;
+* in slow mode, each part is one natural grouping: changes to the same module, layer or flow, with the same kind of logic, go together, so a reviewer reads it without switching context. Split by concern, not by line count;
 * across repositories, the receiving side comes first.
 
 ## Hand a part to a code-writer
@@ -48,10 +49,11 @@ Give each code-writer agent the spec, as its issue or its path, the IDs of the c
 ## Build slow
 
 1. **Ask which part to build first.** Give each part that needs nothing unbuilt as an option, with its criteria and the files it will touch, and fast as the last option.
-2. **Launch one code-writer for the part they choose.**
-3. **When it reports, show the person the part:** its merge request, its changed lines, and the test that proves each criterion.
-4. **Ask which part comes next, the same way.** Add an option to change something in this part, which resumes its code-writer with their change.
-5. **When they choose fast, or say so, carry on under Build fast** with the parts left.
+2. **Launch one code-writer for the part they choose, in slow mode:** tell it to work in the person's checkout at the repository's path, with no worktree, so the person sees the work as it happens, and to stop after review, before it pushes. Check first that the checkout has no uncommitted changes; if it has, ask the person what to do with them.
+3. **When it reports, show the person the part:** its branch, its changed files, and the test that proves each criterion.
+4. **Ask whether to open the merge request:** open it now, let them review the code first, or answer their questions first. Answer questions yourself from the code; resume the code-writer with any change they ask for. Ask again until they choose to open it, then resume the code-writer to push, open the merge request and watch the pipeline.
+5. **Ask which part comes next, the same way.**
+6. **When they choose fast, or say so, carry on under Build fast** with the parts left.
 
 ## Questions from the code-writers
 

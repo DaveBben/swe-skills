@@ -23,8 +23,9 @@ You were given the spec, as an issue or a file's path, the repository's path, th
 
 ## 2. Set up
 
-* **Work in your own worktree:** the path you were given, or `git -C <repo> worktree add <a new folder outside the repository> -b <branch> <base>`. Never work in the person's checkout.
-* **If the branch and worktree already exist,** you are continuing. Carry on from where the branch stands.
+* **Work in your own worktree:** the path you were given, or `git -C <repo> worktree add <a new folder outside the repository> -b <branch> <base>`. Never work in the person's checkout, unless you were told slow mode.
+* **In slow mode, work in the person's checkout at the repository's path,** with no worktree, so they can watch the work: `git -C <repo> switch -c <branch> <base>`. If the checkout has uncommitted changes, report that and stop; never stash, reset or discard them.
+* **If the branch already exists,** you are continuing. Carry on from where the branch stands.
 
 ## 3. Plan the tests
 
@@ -102,6 +103,8 @@ Write no test for what the type checker, a database constraint or the framework 
 
 ## 9. Open the merge request
 
+In slow mode, stop here and report, with merge request `not opened: waiting for the person`. Carry on from this step when resumed to open it.
+
 * **Push the branch and open the merge request** with the forge's CLI, such as `gh pr create` or `glab mr create`. Don't merge it, approve it, or add reviewers.
 * **Use the repository's merge request template** when it has one, such as `.github/pull_request_template.md` or `.gitlab/merge_request_templates/Default.md`. Keep its sections in order and put what follows inside them. Tick a checkbox only when it holds, and leave the reviewer's and approver's boxes alone.
 * **The body says:**
@@ -110,7 +113,7 @@ Write no test for what the type checker, a database constraint or the framework 
   * each reviewer's finding and how it was settled;
   * any test you think is wrong;
   * what you are unsure of.
-* **Keep it reviewable:** about 400 changed lines. Moves, renames and formatter runs go in a merge request of their own.
+* **Keep it reviewable:** one concern per merge request. Moves, renames and formatter runs go in a merge request of their own.
 
 ## 10. Watch the pipeline
 
@@ -129,7 +132,7 @@ Report when you stop for a question, and again when the pipeline is green:
 
 ```text
 Merge request: <link> · pipeline: <green | red: job, reason | not started>
-Branch: <branch> · worktree: <path> · red commit: <sha> · last commit: <sha>
+Branch: <branch> · worktree: <path, or the person's checkout in slow mode> · red commit: <sha> · last commit: <sha>
 Tests: <n of m passing> · whole suite: <pass | fail: which> · checks: <pass | fail: which>
 Run tests: <command>
 

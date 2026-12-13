@@ -28,7 +28,8 @@ The design of one story, agreed with the person: what will be built, how, what w
 ## 3. The design
 
 * **Components:** the parts the change adds or changes and how they talk, with a diagram whose arrows say what flows along them.
-* **Modules and interfaces:** for each module the change adds or changes, its public interface as signatures: what each function takes, returns and raises. What is inside a module is the builder's. For an API: its style, each request and response, one error format, paging, what a repeated request does, and how it is versioned.
+* **Modules and interfaces:** a Mermaid `flowchart` of every module the change adds or changes, each node its file and a few words on its job, grouped in `subgraph`s by what they do, with labelled arrows for what calls what, and dotted arrows to outside services. Below it, a table of each module's public interface as signatures: what each function takes, returns and raises. What is inside a module is the builder's. For an API: its style, each request and response, one error format, paging, what a repeated request does, and how it is versioned.
+* **State machine:** a Mermaid `stateDiagram-v2` of one request's life from start to end, or of each long-lived thing whose state changes. Label every transition with what triggers it and, where it ends in a result the person sees, that result and the criterion ID that proves it, such as `Switching --> Replying: HA unreachable → CANT_REACH_HA (AC-11)`. Every failure path in the criteria is an arrow. Skip it, and say so, only when nothing in the change has more than one state.
 * **Data:** each table and column with its type and one example from the real data; required fields, defaults, unique keys and foreign keys; each index and the query it serves; what a delete does; who owns each piece of data; whether it must be consistent at once or may lag; how one customer's data is kept from another's; and the migration, reversible and safe to run while the app is live.
 * **Key flows:** one or two important requests from start to finish, each repository they cross, what they read, call and write, and what reads the output downstream, with file paths. A sequence diagram helps.
 * **Screens,** where there are any: their states (empty, loading, error, partial, offline), sizes, keyboard and screen-reader use, and the words on them.
@@ -78,5 +79,5 @@ How the design delivers each one that applies:
 * Covers only the happy path, with nothing on what fails.
 * Has no migration or rollback plan.
 * Leaves security to one bullet at the end.
-* Has diagrams whose arrows say nothing about what flows.
+* Has diagrams whose arrows say nothing about what flows, or a state machine with failure paths missing.
 * Is long from padding rather than decisions.
