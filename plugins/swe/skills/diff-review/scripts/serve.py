@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Serve the diff-review page for one review, and relay it to Claude.
 
-Usage: serve.py <review-dir> [--port N] [--model NAME] [--open] [--fake]
+Usage: serve.py <review-dir> [--host ADDR] [--port N] [--model NAME] [--open] [--fake]
 
 <review-dir> holds hunks.json and plan.json (from split_hunks.py and the
-plan), and may hold spec.md. The server listens on 127.0.0.1 only, and
-every request must carry the random token printed in the URL.
+plan), and may hold spec.md. The server listens on 127.0.0.1, or on --host,
+such as this machine's Wi-Fi address for a tablet on the same network.
+Every request must carry the random token printed in the URL.
 
 Questions, readings and explanations go to `claude -p`, run with read-only
 tools (Read, Grep, Glob) in <review-dir>/tree, a snapshot of the head commit,
@@ -143,7 +144,9 @@ class Review:
             time.sleep(1.2)
             return fake_answer(message)
         base = ["claude", "-p", "--output-format", "json",
-                "--tools", "Read,Grep,Glob", "--allowedTools", "Read,Grep,Glob",
+                # --restricted keeps reads in the snapshot and review folder, and ignores the
+                # person's own allow rules, since anyone with the page's link can ask.
+                "--restricted", "--tools", "Read,Grep,Glob",
                 "--permission-mode", "dontAsk", "--max-turns", "20",
                 "--append-system-prompt-file", PROMPT, "--add-dir", self.d]
         if self.model:
@@ -321,7 +324,9 @@ class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
 
 def main():
     args = sys.argv[1:]
-    port, model, do_open, fake = 0, None, False, False
+    host, port, model, do_open, fake = "127.0.0.1", 0, None, False, False
+    if "--host" in args:
+        i = args.index("--host"); host = args[i + 1]; del args[i:i + 2]
     if "--port" in args:
         i = args.index("--port"); port = int(args[i + 1]); del args[i:i + 2]
     if "--model" in args:
@@ -335,8 +340,8 @@ def main():
     review = Review(args[0], model=model, fake=fake)
     token = secrets.token_urlsafe(18)
     page = open(PAGE, "rb").read()
-    srv = Server(("127.0.0.1", port), make_handler(review, token, page))
-    url = f"http://127.0.0.1:{srv.server_address[1]}/?t={token}"
+    srv = Server((host, port), make_handler(review, token, page))
+    url = f"http://{host}:{srv.server_address[1]}/?t={token}"
     with open(os.path.join(review.d, "url.txt"), "w") as f:
         f.write(url + "\n")
     print(f"REVIEW URL {url}", flush=True)

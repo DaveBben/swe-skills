@@ -45,13 +45,15 @@ Run `check_plan.py <review-folder>`, and fix the plan until it prints `plan OK`.
 
 Run `serve.py <review-folder> --open` as a background command, so you are told when it exits. It prints `REVIEW URL <url>`, and also writes the URL to `url.txt`. Send the person:
 
-* the URL, with a note that it opens on this machine only;
+* the URL, with a note that it opens on this machine only, unless you passed `--host`;
 * the sittings, each with its size, and that each takes about an hour of careful reading;
 * that they can close the tab and come back, because everything is saved as it happens.
 
-Each question, reading check and explanation is one `claude -p` call. It runs in the repository with read-only tools, on the person's account. Pass `--model <name>` to choose the model. Pass `--fake` to try the page without calling Claude.
+Each question, reading check and explanation is one `claude -p` call. It runs on the person's account, with read-only tools confined to a snapshot of the head commit and the review folder. Pass `--model <name>` to choose the model. Pass `--fake` to try the page without calling Claude.
 
-**When the page cannot open on the person's machine,** such as when they are away from the checkout, do not start the server. Send them `full.diff` with the sittings listed, ask for their reading of each, and correct each reading yourself, as `prompts/reviewer.md` says.
+**When the person reads on a tablet or phone on the same network,** pass `--host <this machine's network address>`, such as from `ipconfig getifaddr en0`. Tell them anyone on that network who has the link can use the page.
+
+**When the page cannot open on any of the person's devices,** do not start the server. Send them `full.diff` with the sittings listed, ask for their reading of each, and correct each reading yourself, as `prompts/reviewer.md` says.
 
 ## 5. Wait, then report
 
