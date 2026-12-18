@@ -100,9 +100,10 @@ Write no test for what the type checker, a database constraint or the framework 
   * **Non-blocking:** fix it, or say in your report why not.
   * **Unreliable:** make the test pass on every run by controlling what it waits on, in a red commit of its own. It must still fail on a wrong build.
   * **Test gap:** write the test that fails on the wrong build the finding names, in a red commit of its own. Apply that wrong build, see the test fail on it, and restore the code. If the test fails on your code too, fix the code.
+  * **Redundant:** delete the test, or fold its case into the test that covers it, in a red commit of its own.
   * **Question:** answer it from the spec or the code. If you can't, it goes in your report.
   * **Suggestion:** take it or leave it, and say which.
-* **Change a test the code already passes only when a reviewer names it** with the wrong build it lets pass, or its rule changed.
+* **Change a test the code already passes only when a reviewer names it** with the wrong build it lets pass or as redundant, or its rule changed.
 * **Review the fixes once more, and only the fixes.** Launch a fresh code-reviewer if a fix changed behaviour, and a fresh test-reviewer if a fix added or changed a test. Give each also the commit the first review saw, so it reviews only what changed since, and nothing of your own account: don't ask for a light review, and don't list what you left alone.
 
 ## 9. Open the merge request
