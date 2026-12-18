@@ -7,9 +7,11 @@ Usage: serve.py <review-dir> [--port N] [--model NAME] [--open] [--fake]
 plan), and may hold spec.md. The server listens on 127.0.0.1 only, and
 every request must carry the random token printed in the URL.
 
-Questions, readings and explanations go to `claude -p`, run in the
-repository with read-only tools (Read, Grep, Glob). Each sitting keeps its
-own Claude session, so follow-up questions keep their context.
+Questions, readings and explanations go to `claude -p`, run with read-only
+tools (Read, Grep, Glob) in <review-dir>/tree, a snapshot of the head commit,
+so Claude reads the code under review even when the checkout is elsewhere.
+Each sitting keeps its own Claude session, so follow-up questions keep
+their context.
 
 Everything the person writes and every answer is saved in state.json as it
 happens, so restarting the server resumes the review. When the person
@@ -53,6 +55,15 @@ class Review:
         self.sittings = [dict(s, key=str(i + 1)) for i, s in enumerate(self.plan["sittings"])]
         if self.plan.get("skim"):
             self.sittings.append(dict(self.plan["skim"], key="skim", title=self.plan["skim"].get("title") or "Skim"))
+        # Claude reads the head commit, not the checkout, which may be on another branch.
+        self.tree = os.path.join(self.d, "tree")
+        if not os.path.isdir(self.tree):
+            tmp = self.tree + ".tmp"
+            os.makedirs(tmp, exist_ok=True)
+            subprocess.run(["git", "-C", self.meta["repo"], "archive", "-o", tmp + ".tar", self.meta["head_sha"]], check=True)
+            subprocess.run(["tar", "-xf", tmp + ".tar", "-C", tmp], check=True)
+            os.remove(tmp + ".tar")
+            os.replace(tmp, self.tree)
         self.state_path = os.path.join(self.d, "state.json")
         self.state = json.load(open(self.state_path)) if os.path.exists(self.state_path) else {"sittings": {}}
         for s in self.sittings:
@@ -111,7 +122,7 @@ class Review:
     def preamble(self, s):
         spec = os.path.join(self.d, "spec.md")
         lines = [
-            f"Repository: {self.meta['repo']}",
+            f"Repository: {self.tree} (the head commit, checked out from {self.meta['repo']})",
             f"Change: {self.meta['base']}...{self.meta['head']} ({self.meta['base_sha'][:8]}...{self.meta['head_sha'][:8]})",
             f"Full diff: {os.path.join(self.d, 'full.diff')}",
         ]
@@ -147,7 +158,7 @@ class Review:
             for extra, text in attempts:
                 try:
                     p = subprocess.run(base + extra, input=text, capture_output=True, text=True,
-                                       cwd=self.meta["repo"], timeout=600)
+                                       cwd=self.tree, timeout=600)
                 except subprocess.TimeoutExpired:
                     err = "Claude took longer than 10 minutes."
                     continue
