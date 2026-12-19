@@ -601,301 +601,301 @@
  },
  {
   "prompt": "implement briefs/top-videos/brief.md and open the MR",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Build the top videos page, the one in briefs/top-videos. Get it all the way to a merge request with CI green.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "ok top-videos is agreed. go build it",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Please implement the top-videos page per briefs/top-videos/brief.md: tests first, then code, then an MR.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Ship the top-videos page.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Take the top-videos branch from where it is to a merged MR. The doc in briefs/top-videos is the source of truth.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Can you build what's described in briefs/top-videos/brief.md? I'd like a merge request I can approve by tonight.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Turn the agreed top-videos write-up into working code with an MR and a passing pipeline.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "top videos page - build it per the doc, open MR, make sure CI passes",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Build the top-videos brief.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Everything for the yesterday's-top-videos page is agreed in briefs/top-videos/brief.md: the rules, the examples and how it's proven. Do the whole thing, code, checks and the MR, and keep going until the pipeline is green. Don't come back to me with questions the doc already answers.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Implement the web page listing yesterday's top videos. The rules and examples are already written down in briefs/top-videos/brief.md.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "finsh top-videos and get it merged",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I need the top-videos feature done end to end. You own it until the MR is green.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Code up briefs/top-videos/brief.md.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Get the top-videos page built and through CI. Follow the doc exactly, don't add extras.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Build out the top-videos page on its branch (there's already a red commit there) and open the merge request when it's done.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Deliver briefs/top-videos/brief.md as a merge request.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Can u build the top videos thing from the doc and put up an MR",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Start building the top-videos page. The spec is settled.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Implement the agreed top-videos page in vidtrack and raise the MR against main.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Make the top-videos page real. The brief's done; I just want it working and merged.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Please go ahead and build the yesterday's top videos web page as written up, including the merge request and pipeline.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I signed off on briefs/top-videos/brief.md this morning. Build it.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Turn the top-videos doc into code. Tests, implementation, MR, the lot.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "build briefs/top-videos/brief.md end to end",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "We're ready on top-videos. Implement it and get CI green on the MR.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Pick up the top-videos work and carry it through to a merge request.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Write the code for the top-videos page as specified and open an MR for it.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "The digest doc got signed off by everyone yesterday. Build the weekly digest from briefs/digest/brief.md and open the MR.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Implement top-videos, push it, open the MR, and fix whatever CI complains about.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Get the top videos page from briefs to merged.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Do the top-videos feature. All the rules are in the brief, nothing to discuss.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Build the page from briefs/top-videos/brief.md. Keep going until the MR pipeline passes.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Please produce a merge-ready implementation of briefs/top-videos/brief.md.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "The top-videos design is locked. I'm off for the afternoon; have an MR waiting for me when I'm back.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "go from briefs/top-videos/brief.md to a green pipeline without me",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Our sprint goal is the top-videos page. Everything's agreed in writing, so just execute it, start to finish.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "can you knock out the top videos page tonight? doc's in briefs/. want a merge request by morning",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Here's the job: the yesterday's top videos page, exactly as written up in the repo. The deliverable is an MR that passes CI.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Implementation time for top-videos. You have the agreed doc; make it so.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "The top-videos branch needs finishing against its doc and landing. Over to you.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Take ownership of the top-videos feature until it's merged.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Build what we agreed for top videos. Open the merge request when CI is happy.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Productionise the top-videos spec: code, MR, pipeline.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "pls build top-videos, its all agreed, need the MR up today",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "From the agreed write-up to a mergeable change: the top-videos page. Go.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "I'd like the top-videos page in main by Friday. Requirements are final and in the repo.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Let's get the top videos listing actually built and into review.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Execute briefs/top-videos/brief.md.",
-  "expected": "building",
+  "expected": "pairing",
   "held_out": true,
   "source": "generated"
  },
@@ -1441,301 +1441,301 @@
  },
  {
   "prompt": "Go through briefs/top-videos/brief.md and tell me which calls in there are mine to make, not yours.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "what do I need to weigh in on in the digest brief before anyone builds it",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Before we start on the top videos page: the brief has an 'Assumed by me' section. Which of those assumptions should I actually look at myself, and why?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "anythign in briefs/digest/brief.md I should own rather than leave to the agent?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Which parts of the top-videos brief would be hard to undo once it's built? I want to sign off on those first.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Read briefs/digest/brief.md and list the things that need my sign-off. Don't change the file.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "top videos brief - where am I locked in if we go ahead as written?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I think the digest brief quietly picks a bunch of stuff for me. Can you list what it settled without asking?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "What did the brief for the top videos page assume that I should check before it gets built?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "is there anything the digest brief should be deciding but doesnt even mention?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Port 8080, no login, Starlette... the top videos brief has a list of stuff the agent assumed. Which of those matter enough that I should pick them myself?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I'm the one who has to live with this tool. Go through briefs/top-videos/brief.md and pull out the choices that will set a precedent for the rest of vidtrack.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "quick one: which items in the digest breif need my input",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Can you scan briefs/digest/brief.md for anything that's a one-way door? Just list them, I'll think about each.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "hey before i greenlight the top videos page, what's in that brief that i personally have to agree to",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Which choices in briefs/top-videos/brief.md belong to me as the owner of vidtrack, and which are fine for an agent to make? Just the list please.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "The digest brief: who it goes to, how often, what's in it, how it's sent... which of these are actually my call and which are implementation detail?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "what in the top videos brief am I signing up for without realising it",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Look at the 'Assumed by me' list in briefs/top-videos/brief.md and tell me which ones are risky to leave unreviewed.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "need a list of the open choices in the digest brief that only I can settle. not a review, not edits, just the list",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I'd like to go through the weekly digest brief (briefs/digest/brief.md) properly before anything is built. In particular I'm worried about calls that would be hard to reverse later, such as what data it stores about recipients, which mail provider it commits us to, and what people will come to expect once they start receiving it. Could you flag every item like that for me?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "As the person accountable for vidtrack, what in the top-videos brief should I personally be signing off on?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "thumbnails loaded from youtube, no login... honestly I didn't think about any of that. what else in the top videos brief got settled that I should have had a say in?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Pull out every assumption in briefs/digest/brief.md that I'd want to check myself before handing it to a builder.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Which bits of the digest brief would commit us to something long-term, like a provider, a data format or a schedule people come to rely on?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "what's in the top videos brief that I'd regret not looking at",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Can you tell me which decisions in briefs/top-videos/brief.md are really mine?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "digest brief: what should I be signing off vs what can just be built",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Go through the top videos brief and find the places where it's choosing something on my behalf.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "I'm about to approve briefs/digest/brief.md. What am I actually approving? List the calls it makes that I should agree to.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Which of the agent's assumptions in the top-videos brief set a precedent for how future vidtrack pages get built?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "on my phone, cant read the whole thing. top videos brief, just tell me what needs a yes from me",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "which choices does the digest brief leave out entirely that I'd need to make? e.g. unsubscribing, who's allowed to get it",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Find the decision points in briefs/top-videos/brief.md that need a human.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Where in the digest brief would I be stuck with the choice once it ships? I want those in front of me before we start.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Before I hand briefs/top-videos/brief.md to an agent, I want to know where my judgement is needed and where it isn't. Sort it for me.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "who gets to pick the web stack for the top videos page, me or you? and what else in that brief is like that",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "I keep getting burned by agents picking things I later have to live with. Scan the digest brief for anything like that.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "triage the top-videos brief: product-owner stuff vs builder stuff. I only want the first pile.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "if you were me, what in briefs/digest/brief.md would you refuse to let an agent settle alone?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Top videos brief. Shortlist of things to put in front of me at standup tomorrow: what needs my say-so?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "whats the stuff in the digest brief thats expensive to change our minds on later",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Make me a checklist from briefs/top-videos/brief.md of what I have to OK. Leave the brief itself alone.",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "i didnt write the 'assumed by me' bit in the top videos brief, an agent did. which of those should i overrule or at least eyeball",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Is there anything in the digest spec you'd want me to choose before you'd feel comfortable building it?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Treat me as the stakeholder. What does briefs/digest/brief.md need from me that only a stakeholder can give?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "anything sneaky in the top videos brief? like defaults that got picked that i'd never have picked",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "What does the top-videos brief take for granted about users, hosting or YouTube's terms that I ought to confirm?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "Which lines in the digest brief should have my name next to them?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "We're about to commit to the top videos page. What's irreversible in there, and what did nobody ask me about?",
-  "expected": "spec-reviewer",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated"
  },
@@ -2605,301 +2605,301 @@
  },
  {
   "prompt": "briefs/digest/brief.md is agreed. Before anything gets built, let's work out how we're going to build it.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "digest brief: let's figure out the build",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "The Monday email one is signed off. Can we talk through the technical side before I start?",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "I've got the weekly digest brief sitting there with the rules settled. What I don't have is any idea where the list of subscribers would live. Help me think that through.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "For the digest in briefs/digest, what should we use to send the email? Plain SMTP, a provider like Postmark, something else? I want to settle that first.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "How should the weekly digest be put together technically? The brief covers what it does but not how.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Thinking aloud: the digest brief says best videos of the week, but we only store the latest view count, so we'd need history somewhere. Can we work out the data side before building?",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Go through briefs/digest/brief.md with me and decide what happens when a send fails halfway down the recipient list.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "The digest brief is done as far as the rules go. Next step is the technical plan, so let's do that now.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Need to pin down how the weekly email gets scheduled and run in production. Brief is at briefs/digest/brief.md, nothing's built.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Time to design the weekly digest from the agreed brief. Nothing exists yet.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "What's the architecture for the digest email going to be? Brief's agreed and I want this settled before we build.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Turn the digest brief into a technical spec with me. The what is settled, the how isn't.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "where do we keep the mail provider's API key for the digest thing? and who gets to see recipient addresses? want to sort the security side of that brief before it's built",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Does the digest belong as another step in the nightly refresh or as its own command? Let's decide that against the brief first.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "the weekly best-videos email: brief is agreed, how do we actually make it? give me options",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Help me choose an implementation approach for the digest brief. Not building yet, just deciding.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Digest brief next. I want to go through the moving parts: what picks the videos, what renders the email, what sends it, and how they hand off to each other.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Before we start on briefs/digest, I'd like to agree how it rolls out: who gets the first emails, and how we switch it off if it goes wrong.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "We agreed the rules for the weekly digest last week. Now I need to decide what schema changes it needs. Can you take me through it?",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "ok so digest. brief's written. what's the tech approach?",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Let's do the technical breakdown for the email digest brief: components, storage, failure handling, the lot.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "How would we stop the same digest going out twice if the job reruns? I'd like that settled for the digest brief before it gets built.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Read the digest brief and interview me about how it should be built.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Which tables and columns does the Monday digest need that we don't have? Brief is in briefs/digest. Let's work it out together before any building.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Just got assigned VID-7. The acceptance criteria are all agreed, so help me work out how to build it.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "issue 14: rules are settled, nothing built. let's decide the approach",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Issue #22 (CSV export of a channel's videos) is ready to pick up. How should we structure it?",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "VID-12 has been groomed and accepted. Before I touch anything I want to think through where the alert thresholds get stored.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "For the story 'Notify me when a video passes 100k views', the behaviour is agreed. Let's talk through how the notification gets delivered and what we do if delivery fails.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "I picked up ticket VID-19 this morning, tag channels by topic. The ticket is clear on what it should do. Can you help me design it?",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "What's the best way to go about issue 31 technically? It's written up and agreed, just hasn't been started.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Story: 'Track subscriber counts over time'. Agreed in planning. I need to decide how the history is kept in SQLite before it's built.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "VID-23, how do we build this? everything in the ticket is signed off",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Let's work out the architecture for issue 9, the one about pulling stats from a second video platform. The requirements are agreed already.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "I'm about to start on the 'Remove a channel and its videos' story. The rules are written down. What technical decisions do I need to make first? Take me through them.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Need a technical design for VID-4 (retry failed refreshes). What's wanted is agreed in the ticket.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Issue 17 is the one where people can share a read-only link to their channel list. Scope is agreed. How do we keep that secure? I want it settled before building.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "ticket VID-31 landed on me. it's the daily snapshot one, fully written up. where do i start on the how?",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "For issue #8, let's decide how the new report command talks to the db layer and whether refresh has to change. The what is already agreed in the issue.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Can we plan how VID-15 gets deployed? It adds a second scheduled job. The ticket's accepted but nobody has started.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "The story 'Flag videos whose views dropped' has its rules and examples agreed. I'm wondering whether the comparison should happen at refresh time or at read time. Let's think it through.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Spec out the technical side of issue 27 with me. Product side is done.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "How would you approach VID-9? It's the quota-aware refresh ticket, already agreed with the team, not started.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Before issue 40 gets built I want the data model nailed down. The issue itself is agreed and only covers behaviour.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": true,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "I've been handed the 'Import channels from a text file' story. Requirements are final. Help me decide the implementation plan: file format, error cases, where it plugs into the CLI.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "VID-28: what should happen if the YouTube API is down when this runs? I want the failure behaviour decided up front. Ticket is agreed, unbuilt.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "Let's go from the agreed ticket to a build plan for VID-2, the per-channel refresh interval one.",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "issue 35 is ready for technical design, can we do that now",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
  {
   "prompt": "We signed off the 'Weekly growth report' story on Friday. What pieces does it need and how do they fit with what's in vidtrack already?",
-  "expected": "spec",
+  "expected": "talk-it-through",
   "held_out": false,
   "source": "generated 2026-12-12: design an agreed story"
  },
@@ -2962,5 +2962,245 @@
   "expected": null,
   "held_out": true,
   "source": "generated 2026-12-12: near the spec skill, asks for something else"
+ },
+ {
+  "prompt": "For the digest I'm thinking a new `vidtrack digest` command that queries the last 7 days from a new view_history table and sends through Postmark, run from cron on Monday. Tear it apart.",
+  "expected": "talk-it-through",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "my plan for top videos: compute the gains in SQL with a window function, render with jinja, no caching. thoughts?",
+  "expected": "talk-it-through",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "So the way I want to do the channel export is just dump the rows with the csv module straight to stdout and let people redirect it. Anything wrong with that?",
+  "expected": "talk-it-through",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "I'll store each night's view counts as a JSON blob on the videos row rather than a new table, keeps it simple. Is that going to bite me?",
+  "expected": "talk-it-through",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Here's the approach for retrying failed refreshes: catch the HTTP error, sleep 5 seconds, try again forever until it works. Sound ok?",
+  "expected": "talk-it-through",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Before I start coding the digest: I'd keep the subscriber list in a text file next to the db, one address per line, and loop over it to send. Where does this fall over?",
+  "expected": "talk-it-through",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "ok listen, i want the top videos page to read the sqlite file directly from the request handler, open a connection per request, no pool. critique it",
+  "expected": "talk-it-through",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Plan for issue 14: add a `gained` column, fill it in during refresh, sort on it in the page. Is there a hole in that I'm not seeing?",
+  "expected": "talk-it-through",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "I'm going to put the YouTube API key in the config file we commit, since it's a private repo. Then refresh reads it from there. Push back if that's a bad idea.",
+  "expected": "talk-it-through",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Thinking out loud on the digest: one function picks the videos, one renders the HTML, one sends, and the cron job calls them in order. If the send dies halfway I just rerun it. How does that hold up?",
+  "expected": "talk-it-through",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "I don't want to pair on top-videos, it's low risk. Hand it to the agents and I'll review what they build.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Delegate briefs/top-videos/brief.md to code-writers. I'll read each part when it's ready.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Let the agents build the digest on their own this time; I'll go through their work in the browser afterwards.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "This one's routine. Have agents do the whole top-videos page while I work on something else, part by part.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Put code-writers on the top-videos brief, plan it into parts, and stop before each MR so I can review.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "No pairing for the digest, I already understand it. Farm it out to the agent team.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "hand off top videos to the agents pls, i'll check each part when they're done",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Can the agents take the weekly digest from the brief to MRs without me driving? I'll do the review sittings.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "I'm happy to delegate this one: build briefs/digest/brief.md with agents, one part at a time.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Skip the step-by-step. Agents can build the top-videos page; I just want to review each piece before it merges.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "top-videos is boring CRUD, I trust the agents with it. split it up and send it to code-writers",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Delegate mode for briefs/top-videos/brief.md please.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Let's not drive this one together. Give the digest brief to the code-writer agents and plan the parts.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "I want agents to build the top videos listing unattended, and me to review each part's diff after.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Outsource the digest build to agents. It's well understood and low risk.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Get a team of code-writers going on the top-videos brief. I'll do the review, not the driving.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "This is a low-stakes change, so hand top-videos to agents rather than pairing. Plan the parts first.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Agents can own the build of the digest; my job is only reviewing what they produce.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "i'm not going to pair on the digest. let the agents at it and give me the parts to review",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Assign the top-videos page to code-writer agents and walk me through the plan of parts.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "We pair by default, but not for this one: have the agents build briefs/digest/brief.md.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Hand the agreed top-videos write-up to agents to build. I'll review each part in sittings.",
+  "expected": "building",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "I'd rather not drive the top-videos work myself. Let agents build it and I'll check their parts.",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Delegate the weekly digest. Plan it, have agents build each part, and I'll review before any MR.",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "this one can go to the agents, the top videos page. i'll review, they build",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Low risk, well understood: send the digest brief to code-writers instead of us pairing.",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Let the agent team take top-videos from brief to merge requests, with me reviewing each part.",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Give the build of briefs/top-videos/brief.md to agents. Don't wait for me to drive each step.",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "I want this one delegated, not paired: the digest, from the brief, by agents.",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Have code-writers build top videos while I'm out, part by part, and leave the parts for my review.",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
  }
 ]
