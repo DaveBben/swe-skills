@@ -1,6 +1,6 @@
 # PRD template
 
-A PRD is written in the product's words for a reader who joined this week. It says what the product must do and the limits it works within, never how. Define each term, acronym and internal name at first use. Write "none" under a section with nothing in it, so a reader knows it was considered.
+A PRD is written in the product's words for a reader who joined this week. It says what the product must do and the limits it works within, never how. A hook loads it into every session, so it stays under 9,500 characters. Define each term, acronym and internal name at first use. Write "none" under a section with nothing in it, so a reader knows it was considered.
 
 ## Template
 
@@ -30,13 +30,19 @@ Release: <the phases or target date, and what each phase delivers, by requiremen
 
 - <measure> — baseline <today> — target <value> by <date> — measured by <the event or report that records it>
 
+<A target that needs time or real use to measure, such as "at most one false wake a week", goes here, checked after launch.>
+
 ## Requirements
 
 - **R-1:** <one capability or limit, in a sentence, such as "Users can save items for later", "Works on a phone" or "Handles 10,000 people at once">
 
 ## Constraints
 
-<budget, deadline, law and regulation, data that may not leave, platforms, and who it must work for, such as screen-reader users>
+Limits every story must keep. They are the definition of done: each story is checked against them before it merges, and stories name them by ID without copying them.
+
+- **C-1:** <one limit, with its number and how it is checked, such as "A spoken reply starts within 1.5 s of the last word, timed on the Raspberry Pi", "No audio or transcript leaves the house", or "Runs with the internet unplugged">
+
+<Also: budget, deadline, law and regulation, platforms, and who it must work for, such as screen-reader users, each as its own C-n.>
 
 ## Life after launch
 
@@ -61,14 +67,15 @@ Release: <the phases or target date, and what each phase delivers, by requiremen
 
 ## Rules a PRD breaks
 
-* **Over 200 lines,** or a term, acronym or point the outsider check could not restate.
+* **Over 200 lines or 9,500 characters,** or a term, acronym or point the outsider check could not restate.
 * **A solution, not a problem:** a problem or goal that names a feature, or a problem with no real case behind it.
 * **Users with no role** or job to be done.
 * **A success measure with no number,** baseline, date, or record that measures it.
 * **Vague words,** such as fast, easy, intuitive or scalable, with no number.
+* **A constraint nobody can check before a story merges,** or one with no ID. A target only time or real use can measure is a success measure.
 * **No non-goals.**
 * **Story detail in the PRD:** acceptance criteria, Given/When/Then examples, screens or step-by-step behaviour. Move each to the story that covers its requirement.
-* **Design in the PRD:** a framework, table, host or architecture. Move it to the spec of the story that needs it.
+* **Design in the PRD:** a framework, table, host or architecture. It belongs in a decision record, written when the person settles it with the talk-it-through skill.
 * **A requirement with no ID,** or one whose ID changed.
 * **Requirements that contradict** each other or what the product does today.
 * **Nobody named to agree a change,** or a review or data another team supplies with no wait stated.
