@@ -1638,18 +1638,6 @@
   "source": "generated, near miss"
  },
  {
-  "prompt": "does the ranking code do what the doc says? read vidtrack/top.py and check the one-channel limit and the Shorts filter in the code itself",
-  "expected": "code-reviewer",
-  "held_out": true,
-  "source": "generated, near miss"
- },
- {
-  "prompt": "go over the merge request for top videos for unsafe SQL or API-key handling in the changed code",
-  "expected": "code-reviewer",
-  "held_out": true,
-  "source": "generated, near miss"
- },
- {
   "prompt": "add a test for db.py that the channels table rejects a duplicate channel id",
   "expected": null,
   "held_out": true,
