@@ -31,4 +31,4 @@ The person knows what they want, but rarely in concrete terms. Draw it out with 
 13. "If only one of these journeys ships first, which?" [order]
 14. Read back the user story line, each rule with its example, and what it will not do. Then ask "What did I get wrong or leave out?" [all]
 
-Ask nothing the code, the data, the tracker or a page could answer: an explorer agent finds that. Stop when the read-back turns up nothing new, or the person says to write it now; mark each gap left `unknown`, with who can answer it.
+Stop when the read-back turns up nothing new, or the person says to write it now; mark each gap left `unknown`, with who can answer it.

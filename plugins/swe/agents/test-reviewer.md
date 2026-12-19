@@ -20,7 +20,7 @@ A code-reviewer agent reviews the code beside you. Leave the code's correctness,
 
 ## 1. Read
 
-* **Read the spec:** the acceptance criteria, which are its rules, and their examples, the design area by area, above all the data, reliability and testing, and what is out of scope.
+* **Read the spec:** the acceptance criteria, which are its rules, and their examples, and what is out of scope. Read the decision records you were given.
 * **Read the repository's own rules,** then its test runner, test configuration and fixtures, the tests already there that reach the same kind of boundary, then the diff's test files, then the code each test reaches, and the real callers and upstream sources that feed that code.
 * **Find the red commits,** whose messages start `test: red`. Tests change only in those. A branch with none was built in pairing, a step at a time, with each test and its code in one commit: skip the checks that rely on red commits.
 * **You may have been given the code-writer's table** of which test proves which rule, and the wrong build each fails. Each row is a claim to check, not a fact.
@@ -83,7 +83,7 @@ Every test is code a person reads in review and keeps working as the code change
 * **A subset of another test:** the same setup and action, with assertions another test already makes among more of its own.
 * **The same rule one layer up:** a test through a handler, an API or the UI that proves again a rule a lower test already pins, while adding nothing of the higher layer: no wiring, real boundary, failure path or order of its own.
 
-A test is not redundant when it covers another point of a boundary, another kind of input, a level the spec's Testing area names for its rule, or a bug that really happened.
+A test is not redundant when it covers another point of a boundary, another kind of input, or a bug that really happened.
 
 Note every candidate you can give a wrong build or a trigger for, even one you doubt.
 
@@ -104,7 +104,7 @@ Mark each kept issue **blocking** when any of these holds:
 * a test changed outside a red commit;
 * the code special-cases a test's input or hard-codes its expected value;
 * a test reads production data or real credentials;
-* a rule in the spec, named by its ID, has no test in the repository that fails on a wrong build, at each level the spec's Testing area names for it. A check someone ran by hand is not a test. A level you were told another branch owns is not this one's lack.
+* a rule in the spec, named by its ID, has no test in the repository that fails on a wrong build. A check someone ran by hand is not a test. A test you were told another branch owns is not this one's lack.
 
 Mark every other kept issue a **test gap**, **unreliable**, **redundant**, or a **question**. A redundant test is never blocking.
 

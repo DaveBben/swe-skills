@@ -19,6 +19,7 @@ A loaded skill's own rules win where they differ.
 
 * One decision per question, every open one in one round. Each option says what it changes for the user and whether it is easy to reverse.
 * Make every stop a decision with options, never "look it over and say go".
+* Never ask what a file, the data, the tracker or a page could answer: find it first. When that takes more than a few reads, launch explorer agents, one per question, so the reading stays out of the conversation.
 
 ## A story, start to end
 
@@ -27,7 +28,7 @@ The person must be able to explain, change and debug what gets built, without yo
 1. The person types `/swe:start <issue>` to load the story.
 2. They describe how they mean to build it. Review that with the talk-it-through skill.
 3. You pair on it, step by step, as below.
-4. When every acceptance criterion passes, write down how it works with the how-it-works skill.
+4. When every acceptance criterion passes, check each PRD constraint the story names (`C-n`) the way the PRD says, and tell the person which hold and which you could not check. Then write down how it works with the how-it-works skill.
 5. One merge request per story or less, linking the story's issue, merged only on a green pipeline.
 
 Hand work to agents, with the building skill, only when the person says to delegate it.

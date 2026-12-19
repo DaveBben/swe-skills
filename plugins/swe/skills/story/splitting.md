@@ -6,7 +6,7 @@ A story is thin enough when the person can hold all of it in their head while th
 
 * **A vertical slice:** it cuts through every layer one outcome needs, from what the user does to what they get back. "Switch the kitchen lights by voice" is a story. "The Home Assistant client", "the backend part" and "the UI part" are not.
 * **Not a task.** Splitting a story keeps each piece something a user notices. Breaking it into tasks does not, and is the person's to do while they build it.
-* **One outcome a person can check,** by trying it, with criteria in real values.
+* **One outcome a person can check,** by trying it, with criteria in real values. A story covers one journey's main path, or one rule, variation or failure added to a journey that already exists. Criteria that describe several different outcomes are several stories.
 
 ## When to split
 
@@ -28,7 +28,7 @@ Try these in order, and keep the first that leaves each piece something a user n
 
 ## Order
 
-* **For a new product, the first story is the walking skeleton:** the simplest complete version of the main journey, through every component, hard-coded where needed. All the groundwork goes into it, each piece in its thinnest form.
+* **For a new product, the first story is the walking skeleton:** the simplest complete version of the main journey, which a person can finish from start to end, through every component, hard-coded where needed. For a voice assistant: say the wake word and "turn on the kitchen light", and that one light turns on. All the groundwork goes into it, each piece in its thinnest form, and each later story adds one rule, variation or failure to it.
 * **Then order by what building it will teach first, then by value.** A story that tests the riskiest assumption comes early, even if it is used less.
 
 ## Not criteria

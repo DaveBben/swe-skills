@@ -18,7 +18,7 @@ Review the change between the branch and its base, `git diff <base>...<branch>`,
 
 ## 1. Read
 
-* **Read the spec:** the acceptance criteria, which are its rules, and their examples, the design area by area, above all the data, the architecture and its interfaces, security and reliability, and what is out of scope.
+* **Read the spec:** the acceptance criteria, which are its rules, and their examples, and what is out of scope. Read the decision records and the PRD constraints you were given.
 * **Read the repository's own rules,** then the diff's test files, then each changed file and each changed definition's users, such as a function's callers, a view on a changed table, or a module that reads a changed variable.
 
 ## 2. Find
@@ -28,7 +28,7 @@ Work through every section, in order. Skip what the repository's CI or hooks alr
 1. **Does it do what the spec says?**
    * Name each rule, by its ID, and each example or case the spec implies that the change lacks.
    * Name each hunk no rule or design choice needs. Above all, name one that loosens a check or limit, such as auth, validation, a bounds check or a resource limit, and one that changes behaviour the spec never mentions.
-   * Check the change follows the spec's design: its parts, interfaces and targets.
+   * Check the change follows the choices in the decision records, and keeps each PRD constraint (`C-n`) you were given.
    * Items under Out of scope are not omissions.
 2. **Does it fit the system?**
    * Search the tree for an existing equivalent of each helper, option or fallback the change adds.
@@ -74,7 +74,7 @@ A candidate is false until the code shows it.
 Mark each kept issue **blocking** when any of these holds:
 
 * a user, caller or event reaches it in what ships, and someone sees the failure;
-* a rule in the spec is not met;
+* a rule in the spec, or a PRD constraint you were given, is not met;
 * another system breaks;
 * a security fault can be reached from outside.
 

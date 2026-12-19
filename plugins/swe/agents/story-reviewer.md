@@ -36,6 +36,7 @@ Check the story against each of these. Each one you find is a finding, with the 
 * **Too big:** several journeys in one story, or one nobody can size.
 * **Not a story:** a change no person would notice, such as a refactor, a rename or a dependency bump.
 * **Design in the story:** files, tables, libraries or layout.
+* **A constraint written as a criterion:** a limit every story keeps, such as speed, accuracy, offline use or privacy, belongs in the PRD as a `C-n`, named on the story's Constraints line. A target only time or real use can measure, such as one false wake a week, is a PRD success measure.
 * **A conflict:** a rule another story also states, or one the product already meets today.
 * **An unknown that could change the story fundamentally,** with no open question or spike for it.
 
