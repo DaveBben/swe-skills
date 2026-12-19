@@ -22,7 +22,7 @@ A code-reviewer agent reviews the code beside you. Leave the code's correctness,
 
 * **Read the spec:** the acceptance criteria, which are its rules, and their examples, the design area by area, above all the data, reliability and testing, and what is out of scope.
 * **Read the repository's own rules,** then its test runner, test configuration and fixtures, the tests already there that reach the same kind of boundary, then the diff's test files, then the code each test reaches, and the real callers and upstream sources that feed that code.
-* **Find the red commits,** whose messages start `test: red`. Tests change only in those.
+* **Find the red commits,** whose messages start `test: red`. Tests change only in those. A branch with none was built in pairing, a step at a time, with each test and its code in one commit: skip the checks that rely on red commits.
 * **You may have been given the code-writer's table** of which test proves which rule, and the wrong build each fails. Each row is a claim to check, not a fact.
 
 ## 2. Find

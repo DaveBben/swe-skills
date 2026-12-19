@@ -1,6 +1,6 @@
 ---
 name: bug
-description: "Use when a bug is to be reported, reproduced, confirmed, reviewed, triaged or filed, rather than fixed on the spot: writing one up, checking whether behaviour is a bug or expected, confirming it is real before raising it, finding its cause for the report, critiquing a bug report, judging severity or which of several issues matters most, or explaining how one escaped, such as 'file a bug: Y', 'write this up, don't fix it yet', 'can you reproduce what the customer saw', 'is this bug report complete', 'triage the open bugs', 'how did this get past the tests and the review' or 'why do we keep getting bugs like this'. Not for a new feature or a change to how a rule works, which is the story skill. Reproduces the bug with a check that fails for the reported symptom, files a short report with a severity and a decision, and for a bug that reached users names the check that should have caught it. When the person decides to fix it, hands the report to a code-writer agent as its spec."
+description: "Use when a bug is to be reported, reproduced, confirmed, reviewed, triaged or filed, rather than fixed on the spot: writing one up, checking whether behaviour is a bug or expected, confirming it is real before raising it, finding its cause for the report, critiquing a bug report, judging severity or which of several issues matters most, or explaining how one escaped, such as 'file a bug: Y', 'write this up, don't fix it yet', 'can you reproduce what the customer saw', 'is this bug report complete', 'triage the open bugs', 'how did this get past the tests and the review' or 'why do we keep getting bugs like this'. Not for a new feature or a change to how a rule works, which is the story skill. Reproduces the bug with a check that fails for the reported symptom, files a short report with a severity and a decision, and for a bug that reached users names the check that should have caught it. When the person decides to fix it, pairs on the fix with them, the reproduction as its first failing test, or hands it to a code-writer agent when they choose to delegate it."
 ---
 # Bug
 
@@ -54,4 +54,6 @@ A backlog of them: [references/triage.md](references/triage.md). Why one got out
 
 ## Fix
 
-When the person says fix it, launch a code-writer agent with the report as its spec. The reproduction is its first failing test, already seen failing. `Expected` and `Unchanged` are its acceptance criteria, `AC-1` and `AC-2`, and the fix is done when both hold. It works in the checkout this session runs in and stops before it pushes: show the person the fix, and resume it to open the merge request when they say so.
+When the person says fix it, pair on the fix with them, as the working agreement says. The reproduction is its first failing test, already seen failing. `Expected` and `Unchanged` are its acceptance criteria, `AC-1` and `AC-2`, and the fix is done when both hold.
+
+When the person chooses to delegate the fix, launch a code-writer agent with the report as its spec. It works in the checkout this session runs in and stops before it pushes: show the person the fix, and resume it to open the merge request when they say so.
