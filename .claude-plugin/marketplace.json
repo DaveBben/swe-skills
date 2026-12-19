@@ -15,7 +15,6 @@
       "skills": [
         "./skills/prd",
         "./skills/story",
-        "./skills/spec",
         "./skills/building",
         "./skills/diff-review",
         "./skills/bug",
