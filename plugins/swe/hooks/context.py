@@ -119,7 +119,14 @@ def start(n):
         return 1
     text = open(path, encoding="utf-8").read()
     acs = criteria(text)
-    slug = re.sub(r"[^a-z0-9]+", "-", title(text).split(" ", 1)[-1].lower()).strip("-")[:40].rstrip("-")
+    words = re.sub(r"[^a-z0-9]+", " ", title(text).split(" ", 1)[-1].lower()).split()
+    if words[:1] == ["draft"]:
+        words = words[1:]
+    slug = ""
+    for w in words:  # whole words, up to 40 characters
+        if len(slug) + len(w) + 1 > 41:
+            break
+        slug = f"{slug}-{w}" if slug else w
     paths = prd_path()
     print(f"Story: {title(text)}")
     print(f"Criteria: {len(acs)}" + (f" ({', '.join(acs)})" if acs else ""))
