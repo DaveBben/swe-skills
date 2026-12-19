@@ -1,5 +1,5 @@
 {
-  "description": "Prints the working agreement at session start.",
+  "description": "At session start, prints the working agreement, the project's PRD, and the story of the current story/<issue>-<slug> branch.",
   "hooks": {
     "SessionStart": [
       {
@@ -7,6 +7,19 @@
           {
             "type": "command",
             "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/working-agreement.md\""
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/context.py\" prd"
+          },
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/context.py\" story"
           }
         ]
       }
