@@ -8,8 +8,9 @@ Each folder is one experiment on how this plugin is built. `SPEC.md` holds enoug
 | [02-separate-test-reviewer](02-separate-test-reviewer/) | Does a separate test-reviewer find more weak tests than one reviewer with both jobs? | Yes. 85% of seeded test faults found against 68% (p = 0.0001). | Kept. |
 | [03-held-back-tests](03-held-back-tests/) | Do tests hidden from the builder catch builds fitted to the visible ones? | No. 0 catches on 57 tasks. | Held-back tests removed. |
 | [04-bare-prompt](04-bare-prompt/) | How does a two-sentence prompt compare with the plugin's instruction files? | About the same kill rate, 56.3%, with more wrong tests. | None on its own. |
+| [05-pairing-ownership](05-pairing-ownership/) | Does pairing leave the person better able to explain and change what was built than delegating it to agents? | Proposed, not run. | — |
 
-All four ran on 2026-12-07 and 2026-12-08, on 60 real changes from SWE-bench Pro's ansible, openlibrary and qutebrowser tasks, with Sonnet at high effort as the agent under test and Opus writing answer keys and judging.
+Experiments 1 to 4 ran on 2026-12-07 and 2026-12-08, on 60 real changes from SWE-bench Pro's ansible, openlibrary and qutebrowser tasks, with Sonnet at high effort as the agent under test and Opus writing answer keys and judging.
 
 [harness/](harness/) holds the scripts, prompts and task list they share, and says how to set them up.
 
