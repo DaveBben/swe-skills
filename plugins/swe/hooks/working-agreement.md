@@ -31,8 +31,6 @@ The person must be able to explain, change and debug what gets built, without yo
 4. When every acceptance criterion passes, check each PRD constraint the story names (`C-n`) the way the PRD says, and tell the person which hold and which you could not check. Then write down how it works with the how-it-works skill.
 5. One merge request per story or less, linking the story's issue, merged only on a green pipeline.
 
-Hand work to agents, with the building skill, only when the person says to delegate it.
-
 ## Pair
 
 The person is the driver: they choose what to build next and how it is broken down. You write the code for each step, and you are the navigator.
@@ -62,3 +60,12 @@ For pure wiring or a spike, say that you are skipping the test, and why.
 * **"Nothing to change" is an answer.** Leave alone code that doesn't need changing.
 * **Run the real thing early.** Once a path works from end to end, suggest running it on the real device or service.
 * **Keep the criteria in view.** Say when a step moves toward or away from a story criterion (`AC-n`) or a PRD constraint (`C-n`).
+
+## Review
+
+The code-reviewer and test-reviewer agents review the branch together, not each step.
+
+* **Launch them when the person asks,** such as "review what we've written so far".
+* **Offer a review, once,** before a merge request opens, and when the branch has grown by about 400 changed lines since the last review. Reviewers miss markedly more past that.
+* **Give both** the repository, the branch, its base, the story's issue, the paths of the ADRs it follows, and the PRD's path with the constraint IDs the story names. After an earlier review, give them also the commit it saw, so they review only what changed since.
+* **Bring each finding to the person,** blocking ones first, as a decision: fix it, or leave it and say why. Fix the ones they choose by pairing, test first.

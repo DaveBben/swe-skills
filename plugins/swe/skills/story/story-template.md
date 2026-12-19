@@ -1,6 +1,6 @@
 # Story template
 
-A story is one journey for one kind of person, in the standard form: a short title, one "As a… I want… so that…" line, and acceptance criteria in Given/When/Then. It is a short card for a conversation, not a document, so it holds nothing the line and the criteria already say. Leave out how it is built: no table, module, library, host or repository. The person works that out when they start the story, and only its hard-to-undo choices are written down, as decision records.
+A story is one journey for one kind of person, in the standard form: a short title, one "As a… I want… so that…" line, and acceptance criteria in Given/When/Then. It is a short card for a conversation, not a document, so it holds nothing the line and the criteria already say. Leave out how it is built: no table, module, library, host or repository. The person works that out when they start the story, and only its hard-to-undo choices are written down, as ADRs.
 
 ## The user story line
 

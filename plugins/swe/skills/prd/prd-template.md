@@ -75,7 +75,7 @@ Limits every story must keep. They are the definition of done: each story is che
 * **A constraint nobody can check before a story merges,** or one with no ID. A target only time or real use can measure is a success measure.
 * **No non-goals.**
 * **Story detail in the PRD:** acceptance criteria, Given/When/Then examples, screens or step-by-step behaviour. Move each to the story that covers its requirement.
-* **Design in the PRD:** a framework, table, host or architecture. It belongs in a decision record, written when the person settles it with the talk-it-through skill.
+* **Design in the PRD:** a framework, table, host or architecture. It belongs in an ADR, written by the adr skill when the person settles it.
 * **A requirement with no ID,** or one whose ID changed.
 * **Requirements that contradict** each other or what the product does today.
 * **Nobody named to agree a change,** or a review or data another team supplies with no wait stated.

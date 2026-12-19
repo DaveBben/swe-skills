@@ -600,306 +600,6 @@
   "source": "generated"
  },
  {
-  "prompt": "implement briefs/top-videos/brief.md and open the MR",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Build the top videos page, the one in briefs/top-videos. Get it all the way to a merge request with CI green.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "ok top-videos is agreed. go build it",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Please implement the top-videos page per briefs/top-videos/brief.md: tests first, then code, then an MR.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Ship the top-videos page.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Take the top-videos branch from where it is to a merged MR. The doc in briefs/top-videos is the source of truth.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Can you build what's described in briefs/top-videos/brief.md? I'd like a merge request I can approve by tonight.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Turn the agreed top-videos write-up into working code with an MR and a passing pipeline.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "top videos page - build it per the doc, open MR, make sure CI passes",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Build the top-videos brief.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Everything for the yesterday's-top-videos page is agreed in briefs/top-videos/brief.md: the rules, the examples and how it's proven. Do the whole thing, code, checks and the MR, and keep going until the pipeline is green. Don't come back to me with questions the doc already answers.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Implement the web page listing yesterday's top videos. The rules and examples are already written down in briefs/top-videos/brief.md.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "finsh top-videos and get it merged",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "I need the top-videos feature done end to end. You own it until the MR is green.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Code up briefs/top-videos/brief.md.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Get the top-videos page built and through CI. Follow the doc exactly, don't add extras.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Build out the top-videos page on its branch (there's already a red commit there) and open the merge request when it's done.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Deliver briefs/top-videos/brief.md as a merge request.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Can u build the top videos thing from the doc and put up an MR",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Start building the top-videos page. The spec is settled.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Implement the agreed top-videos page in vidtrack and raise the MR against main.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Make the top-videos page real. The brief's done; I just want it working and merged.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Please go ahead and build the yesterday's top videos web page as written up, including the merge request and pipeline.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "I signed off on briefs/top-videos/brief.md this morning. Build it.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Turn the top-videos doc into code. Tests, implementation, MR, the lot.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "build briefs/top-videos/brief.md end to end",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "We're ready on top-videos. Implement it and get CI green on the MR.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Pick up the top-videos work and carry it through to a merge request.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Write the code for the top-videos page as specified and open an MR for it.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "The digest doc got signed off by everyone yesterday. Build the weekly digest from briefs/digest/brief.md and open the MR.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Implement top-videos, push it, open the MR, and fix whatever CI complains about.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Get the top videos page from briefs to merged.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Do the top-videos feature. All the rules are in the brief, nothing to discuss.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Build the page from briefs/top-videos/brief.md. Keep going until the MR pipeline passes.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Please produce a merge-ready implementation of briefs/top-videos/brief.md.",
-  "expected": "pairing",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "The top-videos design is locked. I'm off for the afternoon; have an MR waiting for me when I'm back.",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "go from briefs/top-videos/brief.md to a green pipeline without me",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "Our sprint goal is the top-videos page. Everything's agreed in writing, so just execute it, start to finish.",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "can you knock out the top videos page tonight? doc's in briefs/. want a merge request by morning",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "Here's the job: the yesterday's top videos page, exactly as written up in the repo. The deliverable is an MR that passes CI.",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "Implementation time for top-videos. You have the agreed doc; make it so.",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "The top-videos branch needs finishing against its doc and landing. Over to you.",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "Take ownership of the top-videos feature until it's merged.",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "Build what we agreed for top videos. Open the merge request when CI is happy.",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "Productionise the top-videos spec: code, MR, pipeline.",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "pls build top-videos, its all agreed, need the MR up today",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "From the agreed write-up to a mergeable change: the top-videos page. Go.",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "I'd like the top-videos page in main by Friday. Requirements are final and in the repo.",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "Let's get the top videos listing actually built and into review.",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "Execute briefs/top-videos/brief.md.",
-  "expected": "pairing",
-  "held_out": true,
-  "source": "generated"
- },
- {
   "prompt": "Does the top-videos branch actually do what briefs/top-videos/brief.md says?",
   "expected": "code-reviewer",
   "held_out": false,
@@ -1759,7 +1459,7 @@
  },
  {
   "prompt": "We went with Starlette for the top videos page. Write an ADR in docs/adr recording that.",
-  "expected": null,
+  "expected": "adr",
   "held_out": false,
   "source": "generated"
  },
@@ -1801,7 +1501,7 @@
  },
  {
   "prompt": "We settled that the digest goes out Monday 8am UTC. Record that as an ADR.",
-  "expected": null,
+  "expected": "adr",
   "held_out": true,
   "source": "generated"
  },
@@ -3024,182 +2724,290 @@
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "I don't want to pair on top-videos, it's low risk. Hand it to the agents and I'll review what they build.",
-  "expected": "building",
+  "prompt": "We picked APScheduler over cron for the nightly fetch. Write that down as a decision record with the reasons.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Delegate briefs/top-videos/brief.md to code-writers. I'll read each part when it's ready.",
-  "expected": "building",
+  "prompt": "ok decided: view history goes in a separate snapshots table, one row per video per day. make an ADR for it",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Let the agents build the digest on their own this time; I'll go through their work in the browser afterwards.",
-  "expected": "building",
+  "prompt": "Log the decision to keep everything in SQLite rather than move to Postgres, and why.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "This one's routine. Have agents do the whole top-videos page while I work on something else, part by part.",
-  "expected": "building",
+  "prompt": "We're accepting that the nightly fetch can miss a day if the laptop is asleep. I want that on record.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Put code-writers on the top-videos brief, plan it into parts, and stop before each MR so I can review.",
-  "expected": "building",
+  "prompt": "Make a note in docs/adr of why we're not caching the top list: it's one query on a few thousand rows.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "No pairing for the digest, I already understand it. Farm it out to the agent team.",
-  "expected": "building",
+  "prompt": "The SQLite ADR is out of date, we moved to Postgres last week. Supersede it.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "hand off top videos to the agents pls, i'll check each part when they're done",
-  "expected": "building",
+  "prompt": "Can you write up our call on using the YouTube Data API's playlistItems endpoint instead of search? Search burns 100 quota units a call.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Can the agents take the weekly digest from the brief to MRs without me driving? I'll do the review sittings.",
-  "expected": "building",
+  "prompt": "I've decided the digest job runs from cron on the box, not a hosted scheduler. Put it in an ADR.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "I'm happy to delegate this one: build briefs/digest/brief.md with agents, one part at a time.",
-  "expected": "building",
+  "prompt": "we're storing view counts as integers, not the strings the API returns. record why before I forget",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Skip the step-by-step. Agents can build the top-videos page; I just want to review each piece before it merges.",
-  "expected": "building",
+  "prompt": "Decision: no ORM, plain sqlite3 with hand-written SQL. Please capture the reasoning in the repo.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "top-videos is boring CRUD, I trust the agents with it. split it up and send it to code-writers",
-  "expected": "building",
+  "prompt": "Document that we chose to poll the API every 6 hours rather than use PubSubHubbub push.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Delegate mode for briefs/top-videos/brief.md please.",
-  "expected": "building",
+  "prompt": "Settled it with the team: the digest email goes through Postmark, not our own SMTP. Need the ADR.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Let's not drive this one together. Give the digest brief to the code-writer agents and plan the parts.",
-  "expected": "building",
+  "prompt": "Turn what we just agreed about storing snapshots in UTC into a decision record.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "I want agents to build the top videos listing unattended, and me to review each part's diff after.",
-  "expected": "building",
+  "prompt": "Write the ADR for using server-rendered HTML instead of a React front end for the top videos page.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Outsource the digest build to agents. It's well understood and low risk.",
-  "expected": "building",
+  "prompt": "We knowingly skip retries on the YouTube fetch for now. Put that accepted risk in docs/adr with what would catch it.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Get a team of code-writers going on the top-videos brief. I'll do the review, not the driving.",
-  "expected": "building",
+  "prompt": "Please add a decision doc explaining why channel IDs, not handles, are our primary key.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "This is a low-stakes change, so hand top-videos to agents rather than pairing. Plan the parts first.",
-  "expected": "building",
+  "prompt": "We dropped the idea of a Redis cache. Write down what we chose instead and why we rejected Redis.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Agents can own the build of the digest; my job is only reviewing what they produce.",
-  "expected": "building",
+  "prompt": "new ADR: API key lives in the macOS keychain, not a .env file",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "i'm not going to pair on the digest. let the agents at it and give me the parts to review",
-  "expected": "building",
+  "prompt": "I want a record of the decision to vendor the tiny chart library instead of pulling it from a CDN.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Assign the top-videos page to code-writer agents and walk me through the plan of parts.",
-  "expected": "building",
+  "prompt": "Replace docs/adr/0001-sqlite.md: we're keeping SQLite but switching to WAL mode for concurrent reads. New record, old one marked replaced.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "We pair by default, but not for this one: have the agents build briefs/digest/brief.md.",
-  "expected": "building",
+  "prompt": "Earlier we agreed the top list is computed on page load. Get that into an architecture decision record.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Hand the agreed top-videos write-up to agents to build. I'll review each part in sittings.",
-  "expected": "building",
+  "prompt": "Write up why we went with one process doing both the web page and the nightly job.",
+  "expected": "adr",
   "held_out": false,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "I'd rather not drive the top-videos work myself. Let agents build it and I'll check their parts.",
-  "expected": "building",
+  "prompt": "Decision made: timestamps stored as ISO strings in UTC. ADR please, keep it short.",
+  "expected": "adr",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "can you put our choice of pytest over unittest in an adr? mainly for the fixtures",
+  "expected": "adr",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "We're living with the 10,000 daily quota limit instead of applying for more. Record the trade-off.",
+  "expected": "adr",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Before we move on, write the decision record for the snapshot table we just designed.",
+  "expected": "adr",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Our call: the digest is plain text email, no HTML. Make it an ADR with the alternatives we turned down.",
+  "expected": "adr",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Record that we chose httpx over requests for the API client, because we need timeouts and async later.",
+  "expected": "adr",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "I said we'd store raw API responses for 30 days. Write that decision down properly in docs/adr.",
+  "expected": "adr",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "We decided removing a channel hard-deletes its videos, no soft-delete flag. ADR it.",
+  "expected": "adr",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Write the decision record for moving the fetch job from a thread in the web app to its own systemd timer.",
+  "expected": "adr",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "The team agreed migrations are plain numbered SQL files, no Alembic. Capture it for whoever joins next.",
+  "expected": "adr",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Go with my choice of Jinja templates and write the ADR, I'll correct the reasons.",
+  "expected": "adr",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Need an architecture decision record for running everything on the one Raspberry Pi instead of a VPS.",
+  "expected": "adr",
+  "held_out": false,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "We're keeping the API key in an env var on the server. Write the decision up.",
+  "expected": "adr",
   "held_out": true,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Delegate the weekly digest. Plan it, have agents build each part, and I'll review before any MR.",
-  "expected": "building",
+  "prompt": "Decision record please: daily snapshots, not hourly, because the API quota can't take hourly.",
+  "expected": "adr",
   "held_out": true,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "this one can go to the agents, the top videos page. i'll review, they build",
-  "expected": "building",
+  "prompt": "ok we're going to go with Postgres after all for the history. write down why, and mark the sqlite one as replaced",
+  "expected": "adr",
   "held_out": true,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Low risk, well understood: send the digest brief to code-writers instead of us pairing.",
-  "expected": "building",
+  "prompt": "Put in docs/adr why the top videos page has no login: it only runs on localhost.",
+  "expected": "adr",
   "held_out": true,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Let the agent team take top-videos from brief to merge requests, with me reviewing each part.",
-  "expected": "building",
+  "prompt": "We accept that two fetches can overlap if one runs long. Get it recorded with how we'd notice.",
+  "expected": "adr",
   "held_out": true,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Give the build of briefs/top-videos/brief.md to agents. Don't wait for me to drive each step.",
-  "expected": "building",
+  "prompt": "I settled on SQLite FTS5 for searching titles. Make the ADR.",
+  "expected": "adr",
   "held_out": true,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "I want this one delegated, not paired: the digest, from the brief, by agents.",
-  "expected": "building",
+  "prompt": "Write an ADR for our choice of one table per entity over a single JSON blob column.",
+  "expected": "adr",
   "held_out": true,
   "source": "written 2026-12-19"
  },
  {
-  "prompt": "Have code-writers build top videos while I'm out, part by part, and leave the parts for my review.",
-  "expected": "building",
+  "prompt": "Can you record the decision to pin Python 3.12 in the repo, with what we gave up?",
+  "expected": "adr",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "We chose to compute 'views gained' in SQL rather than Python. I'd like that written up as a decision.",
+  "expected": "adr",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Write down, as an ADR, that the nightly job is idempotent by date and why we did it that way.",
+  "expected": "adr",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Formalize what we decided about the quota budget split between the fetch and the digest.",
+  "expected": "adr",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "We turned down the official YouTube Analytics API because it needs OAuth per channel owner. Record it.",
+  "expected": "adr",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Make a decision record of the rule that nothing calls the YouTube API from a web request.",
+  "expected": "adr",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Finally decided on Fly.io over Render for hosting. ADR, with the alternatives.",
+  "expected": "adr",
   "held_out": true,
   "source": "written 2026-12-19"
  }

@@ -1,6 +1,6 @@
 ---
 name: diff-review
-description: "Use when the person wants to review, in their own words, a change they did not drive step by step themselves: what agents built in delegate mode, a merge or pull request, a branch or a commit range. Examples: 'walk me through this branch', 'I want to review the diff before it merges', 'help me understand what the agent built', 'quiz me on this PR', 'open the review UI'. Also when the building skill hands a part over for the person's review. It opens the change in a local, dark browser page, in sittings of about 400 changed lines, each grouping related logic. The person writes in their own words what each sitting does. Claude checks that reading against the code and corrects it, and answers questions with line citations. Not for the small steps of a pairing session, which the person reads as they go; not for Claude reviewing code for bugs on its own, which is the code-reviewer's job."
+description: "Use when the person wants to review, in their own words, a change they did not drive step by step themselves: a teammate's merge or pull request, what an agent built, a branch or a commit range. Examples: 'walk me through this branch', 'I want to review the diff before it merges', 'help me understand what the agent built', 'quiz me on this PR', 'open the review UI'. It opens the change in a local, dark browser page, in sittings of about 400 changed lines, each grouping related logic. The person writes in their own words what each sitting does. Claude checks that reading against the code and corrects it, and answers questions with line citations. Not for the small steps of a pairing session, which the person reads as they go; not for Claude reviewing code for bugs on its own, which is the code-reviewer's job."
 ---
 # Diff review
 
@@ -10,7 +10,7 @@ The scripts are in this skill's `scripts/` folder. Run them with `python3`. They
 
 ## 1. Settle the change
 
-* **You need the repository, the base, the head and the spec.** The building skill gives you all four. Otherwise take the head from the person's words, or the current branch. Take the base from its merge or pull request, or its merge-base with the default branch. Ask only when you cannot tell.
+* **You need the repository, the base, the head and the spec.** Take the head from the person's words, or the current branch. Take the base from its merge or pull request, or its merge-base with the default branch. Ask only when you cannot tell.
 * **Use a review folder outside the repository:** `${TMPDIR:-/tmp}/diff-review/<repo>-<head short sha>`. If it already holds a `state.json`, the person started this review before. Skip to step 4, and the page resumes where they stopped.
 * **Save the spec there as `spec.md`** when there is one, such as with `gh issue view <n> > spec.md`. Claude checks readings against it as well as the code.
 
@@ -63,5 +63,3 @@ Read `review.md`, then tell the person:
 
 * each sitting whose last check was `partly` or `wrong`, or that was not marked understood, with the one point they missed. These are where their understanding is thinnest. Offer to go through them.
 * nothing about the sittings they got right.
-
-When the building skill called you, give it the path to `review.md`. The person's readings, in their own words, go into the merge request's description.

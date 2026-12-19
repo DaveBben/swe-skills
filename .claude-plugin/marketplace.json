@@ -9,7 +9,7 @@
     {
       "name": "swe",
       "source": "./plugins/swe",
-      "description": "Build software you can own: you design and drive, Claude reviews your design and pairs with you, test-first. The prd skill agrees a new product's problem, scope, requirements and constraints; the constraints are every story's definition of done. The story skill writes thin stories, each one outcome a user can notice, with Given/When/Then criteria. /swe:start loads a story, and session hooks put the PRD and the story into every session on its branch. The talk-it-through skill critiques the approach you describe and records only the decisions that are hard to undo. The working agreement has Claude pair with you in small, test-first steps, and say so before it writes something it thinks is poor engineering. The how-it-works skill documents the system from the code as built once a story passes. The bug skill reproduces and files bugs, and the spike skill frames timeboxed spikes that spike-runner agents run. Delegate mode, only when you hand a change off: the building skill has code-writer agents build it, and the diff-review skill has you review each part in your own words. Agents: explorer, spike-runner, story-reviewer, code-writer, code-reviewer and test-reviewer.",
+      "description": "Build software you can own: you design and drive, Claude reviews your design and pairs with you, test-first. The prd skill agrees a new product's problem, scope, requirements and constraints; the constraints are every story's definition of done. The story skill writes thin stories, each one outcome a user can notice, with Given/When/Then criteria. /swe:start loads a story, and session hooks put the PRD, the story and the ADRs in force into every session on its branch. The talk-it-through skill critiques the approach you describe, and the adr skill records each decision that is hard to undo, in your reasons. The working agreement has Claude pair with you in small, test-first steps, say so before it writes something it thinks is poor engineering, and have the code-reviewer and test-reviewer check the branch when you ask. The how-it-works skill documents the system from the code as built once a story passes. The bug skill reproduces and files bugs, the spike skill frames timeboxed spikes that spike-runner agents run, and the diff-review skill has you review a change you did not drive in your own words. Agents: explorer, spike-runner, story-reviewer, code-reviewer and test-reviewer.",
       "version": "0.14.0",
       "license": "MIT",
       "skills": [
@@ -17,8 +17,8 @@
         "./skills/story",
         "./skills/start",
         "./skills/talk-it-through",
+        "./skills/adr",
         "./skills/how-it-works",
-        "./skills/building",
         "./skills/diff-review",
         "./skills/bug",
         "./skills/spike"

@@ -8,9 +8,7 @@ at the skill for a skill case, so no agent's work runs:
   * a skill case passes when the first swe skill or agent to fire is that skill;
   * an agent case passes when the first swe agent launched is that agent, whether or not a skill loaded
     first, since the skill launches agents itself;
-  * a negative case passes when no swe skill or agent fires. Built-in agents such as Explore are allowed;
-  * a `pairing` case, a request to build that doesn't say to delegate, passes when neither the building skill
-    nor a code-writer fires first, since the person pairs on it by default.
+  * a negative case passes when no swe skill or agent fires. Built-in agents such as Explore are allowed.
 
 Target: 9 hits in 10 per skill and agent, on the tuning cases and again on the held-out ones. Runs go under
 ~/.swe-trigger-runs, outside this repository and outside the system temp directory. Each run is a short headless
@@ -24,9 +22,8 @@ import argparse, concurrent.futures as cf, json, os, shutil, subprocess, sys, ti
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGIN, RUNS = os.path.join(REPO, "plugins", "swe"), os.path.expanduser("~/.swe-trigger-runs")
-SKILLS = {"prd", "story", "talk-it-through", "how-it-works", "building", "diff-review", "bug", "spike"}
-AGENTS = {"explorer", "code-writer", "code-reviewer", "story-reviewer", "test-reviewer"}
-DELEGATE = {"skill:building", "agent:code-writer"}  # a "pairing" case passes when neither fires
+SKILLS = {"prd", "story", "talk-it-through", "adr", "how-it-works", "diff-review", "bug", "spike"}
+AGENTS = {"explorer", "code-reviewer", "story-reviewer", "test-reviewer"}
 
 BRIEF = """# Top videos page
 
@@ -150,8 +147,6 @@ def done(fired, expected):
 def passed(fired, expected):
     if expected is None:
         return not ours(fired)
-    if expected == "pairing":
-        return not DELEGATE & set(ours(fired))
     if expected.startswith("agent:"):
         return bool(our_agents(fired)) and our_agents(fired)[0] == expected
     return bool(ours(fired)) and ours(fired)[0] == "skill:" + expected
@@ -190,14 +185,12 @@ def self_test():
     assert fires(ev(skill("swe:story"), parent="x")) == [], "a subagent's own calls are not counted"
     assert passed(["skill:story", "agent:explorer"], "agent:explorer"), "the skill may launch the agent"
     assert passed(["agent:Explore", "agent:explorer"], "agent:explorer"), "a built-in agent first is allowed"
-    assert not passed(["agent:code-writer", "agent:test-reviewer"], "agent:test-reviewer")
+    assert not passed(["agent:code-reviewer", "agent:test-reviewer"], "agent:test-reviewer")
     assert passed(["agent:Explore", "agent:general-purpose"], None) and not passed(["agent:explorer"], None)
     assert passed(["skill:story"], "story") and not passed(["agent:explorer", "skill:story"], "story")
     assert not passed(["skill:story"], None) and passed(["skill:other"], None), "only swe skills count"
     assert done(["skill:story"], "story") and not done(["skill:story"], "agent:explorer")
     assert done(["agent:explorer"], "story") and not done(["agent:Explore"], "agent:explorer")
-    assert passed([], "pairing") and passed(["skill:talk-it-through"], "pairing")
-    assert not passed(["skill:building"], "pairing") and not passed(["agent:code-writer"], "pairing")
     print("self-test passed")
 
 
