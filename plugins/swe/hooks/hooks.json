@@ -1,5 +1,5 @@
 {
-  "description": "At session start, prints the working agreement, the project's PRD, the story of the current story/<issue>-<slug> branch, and the ADRs in force.",
+  "description": "At session start, prints the working agreement and the ADRs in force.",
   "hooks": {
     "SessionStart": [
       {
@@ -13,14 +13,6 @@
       {
         "matcher": "startup|resume|clear|compact",
         "hooks": [
-          {
-            "type": "command",
-            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/context.py\" prd"
-          },
-          {
-            "type": "command",
-            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/context.py\" story"
-          },
           {
             "type": "command",
             "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/adr_index.py\""

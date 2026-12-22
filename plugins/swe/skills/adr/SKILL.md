@@ -10,36 +10,28 @@ Write it when the decision is made, not at the end of the story.
 
 ## Get the reasons
 
-Never record a reason the person has not given or confirmed. Record only alternatives, mechanisms and measurements that the person or your feedback message named.
+Never record a reason the person has not given or confirmed. Record only alternatives, mechanisms and measurements that the person or your feedback named.
 
-```text
-Before recording <decision>, correct anything wrong:
-1. Why this? <draft>
-2. What are the tradeoffs? <draft>
-3. Why not <the obvious route>? <draft>
-```
-
-* **A decision already made:** draft the three answers from the conversation and the code, writing "unknown" for any you cannot draft, and put them to the person in one message to correct.
-* **An open decision:** send the block with the alternatives and the tradeoff they turn on in place of the drafts. The person's answer is the reasons.
-* **The agent's own choice:** state the agent's reason, the obvious alternative and the tradeoff. Ask the person to confirm, change or replace the reason.
-* **The person defers:** record the agent's reason, marked as the agent's, with the line "The person deferred to the agent's recommendation."
-* **Feedback, only when there is some:** send one message before writing, each point with its mechanism: a tradeoff the answer did not name, an alternative nobody considered, a hazard accepted without a test, or a reason that does not hold against the code. After the person answers, record it under "Alternatives rejected" or "What it gives up", marked as the agent's.
-* **No reasons given:** write no file. Say the decision is unrecorded, and carry on with the work.
+* **A decision already made** (including during pairing or a spike): draft the three points—why this, what it gives up, and why not the obvious alternative (marking any missing point `unknown`)—and ask the person to confirm or correct them.
+* **Include feedback in the same message** when you see something important (each point with its mechanism): an unnamed tradeoff, an overlooked alternative, an untested hazard, or a reason that contradicts the code. After they answer, record any kept points under "Alternatives rejected" or "What it gives up", tagged `(agent note)`.
+* **An open decision:** if the choice has not been made yet, invoke the `talk-it-through` skill to weigh options first; record the ADR once the person chooses.
+* **The person defers:** record the agent's reason under **Decision**, noting that the person deferred to the agent's recommendation.
+* **No reasons given:** if the person still wants the decision recorded without giving reasons, mark the reasons `unknown` and write the file. If they decline to record it, carry on with the work.
 
 ## Where it goes
 
-* **The file:** `docs/adr/<decision-name>.md`, short and kebab-case, like `use-redis-for-rate-limiting.md`. Where the repository already keeps its ADRs elsewhere, or numbers them, follow what is there. Use the PRD's and the story's terms in the title and the file name.
-* **Commit it on its own** on the current branch. On the default branch, create a branch `adr/<decision-name>` first. Never switch the branch of a checkout with uncommitted changes; ask instead.
+* **The file:** `docs/adr/<decision-name>.md`, short and kebab-case, like `use-redis-for-rate-limiting.md`. Where the repository already keeps its ADRs elsewhere, or numbers them, follow what is there (note: the session-start hook auto-indexes `docs/adr/` only). Use the PRD's and story's terms in the title and file name when present.
+* **Committing:** don't commit unless asked, and never switch branches with uncommitted changes.
 * **An existing ADR it contradicts:** leave the old file in place, name it on the new one's `Supersedes:` line, and add `Superseded by: <new path>` to the old one.
 
 ## Write it like this
 
-Match the example's sections, order and density.
+Match the example's sections and brevity.
 
 * **Short form:** the default.
-* **Long form:** only when the decision accepts a hazard or follows an incident; read [references/long-form.md](references/long-form.md) and match it. Leave out a section with nothing to say.
+* **Long form:** when the decision accepts a hazard, follows an incident, or changes a cross-system boundary (`The problem`, `What it buys`); read [references/long-form.md](references/long-form.md) and match it. Leave out any section with nothing to say.
 * **Detector:** the test that fails when the decision is broken, or the test the change will add and what it asserts. When no test can detect it, write `none` and what a reader would have to watch instead.
-* **Every ADR has a Story line,** the issue of the story that prompted it, or `none`, **and a Supersedes line.**
+* **Metadata lines:** include `Story:` when tied to a story issue, and `Supersedes:` when replacing an earlier ADR (omit either when `none`).
 
 ```markdown
 # Cap previews at one render per editor tab, not a timeout
@@ -59,5 +51,4 @@ the over-limit call is refused. It does not assert the cap number, which is not 
 - The site-wide limit is soft; it can briefly allow a few calls over the cap.
 
 **Story:** #41.
-**Supersedes:** none.
 ```

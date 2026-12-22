@@ -4,22 +4,32 @@ description: "Use first, instead of investigating or experimenting in this conve
 ---
 # Spike
 
-A spike is a timeboxed question whose answer changes a decision. When a document, the source or one read-only command answers it, there is no spike: launch an explorer agent instead and say so in a line. This skill agrees the question with the person and records the answer. Subagents do the investigation, so the digging stays out of this conversation.
+A spike is a timeboxed question whose answer changes a decision. When a document, the source or one read-only command answers it, there is no spike: launch an `explorer` agent instead and say so briefly. This skill agrees the question with the person and records the answer. Subagents do the investigation, so the digging stays out of this conversation.
 
 1. **Frame it with the person in four lines,** because a spike with no decision behind it or no bar to miss answers nothing:
 
    ```text
    Decision: pass → <next step>; fail → <next step>
-   Question: <a falsifiable outcome with its bar, on realistic data at a stated size, load and environment, such as "under 200 ms at 1,000 rows on staging">
+   Question: <a falsifiable outcome with its bar, plus data size, load and environment where the question depends on them, such as "under 200 ms at 1,000 rows on staging">
    Finish line: <the signal that answers it, or the person's verdict where only they can judge>
-   Timebox: <a day by default, 3 at most; no story points>
+   Timebox: <if run now: attempts, minutes or spend limit; if filed for later: a short cap, e.g. 1–3 days>
    ```
 
    Propose each line with your recommendation and let the person change it. For a new third-party API or platform, take the questions from [references/integration.md](references/integration.md).
-2. **Check the frame.** It fails when pass and fail lead to the same step; when no result could miss the bar; on toy data or with no stated size, load or environment; when it holds several questions, each of which is its own spike; when the question will not fit the timebox; or when it delivers something a user would notice, which makes it a story. Fix each with the person.
-3. **Ask whether to run it now or file it for later.** For later, file it as a ticket labelled `spike` in the team's tracker, or wherever the person says, holding the four lines and linked as blocking the story it unblocks, and stop until someone picks it up. When the answer could kill the idea, write the rest of the stories after it.
-4. **Launch a spike-runner agent to run it, and never run the investigation yourself,** because the reading, scripts and output would fill this conversation and an investigation done here looks the same as one done properly. Launch one per independent question, all in one message so they run together; compare approaches inside one subagent, so they go through the same measurement. Give each its four lines, the repository, and what the person allowed: credentials, accounts, and any write to a live system. If the agent cannot be launched, say so and stop.
-5. **Record the finding** on the ticket, or in the message when it was run now: the outcome against the bar, what it was measured on and how that differs from production, surprises, dead ends, what was decided without the person, and what is still open. Claim only what was measured. Bring the person what a subagent says needs them. A spent timebox is `inconclusive`: bring the choice to extend it by a stated amount, drop it or defer it, with your recommendation.
-6. **Take the answer back to the decision it blocks.** Change the story, or the decision it blocks, with the person, write each follow-up as a story by the story skill, and close the spike. The code stays throwaway: never merge it.
+2. **Check the frame.** Fix each failure with the person:
+   * pass and fail lead to the same next step;
+   * no result could miss the bar;
+   * a performance, scale or data-dependent question uses toy data or omits size, load or environment;
+   * it holds several independent questions (split into separate spikes);
+   * the question will not fit the timebox;
+   * it delivers something a user would notice (make it a story instead).
+3. **Ask whether to run it now or file it for later.** For later, file it as a ticket labelled `spike` in the team's tracker (or save it where the person says if there is no tracker), holding the four lines and referencing the story it unblocks (as a blocking link where supported), then stop until someone picks it up. When the answer could kill the idea, write the rest of the stories after it.
+4. **Run it via `spike-runner` agents** so scripts and raw output stay out of context:
+   * If the spike needs external credentials, accounts or writes to live systems, ask what it may use before launching.
+   * Launch one agent per independent question in one message so they run in parallel; compare approaches inside one agent so they share the same measurement.
+   * Pass each agent its four lines, the repository path, and any granted permissions.
+   * For a trivial local check (or if the agent cannot be launched), ask whether to run a small check inline or stop.
+5. **Record the finding** on the ticket (or in the message when run now): outcome against the bar, what it was measured on and how that differs from production, surprises, dead ends, decisions made without the person, and what remains open. Claim only what was measured. Bring the person anything a subagent flags for them. A spent timebox is `inconclusive`: offer to extend it by a stated amount, drop it, or defer it, with your recommendation.
+6. **Take the answer back to the decision it blocks.** Update the story or invoke the `adr` skill as needed, file any new user-facing follow-up via the `story` skill, and close the spike ticket if one was filed. Spike code stays throwaway: never merge it.
 
-To review a spike someone wrote, check it against step 2 and report each finding as `<spike>: <rule broken> — "<quoted text>" — <fix>`. Change nothing without its owner's yes.
+To review a spike someone wrote, check it against step 2 and list each broken rule with its fix. Change nothing without its owner's yes.

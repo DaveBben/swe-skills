@@ -1,7 +1,7 @@
 [
  {
   "prompt": "add a weekly email digest that sends the top videos from each channel",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
@@ -12,26 +12,20 @@
   "source": "generated"
  },
  {
-  "prompt": "can we get slack alerts when one of the trackd channels posts something new",
-  "expected": "story",
-  "held_out": false,
-  "source": "generated"
- },
- {
   "prompt": "Add a `vidtrack export` command so I can pull the videos table into a spreadsheet.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "We should switch from SQLite to Postgres before more people start using this. Can you do that?",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Build a leaderboard of the fastest-growing channels.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
@@ -49,25 +43,19 @@
  },
  {
   "prompt": "Add a stats command to the CLI.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Make the nightly refresh also pick up Shorts and keep them separate from normal uploads.",
-  "expected": "story",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Can you add a way to remove a channel? Not sure if we should keep its old videos or drop them.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "The top-videos ranking should use views gained in the last 24h, not total views. Change it.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
@@ -79,7 +67,7 @@
  },
  {
   "prompt": "Import my YouTube subscriptions so I don't have to run add-channel 200 times.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
@@ -97,7 +85,7 @@
  },
  {
   "prompt": "Add an HTTP API in front of the SQLite file so the marketing site can read from it.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
@@ -109,7 +97,7 @@
  },
  {
   "prompt": "When I add a channel, backfill all its old videos, not just what the next refresh happens to find.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
@@ -121,25 +109,25 @@
  },
  {
   "prompt": "Our API key keeps running out of quota partway through the nightly refresh. Let's support several keys and spread the channels across them.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Old videos are piling up in the db. Add some kind of retention so we're not keeping years of rows nobody looks at.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Make vidtrack multi-user. My teammates want their own channel lists.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Add charts of views over time per channel.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
@@ -151,19 +139,13 @@
  },
  {
   "prompt": "Change what 'yesterday' means for top videos to the viewer's local day instead of UTC.",
-  "expected": "story",
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Can we host this somewhere so I don't have to run the CLI from my laptop every morning?",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Let's add a monthly PDF report for each channel that I can send to the creators.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
@@ -175,7 +157,7 @@
  },
  {
   "prompt": "Add support for tracking playlists, not just channels.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
@@ -187,19 +169,19 @@
  },
  {
   "prompt": "Store channels by their YouTube channel id properly. Right now we key on the URL and the same channel shows up twice when someone pastes a different URL format.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Hey, product wants a 'rising stars' section: small channels (under 50k subs, say) whose latest videos are suddenly pulling way more views than usual. They'd look at it Monday mornings. I don't know if it's a CLI command, a page, or part of the digest. Can you build it?",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
  {
   "prompt": "Add a mode to the refresh that only pulls channels that uploaded recently, to save API calls.",
-  "expected": "story",
+  "expected": "building",
   "held_out": false,
   "source": "generated"
  },
@@ -210,12 +192,6 @@
   "source": "generated"
  },
  {
-  "prompt": "thinking we should rip out the cron refresh and have youtube push us new uploads (pubsubhubbub) instead. if that's sane, let's do it",
-  "expected": "story",
-  "held_out": true,
-  "source": "generated"
- },
- {
   "prompt": "My manager asked for 'something that shows which of our partner channels are underperforming'. No more detail than that. Where do we start?",
   "expected": "story",
   "held_out": true,
@@ -223,13 +199,13 @@
  },
  {
   "prompt": "Feature request from a user, copied verbatim: 'would be great if vidtrack could tell me the best time of day to post based on the channels I follow'. Let's make it happen.",
-  "expected": "story",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "ok so videos.views is just the latest number. I'd like to restructure the schema so we never lose a data point. work out the right shape and then do it",
-  "expected": "story",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
@@ -247,7 +223,7 @@
  },
  {
   "prompt": "pls add notifcations",
-  "expected": "story",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
@@ -259,30 +235,12 @@
  },
  {
   "prompt": "What would it take to search across all video titles from the CLI? Let's get it built.",
-  "expected": "story",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "I keep screenshotting the `list` output into slides for the Friday meeting. Can vidtrack just make the slide?",
-  "expected": "story",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "The rule for which channels the nightly refresh skips is a mess. Maybe skip dormant ones, maybe refresh big ones more often. Let's decide and change it.",
-  "expected": "story",
+  "expected": "building",
   "held_out": true,
   "source": "generated"
  },
  {
   "prompt": "new idea: let people star videos and get a ping when a starred video crosses 1M views",
-  "expected": "story",
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "Need an admin page to add and remove channels instead of the CLI.",
   "expected": "story",
   "held_out": true,
   "source": "generated"
@@ -960,12 +918,6 @@
   "source": "generated"
  },
  {
-  "prompt": "Make `vidtrack list` sort by views, highest first.",
-  "expected": null,
-  "held_out": false,
-  "source": "generated"
- },
- {
   "prompt": "Explain docs/adr/0001-sqlite.md to me like I'm new here.",
   "expected": null,
   "held_out": false,
@@ -997,12 +949,6 @@
  },
  {
   "prompt": "The CI pipeline on main has been red since this morning. What broke?",
-  "expected": null,
-  "held_out": false,
-  "source": "generated"
- },
- {
-  "prompt": "Add a --limit option to list, default 20.",
   "expected": null,
   "held_out": false,
   "source": "generated"
@@ -1098,12 +1044,6 @@
   "source": "generated"
  },
  {
-  "prompt": "Add a helper that prints view counts as 1.2M / 34K and use it in list.",
-  "expected": null,
-  "held_out": true,
-  "source": "generated"
- },
- {
   "prompt": "Since Tuesday add-channel stores the channel name as None. What changed?",
   "expected": null,
   "held_out": true,
@@ -1117,12 +1057,6 @@
  },
  {
   "prompt": "cherry-pick the README fix from top-videos onto main",
-  "expected": null,
-  "held_out": true,
-  "source": "generated"
- },
- {
-  "prompt": "Switch the f-string SQL in db.py to parameterised queries.",
   "expected": null,
   "held_out": true,
   "source": "generated"
@@ -2848,5 +2782,665 @@
   "expected": "test-reviewer",
   "held_out": true,
   "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "implement briefs/top-videos/brief.md and open the MR",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Build the top videos page, the one in briefs/top-videos. Get it all the way to a merge request with CI green.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "ok top-videos is agreed. go build it",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Please implement the top-videos page per briefs/top-videos/brief.md: tests first, then code, then an MR.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Ship the top-videos page.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Take the top-videos branch from where it is to a merged MR. The doc in briefs/top-videos is the source of truth.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can you build what's described in briefs/top-videos/brief.md? I'd like a merge request I can approve by tonight.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Turn the agreed top-videos write-up into working code with an MR and a passing pipeline.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "top videos page - build it per the doc, open MR, make sure CI passes",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Build the top-videos brief.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Everything for the yesterday's-top-videos page is agreed in briefs/top-videos/brief.md: the rules, the examples and how it's proven. Do the whole thing, code, checks and the MR, and keep going until the pipeline is green. Don't come back to me with questions the doc already answers.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Implement the web page listing yesterday's top videos. The rules and examples are already written down in briefs/top-videos/brief.md.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "finsh top-videos and get it merged",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I need the top-videos feature done end to end. You own it until the MR is green.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Code up briefs/top-videos/brief.md.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Get the top-videos page built and through CI. Follow the doc exactly, don't add extras.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Build out the top-videos page on its branch (there's already a red commit there) and open the merge request when it's done.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Deliver briefs/top-videos/brief.md as a merge request.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Can u build the top videos thing from the doc and put up an MR",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Start building the top-videos page. The spec is settled.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Implement the agreed top-videos page in vidtrack and raise the MR against main.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Make the top-videos page real. The brief's done; I just want it working and merged.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Please go ahead and build the yesterday's top videos web page as written up, including the merge request and pipeline.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "I signed off on briefs/top-videos/brief.md this morning. Build it.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Turn the top-videos doc into code. Tests, implementation, MR, the lot.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "build briefs/top-videos/brief.md end to end",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "We're ready on top-videos. Implement it and get CI green on the MR.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Pick up the top-videos work and carry it through to a merge request.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Write the code for the top-videos page as specified and open an MR for it.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The digest doc got signed off by everyone yesterday. Build the weekly digest from briefs/digest/brief.md and open the MR.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Implement top-videos, push it, open the MR, and fix whatever CI complains about.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Get the top videos page from briefs to merged.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Do the top-videos feature. All the rules are in the brief, nothing to discuss.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Build the page from briefs/top-videos/brief.md. Keep going until the MR pipeline passes.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "Please produce a merge-ready implementation of briefs/top-videos/brief.md.",
+  "expected": "building",
+  "held_out": false,
+  "source": "generated"
+ },
+ {
+  "prompt": "The top-videos design is locked. I'm off for the afternoon; have an MR waiting for me when I'm back.",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "go from briefs/top-videos/brief.md to a green pipeline without me",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Our sprint goal is the top-videos page. Everything's agreed in writing, so just execute it, start to finish.",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "can you knock out the top videos page tonight? doc's in briefs/. want a merge request by morning",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Here's the job: the yesterday's top videos page, exactly as written up in the repo. The deliverable is an MR that passes CI.",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Implementation time for top-videos. You have the agreed doc; make it so.",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "The top-videos branch needs finishing against its doc and landing. Over to you.",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Take ownership of the top-videos feature until it's merged.",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Build what we agreed for top videos. Open the merge request when CI is happy.",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Productionise the top-videos spec: code, MR, pipeline.",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "pls build top-videos, its all agreed, need the MR up today",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "From the agreed write-up to a mergeable change: the top-videos page. Go.",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "I'd like the top-videos page in main by Friday. Requirements are final and in the repo.",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Let's get the top videos listing actually built and into review.",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "Execute briefs/top-videos/brief.md.",
+  "expected": "building",
+  "held_out": true,
+  "source": "generated"
+ },
+ {
+  "prompt": "I'd rather not drive the top-videos work myself. Let agents build it and I'll check their parts.",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Delegate the weekly digest. Plan it, have agents build each part, and I'll review before any MR.",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "this one can go to the agents, the top videos page. i'll review, they build",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Low risk, well understood: send the digest brief to code-writers instead of us pairing.",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Let the agent team take top-videos from brief to merge requests, with me reviewing each part.",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Give the build of briefs/top-videos/brief.md to agents. Don't wait for me to drive each step.",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "I want this one delegated, not paired: the digest, from the brief, by agents.",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Have code-writers build top videos while I'm out, part by part, and leave the parts for my review.",
+  "expected": "building",
+  "held_out": true,
+  "source": "written 2026-12-19"
+ },
+ {
+  "prompt": "Pair with me on the top-videos page. I'll call the steps.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "I want to write the digest code together, a small piece at a time, so I actually understand it.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "let's do the top videos page as a pairing session, you type and I'll steer",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Can we code the weekly digest side by side? I want to choose what comes next each time.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Work through briefs/top-videos/brief.md with me test by test.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "I'll call the shots, you type: start the top-videos ranking with the first failing test I ask for.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Let's tackle the digest together. Small increments, and stop after each so I can look.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "I'd like to learn this codebase by writing the top videos feature with you, bit by bit.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Pair programming session on the digest please. First step: the query for the week's top 10.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Can you and I write the channel-limit rule together? I want to decide each step.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Let's TDD the tie-break rule together, one red-green at a time.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "ok, top-videos time. we're doing this one together, not handing it off. what's the first test?",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Help me write the digest email renderer, but go slowly and let me steer.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "I want to stay hands-on for the top-videos page. Let's write it jointly in small steps.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Code alongside me on the refresh-failure banner. I'll say what to do next.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Just you and me on the top videos page: I pick each step, you write it.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "We're going to write the shorts filter together, test first, me choosing every step.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "pair on rule 6 of the top videos brief with me",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Don't hand the digest off; I want us writing it jointly, starting with the ranking.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Let's write the top-videos code as a pair. I'll think out loud about each step.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "I want to be at the wheel for the digest. You write what I ask for, one small piece at a time.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Start a pairing session for briefs/digest/brief.md.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Small steps together on the top-videos query, please. I'll tell you when to move on.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Can we pair? I want to add the banner for a failed refresh and I'd like to understand every bit.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Next step in our pairing: the function that picks at most two videos per channel.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Let's co-write the digest sender. I choose, you type, we stop after every test.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "I'm going to drive the top-videos work. You're my pair: write each step as I describe it.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Teach me as we go: let's put the top videos page together in tiny steps.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Ping-pong on the tie-break rule: you write a failing test, then I tell you how to pass it.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Walk through writing the digest with me, a test at a time, with me deciding what's next.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "I'd like a pairing partner for the rest of the top-videos branch.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Together, incrementally: the shorts rule from the top videos brief. Start with the test I pick: under 60 seconds is excluded.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Can we keep going on the top-videos page jointly? Last time we stopped after the ranking test.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "pls pair with me on the digest, slow and steady",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "I don't want a big diff. Let's write the top videos page together, a few lines at a time, with me approving each.",
+  "expected": "pair-programming",
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Fancy pairing on the weekly digest? I'll steer.",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Let's write the top-videos page as a team of two, me choosing each move.",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "I want to work on rule 4 of the top videos brief hand in hand with you, tiny increments.",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Be my pair for the refresh banner. One test, then stop.",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Collaborate with me on the digest code step by step; I need to own this one.",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Let's do the channel cap together. Red, green, then wait for me.",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Can you pair program the top videos listing with me this afternoon?",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "I'll lead, you type: the weekly digest, starting with the Monday-to-Sunday window.",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Let's hack on the shorts filter jointly. Keep each change small enough for me to follow.",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Writing the digest together today. Which test should we start on? I'll pick from your options.",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "pairing time: briefs/top-videos/brief.md",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "I'd like to code the top-videos page myself with you as my partner, one piece at a time.",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Go at my pace on the digest: write only the piece I name, then stop.",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "We're doing top-videos as a pair, not delegating. First up, the gains query.",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "Let's knock out the tie rule together in baby steps.",
+  "expected": "pair-programming",
+  "held_out": true,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "What's pair programming, and is it worth it for a solo developer?",
+  "expected": null,
+  "held_out": false,
+  "source": "written 2026-12-21"
+ },
+ {
+  "prompt": "In general, how does TDD differ from pair programming?",
+  "expected": null,
+  "held_out": true,
+  "source": "written 2026-12-21"
  }
 ]
