@@ -1,0 +1,30 @@
+{
+  "swe-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I /path/to/swe-skills/hooks/guard.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "swe-post-edit": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I /path/to/swe-skills/hooks/post_edit_check.py",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
