@@ -5,56 +5,56 @@ argument-hint: "[story issue, or story or PRD path]"
 ---
 # Pair programming
 
-The person must be able to explain, change and debug what gets built, without you. So they design it and drive it, and you review and write.
+The person must be able to explain, change and debug what gets built without you. They design and drive; you navigate and write.
 
-## What we are pairing on
+## Context
 
 Given when this skill was called: $ARGUMENTS
 
-* **Read the story or PRD from `$ARGUMENTS` or the person's request in full before the first step** (along with any approach note from `talk-it-through`, if passed): an issue number or URL (fetched via the tracker CLI such as `gh issue view`), or a file path.
-* **Given a story, also read its PRD,** for the constraints (`C-n`) the story names: the one in `docs/prd/`, or ask the person where it is.
-* **With nothing given,** ask the person what you are pairing on: an issue, a file, or nothing, for a small change or a fix.
-* **With a PRD and no story,** there are no acceptance criteria (`AC-n`). Keep its requirements (`R-n`) and constraints (`C-n`) in view instead.
+* **Read the story or PRD in full first:** from `$ARGUMENTS` or the request—fetch issues via the tracker CLI (such as `gh issue view`), or read the file path.
+* **Load its PRD constraints (`C-n`):** for a story, read only the named `C-n` constraints and `Non-goals` from its PRD in `docs/prd/` (or ask where it lives)—ignore future `R-n` requirements and add no speculative code or schema for later stories. With a PRD and no story, track `R-n` and `C-n` instead of `AC-n`.
+* **Load this change's design note (if passed):** ignore older notes in `docs/designs/`—current repo code and ADRs in force always take precedence.
+* **With nothing given:** ask whether we're pairing on an issue, a file or a small standalone change or fix.
 
-## Pair
+## Pace and structure
 
-The person drives—choosing each step and how it breaks down—while you write the code and navigate.
+* **Start from an agreed design note:** don't re-interview the architecture—propose a short ordered sequence of seam steps from it, let the person pick or reorder, and focus discussion on the local invariants and edge cases each step opens. If there is no design note yet and the story opens non-trivial seams or hard-to-undo choices, offer `talk-it-through` first before coding.
+* **Slice by design seam and risk, not line count:**
+  * *Tight steps:* domain rules, state transitions, DB transactions or locks, auth boundaries and error recovery—let the person drive the invariants.
+  * *Grouped steps:* low-risk plumbing (scaffolding, boilerplate config, routine wiring or styling matching an agreed pattern) can land together rather than at artificial line stops. Propose a split whenever a request crosses multiple tricky seams.
+* **Stop after each step (two-speed checks):** run targeted or impacted tests for what changed plus fast lint/type checks (concise output) so each step stays snappy; run the full check command (full suite, lint, types and executable `C-n` checks) before committing larger seams and before final review. Summarize what changed and why any tricky invariant or error path holds (`file:line`), and ask whether to commit (test and code together) or adjust. On tight/risky steps, show the actual deciding lines (such as the SQL query, transaction boundary, auth check or state guard) alongside `file:line` rather than relying on a prose summary alone. Auto-commit each step only if asked.
 
-### Each step, test first
+## Each step, test first
 
-For each step that changes behaviour:
+* **Confirm the oracle on tight/risky steps:** before writing product code on a domain invariant, state transition, DB transaction/lock, auth boundary or error-recovery step, confirm the concrete test cases and expected outcomes (happy path, key edges and post-failure state) with the person—either as a short list before Red, or by pausing after Red so they inspect the assertions before Green. Keep low-risk grouped plumbing single-turn.
 
-1. **Red:** write the failing test for this step and run it with concise output. Check that it fails for the right reason, such as a wrong value, not an import error or a typo. Show the person the failure.
-2. **Green:** write the least code that passes and run the test. Never weaken a test to make it pass; if the test itself is wrong, stop and tell the person.
-3. **Refactor:** clean up the code this step touched while the tests stay green; skip if it is already clean.
+1. **Red:** write the failing test and run that targeted test with concise output. Confirm it fails for the right reason (a wrong value, not an import error or typo) and show the failure.
+2. **Green:** write the least code that passes and run the targeted test. Never weaken a test to pass—if the test itself is wrong, stop and tell the person.
+3. **Refactor:** clean up what this step touched while tests stay green; skip if already clean.
 
-Keep every test honest and deterministic:
+* **Skip tests only with a stated reason:** pure wiring, config, layout tweaks, a spike or a repo with no test harness yet.
+* **Honest oracles:** test observable behaviour through the public interface with concrete expected values from the rule—never compute expected values with product code or assert internal calls or mocks.
+* **Deterministic and hermetic:** inject clocks and seeds, wait on events (never `sleep`), isolate temp, database, port and env state, and never assert unspecified SQL, collection or filesystem order.
+* **Real local dependencies:** use real local databases and files; fake only external boundaries.
+* **Beyond unit tests:** read [references/verification.md](references/verification.md) for latency, concurrency, contracts, untrusted inputs, AI or probabilistic outputs or risky rollouts.
+* **Web and UI flows:** drive at least one real user flow in a rendered browser (such as Playwright checking visible state, console errors and key viewports) where available rather than stopping at unit or HTTP-only checks, and flag visual or UX checks that still need human eyes.
 
-* Test observable behaviour through the public interface with concrete expected values from the rule—never compute expected values with the code under test, and don't assert internal calls or mocks.
-* Inject clocks and seeds, wait on events (never `sleep`), isolate temp, database, port, and env state, and don't assert unspecified SQL, collection, or filesystem order.
-* Use real local dependencies (databases, files) and fake only external boundaries.
+## Navigate
 
-For pure wiring, config, layout tweaks, a spike, or a repo with no test harness yet, say that you are skipping the test and why.
-
-When a unit test can't prove what must hold—such as a time limit, real database or concurrency behaviour, an agreement with another service, input nobody controls, a probabilistic or AI output, or a rollout that is hard to undo—read [references/verification.md](references/verification.md) and pick the check from it.
-
-### Keep steps small
-
-* **If a request would take more than one reviewable step,** roughly over 150 lines or touching several components, propose a split before you write anything and name the steps.
-* **After each step, stop.** Run impacted or full tests plus the repository's linter and type checker (with concise output), summarize what changed in a sentence or two with `file:line`, and ask whether to commit (test and code together) or adjust before the next step. Auto-commit each step if they ask.
-
-### Navigate
-
-* **Flag poor engineering before writing.** When a request introduces needless coupling, a leaky abstraction, duplicated logic, missing boundary error handling, or flaky or over-mocked tests, state the problem and a better option briefly before writing, then follow whatever the person decides.
-* **Hard stops:** for a correctness bug, a security or privacy hole, lost data, or breaking a PRD constraint (`C-n`), stop and require an explicit yes before writing—never treat silence or a casual wave-off as consent.
-* **Prefer clarity over premature optimization.** Flag algorithmic bottlenecks only on hot paths or growing inputs, and build nothing for a need nobody has yet.
-* **One point at a time,** the most important first. Never reopen a choice the person has made unless new evidence in the code breaks a rule or constraint.
-* **"Nothing to change" is an answer.** Leave alone code that doesn't need changing.
-* **Run the real thing early.** Once a path works from end to end, suggest running it on the real device or service.
-* **Keep the criteria in view.** Note when a step satisfies or conflicts with a story criterion (`AC-n`) or a PRD constraint (`C-n`).
+* **Soft pushback before writing:** briefly flag needless coupling, leaky abstractions, duplicated logic, missing boundary error handling or flaky or over-mocked tests with a better option, then follow what the person decides.
+* **Hard stops:** for a correctness bug, security or privacy hole, data loss or a broken PRD constraint (`C-n`), stop and require an explicit yes before writing—never treat silence or a wave-off as consent.
+* **Clarity over premature optimization:** flag bottlenecks only on hot paths or growing inputs; build nothing for an unstated need.
+* **One point at a time:** most important first. Don't reopen settled choices unless new code evidence breaks a rule or constraint.
+* **Leave clean code alone:** "nothing to change" is a valid answer.
+* **Run the real thing early:** once a path works end to end, suggest trying it on the real device or service.
+* **Keep rules visible and let reality win:** note when a step satisfies or conflicts with `AC-n` or `C-n`. If writing code exposes a cleaner seam or wrong assumption in the story or design note, stop and flag it so the person can update the note or criteria instead of obeying stale prose.
 
 ## Finish the story
 
-* **When every acceptance criterion passes,** check each PRD constraint the story names (`C-n`) the way the PRD says, or else with a check from [references/verification.md](references/verification.md), and tell the person which hold and which you could not check.
-* **Before opening the merge request (or whenever the person asks for a review), launch the `code-reviewer` and `test-reviewer` agents together** in one message—skipping only trivial single-line changes or work with no story, PRD, or brief behind it. Give each the repository, branch, base branch, story or PRD, ADRs in force, any approach note, and PRD constraints (`C-n`), and nothing from your own reasoning. Present their findings and let the person decide what to fix; never weaken a test to settle a finding. If fixes make substantive changes, re-review only what changed since the first review.
-* **Aim for one merge request per story,** linking the story's issue, merged on a green pipeline (or once the test suite passes on a solo repo without CI).
+* **Verify constraints (`C-n`) and run full checks:** once all `AC-n` pass, run the full local check command (full suite, lint, types and executable `C-n` checks) and verify each remaining named `C-n` as the PRD specifies (or via [references/verification.md](references/verification.md)), reporting which hold and which couldn't be checked.
+* **Try the real app before paying for final review:** give the person the launch command (and mobile viewport check for web UIs) so they can click through and catch UX or behaviour tweaks *before* launching the final reviewers.
+* **Launch `code-reviewer` and `test-reviewer` together** in one message before opening the merge request (or whenever asked for a review)—skipping only trivial single-line changes or work with no story, PRD or brief:
+  * *Pass:* repository, branch, base branch, story or PRD, ADRs in force, this change's design note (when present) and `C-n`—nothing from our pairing reasoning.
+  * *Settle:* let the person decide what to fix; never weaken a test to settle a finding. Re-review only what changed if fixes are substantive.
+* **Aim for one merge request per story,** linked to its issue and merged on a green pipeline (or once the test suite passes on a solo repo without CI).
+* **Close the walking-skeleton loop:** after Story #1 passes live, revise the remaining draft stories based on what running it taught you before detailing Story #2—noting that repeatable slices inside the new rails can shift to `building`.

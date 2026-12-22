@@ -27,9 +27,9 @@ Timebox: <attempts, time, money or compute>
 
 * **Return the frame you propose, and run nothing,** when it fails:
   * pass and fail lead to the same step;
-  * no result could miss the bar;
+  * no result could miss the bar (not applicable to a throwaway UI/UX mock where the person's verdict is the finish line);
   * the answer depends on conditions you cannot reproduce, such as production-sized data you cannot reach;
-  * it is the real change, something a user would notice once done.
+  * it ships a real user-facing feature rather than throwaway learning code or an unwired mock.
 * **When the prompt holds several questions,** frame and answer each one on its own.
 
 ## Run it

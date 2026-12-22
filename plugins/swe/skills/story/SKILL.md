@@ -4,14 +4,29 @@ description: "Use first, before any plan or code, whenever the person wants some
 ---
 # Story
 
-A story is one journey for one kind of person: "As a <role>, I want <goal>, so that <benefit>", and acceptance criteria in Given/When/Then that prove it. It says nothing about how it is built; the person owns what the change must do and works out the design when they start it.
+A story is one journey for one kind of person: "As a <role>, I want <goal>, so that <benefit>", with Given/When/Then criteria that prove it. It says nothing about how it is built—the person owns what it must do and works out the design when they start it.
 
-1. **Read what exists.** Read the ticket, thread or document yourself. When the request is an issue that already exists, that issue becomes the story: fill it in where it is, and open no second one.
-2. **Gather existing context first.** Use the `spike` skill for anything that must be run to be known. Where the product already exists, check what it does on this journey today, who uses its result, and what the real data holds.
-3. **Interview the person using [interview.md](interview.md),** skipping questions already answered by the PRD, ticket or prompt, and grouping tightly related follow-ups where natural. Choices about how it is built belong in the `talk-it-through` skill when they start the story.
-4. **Slice before writing.** Read [splitting.md](splitting.md) and list the proposed vertical slices in order (for a new product, the walking skeleton first). The person chooses which slices to fill in now; write full stories for those using [story-template.md](story-template.md), and leave the rest as drafts holding title, user story line and open questions. A story the person cannot hold whole in their head turns into code nobody designed.
-5. **Launch `story-reviewer` on each full story** before confirmation (skipping only trivial 1–2 criterion tweaks, and re-running only when scope or rules change materially), because an author misses its own blind spots. Fix lines yourself where the code or the person's words settle them. Bring the remaining product choices in short batches (1 to 3 at a time), with options, tradeoffs and your recommendation.
-6. **Confirm the story with the person before filing.** Show it in the message (or save to a file if they prefer) and ask whether to file it as is or change named lines. Apply changes and re-confirm only for substantive edits.
-7. **File it** in the team's tracker, or save it where the person says if there is no tracker. Unfilled slices keep "draft" in their title so nobody starts them; confirmed stories drop it. Remove any temporary scratch draft once filed into an external tracker (keep files the person asked to save locally). If the tracker is visible outside the team, ask before including real data in examples and anonymise if asked.
-8. **External requester:** when whoever asked is not the person, remind the person to get their agreement on the user story line and criteria before design starts, and record who agreed and when in the story's `Agreed:` line.
-9. **Offer the next step:** once filed, offer to invoke `talk-it-through` (to design and pair) or `building` (to build hands-off) when the person is ready to start.
+## Gather context
+
+* **Read what exists:** read the ticket, thread or document yourself. If an issue already exists, fill it in there—never open a duplicate.
+* **Check the current product:** where it already exists, inspect what it does on this journey today, who uses its result and what the real data holds. Use the `spike` skill for anything that must be run to be known.
+
+## Interview and slice
+
+* **Interview using [interview.md](interview.md):** skip questions already answered by the PRD, ticket or prompt, and group closely related follow-ups. Leave how-to-build choices for `talk-it-through`.
+* **Slice before writing:** read [splitting.md](splitting.md) and list proposed vertical slices in order (walking skeleton first on a new product). A story the person can't hold whole in their head turns into code nobody designed.
+* **Detail just in time:** recommend detailing only the next 1–2 slices now—just the walking skeleton first on a new product—and leaving the rest as one-line draft titles until the first slice runs for real.
+* **Write the chosen slices:** use [story-template.md](story-template.md) for full stories, and leave unfilled slices as drafts.
+
+## Review and confirm
+
+* **Run `story-reviewer` where stakes justify it** before confirmation: always before hands-off `building` on non-trivial stories, on team or external-requester stories, and on risky or ambiguous stories (multiple rules, concurrency, auth, money or external APIs). Offer it as optional (skip by default) on trivial 1–2 criterion tweaks, a small solo walking skeleton backed by a clickable mock, or a small solo story the person is about to pair on immediately. Re-run only on material scope or rule changes.
+* **Settle findings:** fix lines yourself where the code or the person's words settle them. Bring remaining product choices in batches of 1–3 with options, trade-offs and your recommendation.
+* **Confirm before filing:** show the story in chat (or save locally if preferred) and ask whether to file as is or edit named lines. Re-confirm only after substantive edits.
+
+## File and hand off
+
+* **File in the tracker** (or save where the person says if there is no tracker). Keep "draft" in unfilled slice titles so nobody starts them; drop it on confirmed stories.
+* **Clean up and check visibility:** remove any temporary scratch draft once filed externally (keep files the person asked to save locally). If the tracker is visible outside the team, ask before including real data in examples and anonymise if asked.
+* **External requester:** if someone else asked for the work, remind the person to get their agreement on the story line and criteria before design starts, and record who agreed and when on the `Agreed:` line.
+* **Next step:** suggest starting a fresh session (`/clear`) and invoking `talk-it-through` to work out the approach (or `building` directly for a small repeatable slice in established rails, or a disposable short-lived app where you don't need long-term code ownership).

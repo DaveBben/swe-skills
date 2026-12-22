@@ -4,14 +4,31 @@ description: "Use first, before any story, plan or code, whenever a new product,
 ---
 # PRD
 
-A PRD sets the boundaries of a new product or a major capability spanning several user journeys. It holds no acceptance criteria and no design: each requirement later becomes one or more stories via the `story` skill, and each story's criteria pin down the detail. Keeping the PRD high-level prevents details from drifting apart.
+A PRD sets the boundaries of a new product or a major capability spanning several user journeys. It holds no acceptance criteria and no design—each requirement later becomes one or more stories via `story`, preventing details from drifting apart.
 
-1. **Check a PRD is due.** Use it for a new product or a major capability holding several journeys. For a single feature on an existing product, a few lines of what and why in the story are enough: say so briefly and offer to invoke the `story` skill on their yes.
-2. **Get the problem and the goal in the words of whoever asked.** Read the brief, thread or document yourself where there is one. When a PRD for this product or capability already exists, work in it rather than writing a duplicate.
-3. **Gather existing context first.** Use the `spike` skill for anything that must be run to be known. Where the product already exists, check who uses it today, what it does for them, and what the real data says about the problem.
-4. **Bring the person the open choices** in focused rounds, grouping closely related items (users, goals, non-goals, requirements, constraints, success measures). Ask open questions (problem, users, goals) without leading options first; for bounded choices, write the options, what each rules out, and your recommendation. Never invent a user, a number or a need; mark gaps `unknown`, with who can answer them.
-5. **Write the PRD using [prd-template.md](prd-template.md).** Save it wherever the person says, else `docs/prd/<slug>.md`. Give each requirement a stable ID (`R-1`, `R-2`...) and each merge-checkable constraint a stable ID (`C-1`, `C-2`...) that never changes, because stories link to them by ID rather than copying them. Keep merge-time constraints (`C-n`) separate from post-launch success measures.
-6. **Check it before you show it.** Before finalizing or splitting into stories, launch a fresh `general-purpose` subagent with the PRD text alone and have it state the problem, who it is for, how success is measured and what is out of scope. Fix wording gaps the person's answers already settle; bring open product gaps to the person. Check the PRD against the rules at the end of the template (checking staleness against shipped stories or results yourself, since the subagent sees only the PRD) and fix what breaks one.
-7. **When the person agrees it, offer to invoke the `story` skill** to split the requirements into user journeys. Each story links back to the requirement IDs it covers without restating them.
+## Size and gather context
 
-To review a PRD someone handed over, run step 6, list each broken rule with its fix, and state whether it is ready to split into stories. Change nothing without its owner's yes.
+* **Size to the stakes:**
+  * *Full PRD:* a long-lived product, team effort or major capability spanning several journeys.
+  * *Lightweight brief (10–15 lines):* a small, personal or short-lived app—keep only `Problem`, `Non-goals` and 2–4 merge-checkable `C-n` constraints (or go straight to `story`).
+  * *Single feature on an existing product:* a few lines in the story are enough—say so briefly and offer `story` on their yes.
+* **Start from the asker's words:** read any existing brief, thread or document yourself. If a PRD for this product or capability already exists, update it instead of writing a duplicate.
+* **Gather existing facts first:** where the product already exists, inspect who uses it today, what it does for them and what real data says about the problem. Use `spike` for anything that must be run to be known.
+* **Prototype new UIs before locking rules:** on a new UI or non-obvious user flow—especially greenfield web or mobile apps—offer a throwaway clickable mock via `spike` right after a lightweight brief and before freezing requirements or stories.
+
+## Agree and write
+
+* **Bring open choices in focused rounds,** grouping related topics (users, goals, non-goals, requirements, constraints, success measures).
+* **Open before closed:** ask open questions (problem, users, goals) without leading options first; for bounded choices, give options, what each rules out and your recommendation. Never invent a user, number or need—mark gaps `unknown` with who can answer them.
+* **Write with [prd-template.md](prd-template.md):** save where the person says, else `docs/prd/<slug>.md` (keep only `Problem`, `Non-goals` and `C-n` on a lightweight brief).
+* **Keep IDs stable and separated:** give each requirement (`R-1`, `R-2`...) and merge-checkable constraint (`C-1`, `C-2`...) a permanent ID for stories to link by ID. Keep merge-time constraints (`C-n`) separate from post-launch success measures.
+
+## Check and hand off
+
+* **Run a fresh-reader check on full PRDs** before finalizing or splitting into stories: launch a `general-purpose` subagent with only the PRD text and have it state the problem, users, success measures and non-goals. Skip it by default on a 10–15 line lightweight brief for a small or short-lived app unless the person asks.
+* **Fix gaps and broken rules:** fix wording settled by the person's answers; bring open product gaps to them. Check the PRD against the template's broken-rules list (checking staleness against shipped stories or results yourself, since the subagent sees only the PRD).
+* **Offer `story` when agreed** to split requirements into user journeys, each linking back to `R-n` IDs without restating them.
+
+## Reviewing an existing PRD
+
+Run the **Check** steps above, list each broken rule with its fix, and state whether it is ready to split into stories. Change nothing without its owner's yes.

@@ -18,7 +18,7 @@ Review the change between the branch and its base, `git diff <base>...<branch>`,
 
 ## 1. Read
 
-* **Read the spec:** the acceptance criteria, which are its rules, and their examples, and what is out of scope. Read the ADRs, any approach note (the agreed modules, data flow, failure handling, and test boundaries), and the PRD constraints you were given.
+* **Read the spec:** the acceptance criteria, which are its rules, and their examples, and what is out of scope. Read the ADRs, this change's design note if given (the agreed modules, data flow, failure handling, rollout notes and test boundaries; ignore older design notes in `docs/designs/`, as current repo code and ADRs in force take precedence), and the PRD constraints you were given.
 * **Read the repository's own rules,** then the diff's test files, then each changed file and each changed definition's users, such as a function's callers, a view on a changed table, or a module that reads a changed variable.
 
 ## 2. Find
@@ -27,8 +27,8 @@ Work through every section, in order. Skip what the repository's CI or hooks alr
 
 1. **Does it do what the spec says?**
    * Name each rule, by its ID, and each example or case the spec implies that the change lacks.
-   * Name each hunk no rule or design choice needs. Above all, name one that loosens a check or limit, such as auth, validation, a bounds check or a resource limit, and one that changes behaviour the spec never mentions.
-   * Check the change follows the choices in the ADRs and approach note, and keeps each PRD constraint (`C-n`) you were given.
+   * Name each hunk no rule or design choice needs. Above all, name one that loosens a check or limit, such as auth, validation, a bounds check or a resource limit, one that changes behaviour the spec never mentions, or one that adds speculative code or schema for future PRD requirements not in this story.
+   * Check the change follows the choices in the ADRs and this change's design note (where not superseded by actual repo code or ADRs), and keeps each PRD constraint (`C-n`) you were given.
    * Items under Out of scope are not omissions.
 2. **Does it fit the system?**
    * Search the tree for an existing equivalent of each helper, option or fallback the change adds.

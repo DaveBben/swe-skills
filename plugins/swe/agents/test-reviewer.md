@@ -20,7 +20,7 @@ A code-reviewer agent reviews the code beside you. Leave the code's correctness,
 
 ## 1. Read
 
-* **Read the spec:** the acceptance criteria, which are its rules, and their examples, and what is out of scope. Read the ADRs (including any `Detector` test they name), any approach note (for agreed test boundaries), the PRD constraints (`C-n`), and any rule-to-test table or mutation summary you were given.
+* **Read the spec:** the acceptance criteria, which are its rules, and their examples, and what is out of scope. Read the ADRs (including any `Detector` test they name), this change's design note if given (for agreed test boundaries), the PRD constraints (`C-n`), and any rule-to-test table or mutation summary you were given.
 * **Read the repository's own rules,** then its test runner, test configuration and fixtures, the tests already there that reach the same kind of boundary, then the diff's test files, then the code each test reaches, and the real callers and upstream sources that feed that code.
 * **Check test-file history deterministically:** run `git log --stat <base>..<branch>` and `git log -p <base>..<branch> -- <test files>` to see every test as first written, every later edit or deletion (including pre-existing tests from `<base>`), and whether any product-code fix commit touched a test file.
 
@@ -83,7 +83,7 @@ A candidate is false until the code shows it.
   * *Clock, timezone, locale, hash, or ordering:* fails under perturbed environment (`TZ=Pacific/Kiritimati`, `LC_ALL=C`, varied hash seed) or proven statically by citing the unpinned `now()`, `sleep()`, wall-clock bound, or `ORDER BY`-less query—never drop an obvious determinism fault just because an idle machine passes repeated runs.
   * *Concurrency or async race:* fails under the toolchain's race detector (such as `go test -race`) or repeated runs, or traced line by line to the interleaving that fails it.
   * *Slowness:* measured run time is the proof.
-* **Run each wrong build against only the test files that reach the line you changed,** using concise failure-only runner flags (such as `-q --tb=short` or `--reporter=minimal`), and stop at the first failure. Confirm every kill failed on the rule's assertion—not on an import/compile error or an infra, database, or port collision.
+* **Run each wrong build against only the test files that reach the line you changed,** using concise failure-only runner flags (such as `-q --tb=short` or `--reporter=minimal`), and stop at the first failure. Focus manual wrong-build probes on plausible high-impact gaps—behavioural decisions, boundaries, security checks, state mutations and error-state cleanup—rather than exhaustively probing low-risk lines. Confirm every kill failed on the rule's assertion—not on an import/compile error or an infra, database, or port collision.
 * **Run several wrong builds at once,** each in a worktree of its own, only when tests are hermetic. Run them one at a time whenever tests share any external state (a fixed port, local database or schema, cache, container name, lock, or fixed `/tmp` path).
 * **Keep a redundant test** when you name the test that covers it, and show line by line that the covering test takes the same path and asserts at least the same outcomes. Where the repository has a mutation tool, run both: every mutant the redundant test kills, the covering test kills too.
 * **Drop it,** naming the line that stops it: an assertion elsewhere that catches the wrong build, a type, a constraint, or a misreading of the spec.

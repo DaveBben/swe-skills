@@ -15,14 +15,14 @@ A spike is a timeboxed question whose answer changes a decision. When a document
    Timebox: <if run now: attempts, minutes or spend limit; if filed for later: a short cap, e.g. 1–3 days>
    ```
 
-   Propose each line with your recommendation and let the person change it. For a new third-party API or platform, take the questions from [references/integration.md](references/integration.md).
+   Propose each line with your recommendation and let the person change it. For a new third-party API or platform, take the questions from [references/integration.md](references/integration.md). For a throwaway UI/UX clickable mock, skip a numeric bar: set `Question` to the screens and flows to react to, `Finish line` to the person clicking through on desktop/mobile to lock or revise rules, and `Timebox` to a short build cap.
 2. **Check the frame.** Fix each failure with the person:
    * pass and fail lead to the same next step;
-   * no result could miss the bar;
+   * no result could miss the bar (not applicable to a throwaway UI/UX mock where the person's verdict is the finish line);
    * a performance, scale or data-dependent question uses toy data or omits size, load or environment;
    * it holds several independent questions (split into separate spikes);
    * the question will not fit the timebox;
-   * it delivers something a user would notice (make it a story instead).
+   * it ships a real user-facing feature rather than throwaway learning code or an unwired mock (make it a story instead).
 3. **Ask whether to run it now or file it for later.** For later, file it as a ticket labelled `spike` in the team's tracker (or save it where the person says if there is no tracker), holding the four lines and referencing the story it unblocks (as a blocking link where supported), then stop until someone picks it up. When the answer could kill the idea, write the rest of the stories after it.
 4. **Run it via `spike-runner` agents** so scripts and raw output stay out of context:
    * If the spike needs external credentials, accounts or writes to live systems, ask what it may use before launching.

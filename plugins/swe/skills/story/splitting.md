@@ -28,7 +28,8 @@ Pick whichever split leaves each piece a noticeable user outcome:
 
 ## Order
 
-* **For a new product, the first story is the walking skeleton:** the simplest complete version of the main journey through every component, hard-coded where needed. All groundwork goes into it in its thinnest form, and later stories add one rule, variation or failure at a time.
+* **For a new product, the first story is the walking skeleton:** the simplest complete version of the main journey through every component, hard-coded where needed. On a web or deployed product, prove the real runtime loop—real persistence, a real rendered screen/browser check and a runnable or deployable path—not just localhost mocks. Establish the repo's fast verification harness here too: one fast local check command (types, lint and unit/DB tests in seconds), targeted single-test runs, executable checks for any `C-n` constraints that can be enforced statically or at test time, and a headless browser smoke check on web UIs. All groundwork goes into it in its thinnest form, and later stories add one rule, variation or failure at a time.
+* **Detail just in time:** on a new product, write full criteria only for the walking skeleton and leave later slices as one-line draft titles—try the first slice live (including mobile on web UIs) and revise the draft stories before detailing Story #2.
 * **Then order by what building it will teach first, then by value.** A story that tests the riskiest assumption comes early, even if it is used less.
 
 ## Not criteria

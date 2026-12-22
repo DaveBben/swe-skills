@@ -9,6 +9,7 @@ The person knows what they want, but rarely in concrete terms. Draw it out with 
 * **The past before the hypothetical.** "Tell me about the last time" beats "would you want". For something new, ask about the nearest workaround they use today.
 * **Recommend only a bounded choice,** such as what happens on an edge case. Word it so "yes" accepts it, and say what the other option would change.
 * **Follow up on every vague answer:** ask for one real example, with real values.
+* **Mock new screens before locking criteria.** For a new UI screen or non-obvious user flow, offer a quick throwaway clickable HTML/UI mock via the `spike` skill before freezing Given/When/Then criteria, so the person reacts to a real layout on desktop or mobile instead of prose.
 * **Ask why again** when an answer names a solution, such as "add a cache". Once or twice, not five times.
 * **Say when a word could mean two things,** and ask which: does "account" mean the customer or the user?
 * **Hold back a question that depends on one still open.**

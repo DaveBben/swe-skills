@@ -1,6 +1,6 @@
 # PRD template
 
-A PRD is written in the product's words for a reader who joined this week. It says what the product must do and the limits it works within, never how. Define each term, acronym and internal name at first use. Write `none` under `Non-goals` if truly none; omit team-only sections (`Owner`, `Who must agree`, `Life after launch` ops) on a solo project.
+A PRD is written in the product's words for a reader who joined this week. It says what the product must do and the limits it works within, never how. Define each term, acronym and internal name at first use. Write `none` under `Non-goals` if truly none; omit team-only sections (`Owner`, `Who must agree`, `Life after launch` ops) on a solo project. For a small or short-lived app, use a lightweight brief keeping only `Problem`, `Non-goals` and `Constraints` (`C-n`).
 
 ## Template
 
@@ -72,6 +72,6 @@ Merge-checkable limits every story keeps (linked by ID, never copied). Project-l
 * **Uncheckable constraints or unstable IDs:** a `C-n` nobody can check before merge, or a requirement/constraint missing or changing its stable ID.
 * **Story detail or design in the PRD:** acceptance criteria, Given/When/Then examples or screens belong in stories; frameworks, tables, hosts or architecture belong in ADRs.
 * **Contradictions:** requirements that clash with each other or what the product does today.
-* **Missing required sections:** users without roles/jobs, omitted `Non-goals`, or (on a team/deployed product) missing sign-offs or ops ownership.
+* **Missing required sections:** users without roles/jobs, omitted `Non-goals`, or (on a team/deployed product) missing sign-offs or ops ownership (not required on a lightweight brief for a small or short-lived app).
 * **Unsettled fatal unknown (blocks splitting):** an unknown that could invalidate the product or its core goals—settle it with a spike before writing stories.
 * **Stale (check against repo/tracker):** a line that shipped stories or measured results now contradict.
