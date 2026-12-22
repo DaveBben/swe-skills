@@ -17,11 +17,11 @@ Then start a new session, or run `/reload-plugins`.
 2. **Thin stories,** each one outcome a user can notice, with Given/When/Then criteria (`AC-n`). The first story of a new product is a walking skeleton.
 3. **Talk it through.** You describe how you mean to build it, often by voice. Claude critiques your approach. Each decision that is hard to undo is written down as an ADR, in your reasons.
 4. **Pair,** with the pair-programming skill, given the story: `/swe:pair-programming <issue>`. You drive in small steps. Claude writes each one test-first (red, green, refactor), and flags a bad instruction before it writes it, then does what you decide.
-5. **Review,** when you ask: the code-reviewer and test-reviewer check the branch, and you decide what to fix.
+5. **Review:** before the merge request (or whenever you ask), the code-reviewer and test-reviewer check the branch together, and you decide what to fix.
 
-Or, for a change you'd rather not drive, tell Claude to build it. The building skill plans it as parts, and code-writer agents build each one test-first, have it reviewed, and open its merge request, without stopping for you unless a choice would be hard to undo.
+Or, for a change you'd rather not drive, tell Claude to build it. The building skill plans it as parts, and code-writer agents build each one test-first and have it reviewed, and Claude merges the parts into one merge request and takes its pipeline to green, without stopping for you unless a choice would be hard to undo.
 
-A paired story goes out as one merge request or less, and a built one as one merge request per part, each with its issue linked and a green pipeline.
+A paired story goes out as one merge request or less, and a built one as a single merge request, each with its issue linked and a green pipeline.
 
 **Voice:** run `/voice` in Claude Code to dictate, holding a key to talk, or `/voice tap`. It needs a claude.ai account and a local microphone.
 
@@ -33,15 +33,15 @@ A paired story goes out as one merge request or less, and a built one as one mer
 | **story** skill | Interviews you, one question at a time, and writes thin stories: vertical slices of one to three days, split when you would prioritise their criteria differently, ordered by what they teach first. Each names the PRD constraints it keeps, by ID. The story-reviewer checks each before you file it as an issue. |
 | **talk-it-through** skill | Reviews the approach you describe, most serious point first, each tied to a criterion, a constraint or plain engineering, and says plainly when it holds. It asks about data, failures, concurrency, limits, security, operations and testing only where your approach leaves them open. For each choice that is hard to undo it gives options, and has the adr skill record the one you choose. |
 | **adr** skill | Records one decision as `docs/adr/<decision-name>.md`: what was decided, your reasons, the alternatives rejected, what it gives up, and the test that fails if the decision is broken. It drafts the reasons for you to correct and never records one you have not given. |
-| **pair-programming** skill | Pairs with you on code, on the story or PRD you give it (`/swe:pair-programming <issue or path>`): you choose each step, and Claude writes it test-first, red, green, refactor, commit, then stops. It says so before writing something it thinks is poor engineering, and checks the story's constraints before the merge request. |
-| **building** skill | Builds what you tell it to, hands-off: a story, a document or just your request, which it turns into numbered criteria. It plans parts of about 400 lines, has a code-writer build each to an open merge request with a green pipeline, and reports every choice made for you. |
+| **pair-programming** skill | Pairs with you on code, on the story or PRD you give it (`/swe:pair-programming <issue or path>`): you choose each step, and Claude writes it test-first, red, green, refactor, commit, then stops. It says so before writing something it thinks is poor engineering, checks the story's constraints, and runs the code-reviewer and test-reviewer together before the merge request. |
+| **building** skill | Builds what you tell it to, hands-off: a story, a document or just your request, which it turns into numbered criteria. It plans parts of about 400 lines and has a code-writer build each, running every part whose files don't overlap at the same time, each in its own git worktree. Then it merges the parts, opens one merge request, fixes its pipeline until it is green, and reports every choice made for you. |
 | **bug** skill | Reproduces a bug with a failing test or command, files one report with a severity and a decision, and pairs on the fix with the reproduction as its first failing test. |
 | **spike** skill | Frames a timeboxed question with you in four lines, runs it now or files it as a ticket, and has spike-runner agents investigate in a scratch directory. |
 | **explorer** agent | Runs on Sonnet. Finds facts and summarizes them, each with its file and line, command or URL, so the reading stays out of the main conversation. |
 | **spike-runner** agent | Runs on Sonnet. Runs one framed spike in a scratch directory and returns the answer with its evidence. |
 | **story-reviewer** agent | Lists every line of a story two readers could take differently, then what people will really do that no criterion covers. |
-| **code-writer** agent | Builds one part for the building skill: failing tests first, then the least code that passes them, reviewed by the code-reviewer and test-reviewer, then the merge request and its pipeline. |
-| **code-reviewer** agent | Reviews a branch against its story, its ADRs and the PRD's constraints, read-only, when you ask for a review. |
+| **code-writer** agent | Builds one part for the building skill: failing tests first, then the least code that passes them, reviewed by the code-reviewer and test-reviewer, with their findings fixed. It hands back its branch unpushed. |
+| **code-reviewer** agent | Reviews a branch against its story, its ADRs and the PRD's constraints, read-only, before a merge request or when you ask for a review. |
 | **test-reviewer** agent | Reviews a change's tests, read-only: whether each fails on a wrong build, whether its oracles, data and claims hold up, and which add nothing another test doesn't. |
 | session hooks | Print the working agreement (how Claude speaks, explains and asks) and the ADRs in force, at each start, resume, `/clear` and compaction. |
 

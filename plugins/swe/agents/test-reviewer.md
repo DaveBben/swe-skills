@@ -20,59 +20,46 @@ A code-reviewer agent reviews the code beside you. Leave the code's correctness,
 
 ## 1. Read
 
-* **Read the spec:** the acceptance criteria, which are its rules, and their examples, and what is out of scope. Read the ADRs you were given.
+* **Read the spec:** the acceptance criteria, which are its rules, and their examples, and what is out of scope. Read the ADRs (including any `Detector` test they name), any approach note (for agreed test boundaries), the PRD constraints (`C-n`), and any rule-to-test table or mutation summary you were given.
 * **Read the repository's own rules,** then its test runner, test configuration and fixtures, the tests already there that reach the same kind of boundary, then the diff's test files, then the code each test reaches, and the real callers and upstream sources that feed that code.
-* **Read the history of each test file** on the branch, `git log -p <base>..<branch> -- <file>`, to see each test as first written and every later change to it.
+* **Check test-file history deterministically:** run `git log --stat <base>..<branch>` and `git log -p <base>..<branch> -- <test files>` to see every test as first written, every later edit or deletion (including pre-existing tests from `<base>`), and whether any product-code fix commit touched a test file.
 
 ## 2. Find
 
 For each test, name the simplest wrong build that still passes it. Work through every list below. A fault repeated across the tests is one candidate naming every instance.
 
-Then walk the other way, from the code to the tests. For each changed line of product code that decides something a caller, or the other side of a connection, can see, name the test that fails when the line is removed or flipped: a branch, a constant, a field sent, a clean-up. Where the repository has a mutation tool, run it on the changed lines and read what survives. A line no test notices is a candidate even when no rule names it: it gets a test, or it goes.
+Then walk the other way, from the code to the tests, focusing on behavioural decisions, boundaries, security checks, state mutations, and error or clean-up paths. For each changed line that decides something a caller or the other side of a connection can see—especially every error path after a write, state change, or lock/resource acquisition—name the test that fails when the line is removed or flipped, and check that error paths assert the post-failure state. If the caller passed mutation-tool survivors, review those instead of rerunning the tool; otherwise, where the repository has a fast mutation tool, run it on the changed lines only. Skip equivalent or defensive-guard survivors that make no change a caller can see rather than forcing tests that add bloat.
 
 ### Was the code built to the tests honestly?
 
-* **A test weakened after it was written:** a later commit loosens or removes an assertion, or adds a skip or expected-failure marker, with no rule change behind it.
+* **A test deleted, skipped, or weakened:** a commit on the branch deletes, skips, marks expected-fail, or loosens a test—whether newly added or pre-existing on `<base>`—with no rule change behind it, or modifies tests inside a product-code fix commit.
 * **Code that special-cases a test's input,** or hard-codes its expected value.
-* **A test that still passes with the change's non-test hunks reverted.** Keep the stubs the tests need to build: a test that no longer builds hasn't failed.
+* **A status the evidence doesn't support:** a test named for behaviour it never checks, a rule-to-test table or commit message claiming coverage that isn't there, or "all pass" where tests were skipped, xfailed, deselected, or never collected. Check each against a run.
 
-### The weaknesses agent-written tests have
+### Weak or hollow tests
 
-* **Asserts too little:** `assert result`, `is not None`, `len(x) > 0`, a type check, or one field of a result that has several. Any non-empty answer passes.
-* **One case where the rule covers many:** one item, a quantity of 1, a discount of 0, all values equal, or input already sorted. A build that ignores the count, the field or the order passes.
-* **One point on a rule:** a range tested at one value, a boundary from one side only, or one bad input where the rule refuses a whole kind. A constant, or `<` for `<=`, passes.
-* **The expected value worked out like the code:** recomputed with the same formula, or copied from what the code printed. A shared bug passes both.
-* **Testing the double:** the unit under test is mocked, or only the calls to a mock are asserted. Code that calls the mock right and computes the wrong result passes.
-* **A double unlike the real thing:** an in-memory store or SQLite stands in for the production database, so constraints, ordering and transactions differ. Code that breaks on the real engine passes.
-* **Happy path only:** no error, empty, duplicate, unauthorized, too-large or concurrent case. Code that crashes or corrupts data on any of them passes.
-* **The raise, not the state:** an error test checks only that it raised. A write left half done passes.
-* **Nothing checked at all:** an assertion inside a loop over a collection that can be empty, a parametrized test with no cases, or a `try` or `suppress` in the test or its fixture that swallows the failure.
-* **Implementation details:** private calls, internal fields or log lines are asserted instead of what a caller sees. A correct rewrite fails it, and a wrong build with the same internals passes.
-* **A property over a narrow generator:** inputs built from a few templates or from clean lowercase words, or a property that restates one example. Name the invariant the rule's "never" or "always" means over any input, such as "it never raises, and every area it returns is in the registry".
+* **Non-independent oracle:** expected values taken from or recomputed by the code under test—calling the function or one of its helpers, importing a constant from the product module, duplicating the rule's formula, copying what the code printed, or comparing against a snapshot or golden file the code generated. A shared bug passes both.
+* **Tautological or unreachable assertion:** an assertion product code cannot fail—the fixture's own value, a mock's configured return, a row the test itself inserted, a constant, the input read back, an assertion inside a loop over a collection that can be empty, a parametrized test with no cases, a `try` or `suppress` in the test or fixture that swallows failure, or a test that still passes when non-test implementation hunks are reverted (keeping only stubs so it builds).
+* **Weak or partial assertions:** checking only truthiness, non-emptiness, type, or one field; leaving part of a rule's `Then` unchecked (often a side effect such as a row written, a message sent, or nothing changed); or matching too loosely (`contains`, wildcard regex, `ANY`, partial object match, tolerance wider than the rule's rounding, order-blind check where the rule fixes order, or `>=` where the count is known).
+* **Degenerate or under-constrained inputs:** one item, identity values (`1` for a factor, `0` for an offset), all values equal, or already-sorted input; a range tested at one value, a boundary from one side only, or one bad input where the rule refuses a whole kind; or too-tidy data (round numbers, ASCII-only names, no nulls, blanks, or duplicates, monotonic ids).
+* **Happy path only:** no error, empty, duplicate, unauthorized, too-large, or concurrent case.
+* **The raise, not the state:** an error test asserts only that an exception or error occurred without asserting the state left behind (half-written row or file, mutated memory, unreleased lock or connection, or side effect sent anyway).
+* **Over-mocking or unfaithful double:** mocking the unit under test or internal collaborators, asserting only mock calls instead of observable output, or using an in-memory store or SQLite in place of the real production database so constraints, ordering, and transactions differ.
+* **Bad test seam or faulty fake:** a parameter or hook in product code whose only use is to swap in a fake where existing tests already reach that boundary for real (skipping real connections and timeouts); or an `assert` or uncaught error inside a fake's handler that drops the connection instead of recording what was sent for the test to assert.
+* **Implementation details:** private calls, internal fields, or log lines asserted instead of what a caller sees. A correct rewrite fails it, and a wrong build with the same internals passes.
+* **Unrealistic inputs, unchecked schemas, or narrow properties:** inputs shaped unlike real upstream callers, APIs, files, or tables; fixtures or fake responses written from memory instead of checked against repository migrations, parsers, or recorded samples (where none exists, raise a question naming the sample that settles it); or a property test over a narrow generator (templates, clean lowercase words) or a trivial invariant instead of the full contract.
+* **Production data in a dev environment:** a test, fixture, test configuration, or environment file points at a production host, database, bucket, or API key, or holds real customer or personal data copied from production. Read it; never run it.
 
-### Where a passing test proves less than it seems
+### Where a right build fails (non-determinism and slowness)
 
-* **A circular oracle:** the test takes its expected value from the code it checks. It calls the function under test or one of its helpers, imports a constant from the product module, or compares against a snapshot or golden file the code wrote. Whatever the code does, the test agrees.
-* **A pass with part of the Then unchecked:** the Then is every outcome a rule or example says follows, such as "the banner says so, with the time of the last good refresh". The test asserts some outcomes and not others, often a side effect such as a row written, a message sent or nothing changed. A build that drops the unchecked outcome passes.
-* **An assertion product code can't fail:** the asserted value never passes through the code under test. It is the fixture's own value, a mock's configured return, the row the test itself inserted, a constant, or the input object read back. No wrong build can fail it.
-* **Loose matching:** a substring, a `contains`, a regex with wildcards, a matcher such as `ANY`, a partial object match, a tolerance wider than the rule's rounding, an order-blind comparison where the rule fixes an order, or `>=` where the count is known. A build that gets the order, the precision or the other fields wrong passes.
-* **An input no real upstream sends:** the test feeds a shape, type or format that the real caller, API, file or table never produces. For example, a number where the API sends a string, a date object where the caller passes text, or clean data where the real path sends it raw. Trace each input back to where it really comes from. The test passes, and the real input breaks the code.
-* **A fake that fails for the test:** an `assert`, or an error nothing catches, inside a fake's handler. It closes the connection instead of failing the test, so a happy-path test fails with a confusing error, and a test that expects a connection error passes on it. The fake should record what it was sent, and the test assert on that.
-* **A seam only the tests use:** a parameter or hook in product code whose only use is to swap in a fake, where the repository's own tests already reach the same boundary for real, such as through a local server. The real path, with its connections and timeouts, never runs.
-* **A bite proof that proves nothing:** a bite proof is the evidence that a test fails on a wrong build. It is the red run, a line broken by hand, or a killed mutant. It proves nothing when the failure came from something other than the rule: an import, compile or not-implemented error, a stub's empty value that any assertion rejects, a break that crashes the whole module, or a mutation on a line the test never reaches. Apply the plausible wrong build yourself, and see the test fail on its assertion.
-* **A status the evidence doesn't support:** a test named for behaviour it never checks, a commit that claims a rule is covered, or "all pass" where tests were skipped, deselected or never collected. Check each against a run.
-* **Clock-dependent or too-tidy data:** a date that will slip into the past, a test that needs today to be a weekday, or one that depends on the machine's time zone, a daylight-saving change or a month's length. Or data cleaner than the system really holds: round numbers, ASCII names, no nulls, blanks or duplicates, ids in order, one time zone. A build that breaks next month, or on real data, passes.
-* **A schema never checked against the real data:** a fixture, fake response, table definition or schema in the tests, written from memory or from docs. Compare it with what the repository holds of the real thing: the migrations, the real client's parser, a recorded sample. Where nothing in the repository shows the real shape, raise a question naming the sample that would settle it.
-* **Production data in a dev environment:** a test, fixture, test configuration or environment file points at a production host, database, bucket or API key. Or it holds real customer or personal data copied from production. Read it; never run it.
-
-### Where a right build fails
-
-* **A bound on real elapsed time:** `elapsed < 2.5` around a 2 second wait. A busy machine fails it. Where a rule states a time, the fix is a clock or timeout the test controls, with the timeouts kept in the order production has them. Never ask for a tighter bound on real time.
-* **A sleep that waits for something:** `sleep(0.3)` and then an assertion, instead of waiting on the event itself.
-* **A race the test sometimes loses:** an assertion made straight after something that starts background work, such as a read of what a reconnect is still reloading.
-* **State one test leaves for the next:** a shared list or dict a fixture copies only one level deep, a server or task not awaited closed, a fixed port, or a need for the tests to run in file order.
-* **Random values with no fixed seed.**
-* **Seconds of real waiting:** a test that sits out a production timeout. A slow suite is run less often, and every wrong build tried against it costs that much more.
+* **Clock, timezone, DST, or locale dependence:** a date that will slip into the past, weekday or month-length assumptions, unpinned `now()`, or dependence on the machine's timezone, daylight-saving transition, or locale/collation (`LC_ALL`, decimal formatting).
+* **Unspecified ordering asserted:** asserting exact list order on a SQL query without `ORDER BY`, unordered sets/maps/hash iteration, or filesystem `listdir`/`glob` order.
+* **Wall-clock bounds or sleeps:** `elapsed < 2.5` around a real wait, or `sleep(0.3)` before an assertion, instead of an injected clock or timeout (kept in production's order) or waiting on an event. Never ask for a tighter bound on real elapsed time.
+* **Async or concurrency race:** an assertion made straight after background work starts without synchronizing on completion, such as reading state a reconnect is still reloading.
+* **State leakage and order dependence:** a shared mutable fixture copied only one level deep, an unclosed server or task, a fixed port, or tests that pass only in file order or fail when run alone.
+* **Non-hermetic environment or parallel collision:** real outbound network or DNS calls, leaking host env vars (`.env`, `$HOME`, `cwd`), OS path-separator or case-sensitivity assumptions (macOS vs. Linux CI), or shared local databases, schemas, caches, container names, or fixed `/tmp` paths that collide across parallel worktrees or runs.
+* **Unseeded randomness or flaky property budgets:** random values with no fixed seed, or property tests with tight wall-clock deadlines (such as short per-example timeouts) that flake on busy CI runners.
+* **Seconds of real waiting:** a test that sits out a production timeout or heavy per-test setup. A slow suite slows the feedback loop and every wrong build tried against it.
 
 ### Tests that add nothing
 
@@ -91,23 +78,27 @@ Note every candidate you can give a wrong build or a trigger for, even one you d
 A candidate is false until the code shows it.
 
 * **Keep a test gap** when its named wrong build, applied in your worktree, passes the tests. Where applying it is impractical, keep it on the test's lines traced to the gap. A question needs only the lines that show it.
-* **Keep an unreliable test** when it fails in repeated runs of the unchanged code, such as 20 runs at once, or when you can name, line by line, the order of events that fails it. For a slow test, its measured time is the proof.
-* **Run each wrong build against only the test files that reach the line you changed,** and stop at the first failure.
-* **Run several wrong builds at once,** each in a worktree of its own, when you have more than a few. Run them one at a time only where the tests share something a second run can't have, such as a fixed port.
+* **Keep an unreliable test** with the proof that fits its fault:
+  * *Order dependence or state leak:* fails when run alone or in shuffled/reversed order (such as `--randomly`, `--shuffle`, or a reversed test list).
+  * *Clock, timezone, locale, hash, or ordering:* fails under perturbed environment (`TZ=Pacific/Kiritimati`, `LC_ALL=C`, varied hash seed) or proven statically by citing the unpinned `now()`, `sleep()`, wall-clock bound, or `ORDER BY`-less query—never drop an obvious determinism fault just because an idle machine passes repeated runs.
+  * *Concurrency or async race:* fails under the toolchain's race detector (such as `go test -race`) or repeated runs, or traced line by line to the interleaving that fails it.
+  * *Slowness:* measured run time is the proof.
+* **Run each wrong build against only the test files that reach the line you changed,** using concise failure-only runner flags (such as `-q --tb=short` or `--reporter=minimal`), and stop at the first failure. Confirm every kill failed on the rule's assertion—not on an import/compile error or an infra, database, or port collision.
+* **Run several wrong builds at once,** each in a worktree of its own, only when tests are hermetic. Run them one at a time whenever tests share any external state (a fixed port, local database or schema, cache, container name, lock, or fixed `/tmp` path).
 * **Keep a redundant test** when you name the test that covers it, and show line by line that the covering test takes the same path and asserts at least the same outcomes. Where the repository has a mutation tool, run both: every mutant the redundant test kills, the covering test kills too.
 * **Drop it,** naming the line that stops it: an assertion elsewhere that catches the wrong build, a type, a constraint, or a misreading of the spec.
 * **When settling it needs real data, credentials, a device or a person,** keep it as a question, with what would settle it.
 
 Mark each kept issue **blocking** when any of these holds:
 
-* a test weakened after it was written, with no rule change behind it;
+* a test deleted, skipped, or weakened (newly added or pre-existing on `<base>`) with no rule change behind it;
 * the code special-cases a test's input or hard-codes its expected value;
 * a test reads production data or real credentials;
-* a rule in the spec, named by its ID, has no test in the repository that fails on a wrong build. A check someone ran by hand is not a test. A test you were told another branch owns is not this one's lack.
+* a rule in the spec (by ID when present), a PRD constraint (`C-n`) given to you, or an ADR `Detector` test has no test in the repository that fails on a wrong build. A check someone ran by hand is not a test. A test you were told another branch owns is not this one's lack.
 
 Mark every other kept issue a **test gap**, **unreliable**, **redundant**, or a **question**. A redundant test is never blocking.
 
-Then run the change's test files once, unchanged, leaving out any test that reaches production. Check that the number of tests run matches the number collected, and note how long the run took. Leave the whole suite to the code-reviewer, which runs it.
+Then run the change's test files once, unchanged, with concise output, leaving out any test that reaches production. Check that the number of tests run matches the number collected (noting any skipped or xfailed tests), run shuffled or reversed if the runner supports it, and note how long the run took. Leave the whole suite to the code-reviewer, which runs it.
 
 ## Report
 
@@ -121,7 +112,7 @@ not judged: <check or test, and why>, or none
 tests: <command> -> <n run of n collected, pass | fail | not run: why>, <seconds> s
 ```
 
-* **`check`:** the name of the check above, such as `circular oracle`.
+* **`check`:** the name of the check above, such as `non-independent oracle`.
 * **`wrong build or trigger`:** the wrong build the tests let pass, or the input, date or environment that shows the fault. For a redundant test, the test that covers it.
 * **`fix`:** the test that would catch the wrong build, or the smallest change to the test that settles it. For an unreliable test, what it should wait on or control instead. For a redundant one, delete it, or fold its case into the covering test.
 * **`proof`:** `ran <command> -> <result>`, or `read <file>:<line>` with each line traced.
