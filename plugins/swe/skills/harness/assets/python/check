@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# Repository verification command. Stops at the first failure.
+#   ./check             format, lint, types, import contracts, semgrep rules, dead
+#                       code, dependency hygiene, workflow security, and pytest
+#   ./check --full      ./check, then pip-audit, gitleaks over the branch's commits,
+#                       changed test files run 20x under CPU load, and diff-scoped
+#                       mutmut. Reports vulnerabilities and surviving mutants without
+#                       gating them; fails if mutmut crashes or a test flakes under load.
+#                       Override target branch via: CHECK_BASE=feature/x ./check --full
+#   ./check --scheduled for scheduled CI: mutmut across all of src/.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+fail() { echo "$*" >&2; exit 1; }
+
+mutmut_report() {
+  if ! out=$(uv run mutmut run "$@" 2>&1); then
+    echo "$out" | tail -n 30
+    fail "mutmut failed to run. If a test reads files outside src/ and tests/, list them under also_copy in [tool.mutmut]."
+  fi
+  prefixes=()
+  for glob in "$@"; do prefixes+=(-e "    ${glob%\*}"); done
+  [ ${#prefixes[@]} -gt 0 ] || prefixes=(-e "")
+  survivors=$(uv run mutmut results | grep -E ': (survived|no tests|timeout|suspicious)$' | grep -F "${prefixes[@]}" || true)
+  if [ -z "$survivors" ]; then
+    echo "mutmut: every mutant was caught"
+    return
+  fi
+  echo "mutmut: $(echo "$survivors" | wc -l | tr -d ' ') mutants no test caught (not gated)."
+  echo "Inspect with 'uv run mutmut show <name>', strengthen the test that should have caught it, or confirm equivalent:"
+  echo "$survivors"
+}
+
+tests_under_load() {
+  files=$(git diff --name-only --diff-filter=d "$1" -- tests | grep -E '(^|/)test_[^/]*\.py$' || true)
+  if [ -z "$files" ]; then
+    echo "tests under load: no test file changed since $base_ref; skipped"
+    return
+  fi
+  pids=()
+  for _ in $(seq $(($(getconf _NPROCESSORS_ONLN) * 4))); do
+    (while :; do :; done) &
+    pids+=($!)
+  done
+  stop_load() { kill "${pids[@]}" 2>/dev/null || true; wait "${pids[@]}" 2>/dev/null || true; }
+  trap stop_load EXIT
+  for run in $(seq 20); do
+    # shellcheck disable=SC2086
+    if ! out=$(TEST_BUDGET=off uv run pytest -q -x -p no:cacheprovider -m "not hypothesis" $files 2>&1); then
+      echo "$out" | tail -n 40
+      fail "Changed test failed on run $run/20 under CPU load. Wait on events/barriers, not clocks—never widen bounds or add retries."
+    fi
+  done
+  stop_load
+  trap - EXIT
+  echo "tests under load: 20 runs passed"
+}
+
+mode=${1:-}
+case $mode in
+  "" | --full) ;;
+  --scheduled)
+    mutmut_report
+    exit 0 ;;
+  *) echo "usage: ./check [--full|--scheduled]" >&2; exit 2 ;;
+esac
+
+uv run ruff format --check .
+uv run ruff check .
+uv run mypy src tests
+if grep -q '\[tool\.importlinter\]' pyproject.toml; then uv run lint-imports; fi
+if [ -d .semgrep ]; then uv run semgrep --config .semgrep --error --quiet --disable-nosem; fi
+if grep -q '\[tool\.vulture\]' pyproject.toml; then uv run vulture; fi
+if grep -q 'deptry' pyproject.toml; then uv run deptry src; fi
+if [ -d .github/workflows ] && grep -q 'zizmor' pyproject.toml; then uv run zizmor --offline --quiet .github; fi
+
+uv run pytest -x --cov
+
+if [ "$mode" = --full ]; then
+  uv run pip-audit --skip-editable ||
+    echo "pip-audit: vulnerabilities reported above (not gated). Upgrade where possible: uv lock --upgrade-package <name>"
+
+  base_ref=${CHECK_BASE:-main}
+  base=$(git merge-base HEAD "$base_ref" 2>/dev/null || git merge-base HEAD "origin/$base_ref" 2>/dev/null || true)
+  command -v gitleaks >/dev/null ||
+    fail "gitleaks is not on PATH. Install it (e.g. brew install gitleaks) so branch commits are scanned for secrets."
+  if [ -n "$base" ]; then
+    gitleaks git --log-opts="$base..HEAD" --redact --no-banner .
+  else
+    echo "gitleaks: no base to diff against; scanning full history"
+    gitleaks git --redact --no-banner .
+  fi
+
+  if [ -z "$base" ]; then
+    echo "tests under load, mutmut: no $base_ref branch to diff against; skipped"
+  else
+    tests_under_load "$base"
+    if grep -q '\[tool\.mutmut\]' pyproject.toml; then
+      globs=$(git diff --name-only --diff-filter=d "$base" -- 'src/*.py' 'src/**/*.py' 2>/dev/null | sed 's|^src/||; s|\.py$|.*|; s|/|.|g' | sort -u)
+      if [ -z "$globs" ]; then
+        echo "mutmut: no source changed since $base_ref; skipped"
+      else
+        set -f
+        # shellcheck disable=SC2086
+        mutmut_report $globs
+        set +f
+      fi
+    fi
+  fi
+fi

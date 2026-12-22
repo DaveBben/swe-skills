@@ -1,30 +1,30 @@
-# The story interview
+# Story interview guide
 
-The person knows what they want, but rarely in concrete terms. Draw it out with real cases and examples they correct. Each answer fills a part of the story, shown in brackets.
+People know what they want, rarely in concrete edge-case terms. Draw out real examples they can react to and correct. Each topic maps to story sections shown in brackets.
 
 ## How to ask
 
-* **Keep turns focused:** ask one open question at a time, or group 2 to 3 closely related bounded questions, short and in the person's words, with no jargon.
-* **Open before closed.** Ask who, what and why open, with no options and no recommendation, because an offered answer anchors theirs.
-* **The past before the hypothetical.** "Tell me about the last time" beats "would you want". For something new, ask about the nearest workaround they use today.
-* **Recommend only a bounded choice,** such as what happens on an edge case. Word it so "yes" accepts it, and say what the other option would change.
-* **Follow up on every vague answer:** ask for one real example, with real values.
-* **Mock new screens before locking criteria.** For a new UI screen or non-obvious user flow, offer a quick throwaway clickable HTML/UI mock via the `spike` skill before freezing Given/When/Then criteria, so the person reacts to a real layout on desktop or mobile instead of prose.
-* **Ask why again** when an answer names a solution, such as "add a cache". Once or twice, not five times.
-* **Say when a word could mean two things,** and ask which: does "account" mean the customer or the user?
-* **Hold back a question that depends on one still open.**
-* **Treat "N/A" and "I don't know" differently.** If the person says a topic does not apply, omit it and skip its follow-ups; if they don't know, mark it `unknown` with who can answer it.
+* **Keep turns focused:** ask one open question at a time, or batch 2–3 closely related bounded choices. Use plain words from the person's domain.
+* **Open before closed:** ask who, what, and why open—with no options or recommendation—so you don't anchor their thinking.
+* **Past before hypothetical:** "walk me through the last time this happened" beats "what would you want?". For brand-new workflows, ask about the closest workaround used today.
+* **Recommend only bounded choices:** on edge cases, word your recommendation so "yes" accepts it and state what the alternative changes.
+* **Turn vague answers into examples:** whenever an answer uses fuzzy words, ask for one real case with real values.
+* **Mock new screens early:** for a new UI or non-obvious flow, offer a throwaway clickable mock via `spike` before freezing `Given/When/Then` criteria so the person reacts to a real layout on desktop and mobile.
+* **Probe solutions gently:** when they name a mechanism ("add a cache"), ask why once or twice to uncover the underlying need.
+* **Catch overloaded words:** flag domain terms that could mean two things ("does *account* mean the organization or the signed-in user?").
+* **Hold dependent questions:** don't ask follow-ups that depend on an unresolved choice.
+* **Distinguish "N/A" from "I don't know":** drop topics that don't apply; mark unknowns `unknown` with who can answer them.
 
-## Topics to cover, in rough order
+## Topics to cover
 
-Skip anything already answered by a PRD, ticket or earlier message, and adapt past-tense prompts for brand-new features:
+Skip anything already settled by a PRD, ticket, or prompt:
 
-1. **Context & role** `[context, role]` — the last real case step by step (or nearest current workaround), who does it, and who else is affected or must approve.
-2. **Goal, cost & visible change** `[I want, so that, success]` — what they are trying to get done, what the current way costs (time, errors, money; push here if vague), and what visible change proves it worked.
-3. **Rules, real examples & side effects** `[Given/When/Then]` — what must always be true, one concrete example with real values per rule, variations where the same action gives a different result, and any side effects (messages, records, notifications).
-4. **Applicable edges** `[edge criteria]` — batch relevant ones briefly with your recommended answer and skip any that cannot arise: nothing there; too many; halfway failure; unauthorised actor; concurrent actions; expiry or late arrival. (`story-reviewer` checks deeper edges next.)
-5. **Risks** `[criteria, open questions]` — what could go badly a month after shipping; let the person answer before adding risks they missed.
-6. **Scope & order** `[out of scope, order]` — what is out of scope or can wait; if multiple journeys emerge, which ships first.
-7. **Read-back** `[all]` — state back the user story line, each rule with its example, and what it will not do, then ask what is wrong or missing.
+1. **Context and role** `[context, role]` — the last real case (or nearest workaround), who performs it, and who else is affected or must sign off.
+2. **Goal, cost, and visible outcome** `[I want, so that, success]` — what they want to accomplish, what today's workaround costs (time, errors, money), and what visible result proves it worked.
+3. **Rules, real examples, and side effects** `[Given/When/Then]` — what must always hold, one concrete example with real values per rule, variations where the same action produces a different outcome, and side effects (records, notifications, external calls).
+4. **Relevant edges** `[edge scenarios]` — batch only the edges that can actually occur, with your recommended default: empty state, limits/overflow, halfway failure, unauthorized actor, concurrent actions, or time/expiry (`story-reviewer` probes deeper edges next).
+5. **Risks** `[scenarios, open questions]` — ask what could go badly a month after launch before adding risks they missed.
+6. **Scope and order** `[out of scope, slice order]` — what can wait, and if several journeys appear, which ships first.
+7. **Read-back** `[all]` — summarize the story line, each rule with its example, and out-of-scope items, then ask what is wrong or missing.
 
-Stop when the read-back turns up nothing new, or the person says to write it now; mark each gap left `unknown`, with who can answer it.
+Stop when read-back surfaces nothing new or the person says to write it now.

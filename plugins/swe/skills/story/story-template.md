@@ -1,25 +1,25 @@
 # Story template
 
-A story is a short card for a conversation and a contract for automated verification, not a design doc: hold nothing the goal and scenarios already say, and leave out how it is built (no table, module, library, host or repository).
+A story is a short contract for human alignment and automated testing—not a design doc. Omit anything the goal and scenarios already say, and keep implementation details out (no tables, modules, libraries, hosts, or repos).
 
-## The user story line
+## User story line
 
-"As a channel owner, I want a weekly digest of my top videos, so that I see what grew without opening the dashboard."
+Example: *"As a channel owner, I want a weekly digest of my top videos, so that I see what grew without opening the dashboard."*
 
-* **As a:** a specific role when there is one, rather than a generic "user", because the role tells a builder whose view to take.
-* **I want:** what they can do, in their words, not how the product does it.
-* **So that:** the result they value. (On a solo inline fast-path story, a one-line Goal is enough.)
+* **As a:** a specific role when one exists (avoid generic "user" when the role changes perspective).
+* **I want:** what they can do, in their own words.
+* **So that:** the outcome they value. *(On a solo inline fast-path story, a one-line Goal is enough.)*
 
-## Executable behavioral scenarios (`AC-n`)
+## Executable scenarios (`AC-n`)
 
-Write each criterion so a test runner or human clicking the live app can check it unambiguously without guessing. The rules are the person's, not what the code does today.
+Write each scenario so a test runner or someone clicking the live app can verify it without guessing:
 
-* **One per business rule or failure invariant,** in concrete values: not "shows the right videos" but "lists every video published in the last 7 days, newest upload breaking ties".
-* **Include failure and boundary expectations:** state what happens when input is invalid, unauthorized, missing, duplicated, or an upstream step fails—including what state must remain unchanged.
-* **No duplicated constraints:** link PRD constraints (`C-n`) on the `Constraints:` line instead of copying them (on a small solo app without a PRD, list 2–4 merge-checkable `C-n` constraints inline).
-* **Stable IDs (`AC-1`, `AC-2`...):** tests, PRs, and review findings point at scenarios by ID, so an ID never shifts. A removed rule takes its ID with it; a new rule gets the next number.
-* **Given / When / Then in real values:** `Given` sets the concrete precondition (including how that state was reached where relevant), `When` is one observable action, and `Then` states every result a user or caller sees (plus side effects and preserved state on failure). Use a table for multi-case rules, and include a non-obvious edge (tie, limit, empty, failure).
-* **Non-deterministic or ranked rules:** state the hard deterministic invariants separately from the offline eval metric, threshold, labelled sample, and who labelled it.
+* **One rule or failure invariant per scenario** with concrete values—not "shows the right videos", but "lists every video published in the last 7 days, newest upload breaking ties".
+* **Cover boundaries and failures:** specify invalid, unauthorized, missing, duplicate, or failed-downstream cases—including what state must remain unchanged.
+* **Stable IDs (`AC-1`, `AC-2`…):** tests, PRs, and reviews reference scenarios by ID, so never renumber. A deleted rule retires its ID; a new rule takes the next number.
+* **Concrete Given / When / Then:** `Given` sets exact preconditions, `When` is one observable action, and `Then` states every user-visible outcome, side effect, and preserved state on failure. Use a table for multi-case rules.
+* **Link constraints instead of copying:** list PRD `C-n` IDs under `Constraints:` (or 2–4 inline merge-checkable limits when there is no PRD).
+* **Non-deterministic or ranked behavior:** separate hard deterministic invariants from the offline eval metric, threshold, labeled sample, and who labeled it.
 
 ## Template
 
@@ -27,20 +27,20 @@ Write each criterion so a test runner or human clicking the live app can check i
 # <short title: what the person can do>
 
 Agreed: <who agreed and when; omit on solo or self-requested work>
-As a <role>, I want <to do what>, so that <the result they value>.
+As a <role>, I want <to do what>, so that <the outcome they value>.
 
-Covers: <PRD requirement IDs, such as R-2; omit when none>
-Constraints: <PRD constraint IDs such as C-1, C-3, or inline merge-checkable limits when no PRD exists; omit when none>
+Covers: <PRD R-n IDs, e.g. R-2; omit when none>
+Constraints: <PRD C-n IDs, e.g. C-1, C-3, or inline merge-checkable limits when no PRD exists; omit when none>
 
 ## Acceptance scenarios
 
-### AC-1: <one business rule or failure invariant>
+### AC-1: <one business rule or invariant>
 
-Given a key that made 99 requests in the last minute through the public API
+Given an API key that made 99 requests in the last minute through the public API
 When it makes one more request
 Then the request succeeds (200) and the response header reports 0 remaining
 
-### AC-2: <failure / boundary case>
+### AC-2: <boundary or failure case>
 
 Given the same key now at 100 requests in the last minute
 When it makes another request
@@ -48,9 +48,9 @@ Then the request is rejected (429) with a retry-after value, and no downstream w
 
 ## Notes
 
-- Out of scope: <what a reader would expect and this story will not do, and which story covers it>
-- Depends on: <stories that must ship first, or who must sign off or supply data>
-- Open question: <what isn't known, who can answer it, and the scenario it changes>
+- Out of scope: <what a reader might expect that this excludes, and which story covers it>
+- Depends on: <prerequisite stories, sign-offs, or data owners>
+- Open question: <what is unknown, who can answer it, and which scenario it affects>
 ```
 
-Leave out any Notes line with nothing in it. A story is not ready to start while an open question could change a scenario.
+Omit empty `Notes` lines. A story is not ready to build while an open question could still change a scenario.

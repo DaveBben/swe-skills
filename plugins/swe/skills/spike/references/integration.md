@@ -1,22 +1,19 @@
-# A new third-party API
+# Framing a third-party API spike
 
-Docs say what the vendor intends, not what a real sandbox or customer setup does. Have `spike-runner` tag every fact with its evidence (`read docs`, `seen in sandbox`, or `seen in production`), and turn each stated vendor behaviour into a product question—such as "push notifications can be dropped" into "how stale may our copy be before it is a defect?".
+Vendor docs describe intent, not how a real sandbox or customer account behaves. Ask `spike-runner` to tag every fact with its source (`read docs`, `seen in sandbox`, or `seen in production`), and translate every vendor quirk into a product question (for example, "webhooks can be dropped" → "how stale can our local copy be before it's a defect?").
 
-## Questions to cover
+## Risk areas to pick from
 
-Pick only the areas that could change the design or product rules:
+Include only the areas that could change your design or product rules:
 
-1. **Access:** sandbox vs. production credentials, what sandbox lacks, approval/consent lead time, and pricing cliffs.
-2. **Auth:** OAuth grant or API key, scopes, who consents, token lifetime and refresh behaviour.
-3. **Limits:** rate limits and quotas per user/app/tenant, throttle headers (`Retry-After`), and error payload shape.
-4. **Change delivery:** webhook, poll, or both; payload vs. ID-only; documented delay; dropped/duplicate delivery; subscription expiry; gap recovery.
+1. **Access:** sandbox vs. production credentials, what sandbox omits, approval/consent lead times, and pricing cliffs.
+2. **Auth:** OAuth grant or API key, required scopes, who grants consent, token lifetime, and refresh behavior.
+3. **Limits:** rate limits and quotas per user/app/tenant, throttle headers (`Retry-After`), and error payload formats.
+4. **Change delivery:** webhook, poll, or both; full payload vs. ID-only; real delay; dropped or duplicate events; subscription expiry; gap recovery.
 5. **Sync:** full vs. incremental, cursor invalidation, deletes, paging, ordering, conflicts, and duplicates.
-6. **Data shape:** IDs on both sides, time zones, nullable/missing fields, and versioning.
-7. **Failure:** outages, timeouts, SLA, and what users see degraded.
+6. **Data shape:** ID formats on both sides, time zones, nullable/missing fields, and API versioning.
+7. **Failure:** outages, timeouts, SLA, and degraded user experience.
 
-## Thin path & Digital Twin fixtures
+## Finish line
 
-The finish line is a throwaway end-to-end run through the real sandbox touching the risks above (for example: auth + token refresh, write one record, trigger one error/rate-limit response, and receive one webhook or poll update).
-
-* **Harvest reusable contract fixtures:** save sanitized real request/response JSON samples, webhook envelopes, and error payloads (stripped of secrets and PII) so the repo's tests and `harness` can build a deterministic local **Digital Twin** fake that refuses what the real API refuses.
-* **Keep the probe script throwaway:** production client code belongs in a real story, not merged from the scratch directory.
+Use a throwaway end-to-end sandbox run exercising the highest-risk items picked above (e.g., auth + refresh, one write, one triggered error/rate limit, and one webhook or poll update), capturing sanitized payload samples so the real build can test against a recorded local fake offline.

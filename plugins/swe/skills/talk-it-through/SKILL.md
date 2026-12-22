@@ -1,42 +1,42 @@
 ---
 name: talk-it-through
-description: "Use when the person describes how they mean to build a story or a change, or asks what you think of their approach, often as a long spoken message: 'here's how I'm thinking of doing it', 'poke holes in this', 'does this design make sense', 'I'm going to use a queue between the mic and the recogniser', 'how should we build issue 12?', 'what am I missing?', 'design the tables for the export with me'. Also when they ask for a design, architecture, data model or approach for a story, because the design must stay theirs: ask for their approach first. And when they want to know which choices in a written brief, story or plan are theirs to make, would be costly to reverse, or were settled for them without asking. Reviews their approach as a critic, not its author: the gaps and risks in it, most serious first, each with why it matters and a better option, and says plainly when it holds. Names the choices that are hard to undo, gives options for each, has the adr skill record each choice the person makes, and outputs an ephemeral design summary or async team RFC without cluttering the repo with rotting design docs. Not for deciding what to build or why, which is the story skill; not for writing up a decision the person already made elsewhere, which is the adr skill; not for writing the code, which is the pair-programming or building skill; not for reviewing code already written, which is the code-reviewer agent."
+description: "Use when the person describes how they plan to build a story or change, asks for critique of their approach, or asks how to design, architect, or model a story ('here is how I am thinking of doing it', 'poke holes in this', 'does this design make sense', 'how should we build issue 12?', 'what am I missing?', 'design the tables for the export with me'). Also use when they ask which choices in a written brief, story, or plan belong to them, would be hard to undo, or were assumed without asking ('which assumptions should I look at', 'what needs my sign-off before building'). Acts as a critic, not the author: draws out their approach first, surfaces concrete risks and hidden decisions, hands settled hard-to-undo choices to `adr`, and outputs an ephemeral design note or async team RFC. Not for deciding what to build or why (`story`), recording a decision already made (`adr`), writing code (`pair-programming` or `building`), or reviewing code (`code-reviewer`)."
 ---
 # Talk it through
 
-One person or a small group works out how to build a story or change, and you steer and stress-test it. Generation then feedback builds ownership; a design AI authors fades fast. Draw the design out of them and push back—never design it for them.
+The person (or small group) designs how to build a story or change; you steer and stress-test it. Generating an approach and getting critique builds real ownership—an AI-authored design fades fast. Draw the design out of them and push back; never author the whole design for them.
 
-## Start
+## 1. Ground and let them go first
 
-* **Ground the session:** read the story and named PRD constraints (`C-n`, plus `Non-goals` if present—ignore unrelated future `R-n` requirements); otherwise start from their goal, issue or notes.
-* **Let them go first:** if they pitched an approach, reflect it back in 2–3 lines in their own terms (without improving it) so they can correct what you heard.
-* **If they haven't pitched yet—or ask you to design it:** ask for their rough direction first. If stuck, ask 1–2 shaping questions (problem, load, constraints) or give 2–3 contrasting options with what each costs—never a whole design.
-* **Read the code before judging:** inspect the files, tables, callers and ADRs in force. Launch `explorer` agents for more than a few files; never ask what the codebase already answers.
+* **Read the scope:** read the story plus any named PRD constraints (`C-n`) and `Non-goals` (ignore unrelated future `R-n` requirements), or start from their goal, brief, or notes.
+* **Inspect the codebase first:** read the relevant files, schemas, callers, and active ADRs before judging. Launch `explorer` agents in parallel when more than a few files are involved.
+* **Start from their approach:**
+  * If they pitched an approach, reflect it back in 2–3 lines using their own terms (without improving it) so they can confirm you heard right.
+  * If they haven't pitched yet—or asked you to design it—ask for their rough direction first. If they're stuck, ask 1–2 shaping questions (load, failure risk, constraints) or contrast 2–3 options with what each costs—never hand over a finished design.
 
-## Steer and stress-test
+## 2. Steer and stress-test
 
-Load [references/steering.md](references/steering.md) and track relevant design areas silently—steering organically as each area settles.
+Load [references/steering.md](references/steering.md) and track applicable design areas silently—never march through a checklist aloud.
 
-* **Raise 1–3 concrete points per turn, most serious first** (including choices that can't both hold):
-  * the failure case or side effect of their choice;
-  * why it matters (`AC-n`, `C-n` or plain engineering consequence);
-  * a cleaner option, if there is one—then let them decide.
-* **Be straight:** say plainly when part of the approach holds; invent no concerns and skip praise.
-* **Know when to branch:** suggest `spike` when an unknown needs running code to settle, and a walking skeleton + `harness` for Story #1 of a new product.
+* **Raise 1–3 concrete points per turn, most serious first** (including choices that contradict each other). For each point, state:
+  * the specific failure case or side effect of their choice;
+  * why it matters (`AC-n`, `C-n`, or concrete engineering impact);
+  * a cleaner alternative if one exists—then let them decide.
+* **Be direct:** say plainly when an approach holds; invent no filler concerns and skip praise.
+* **Branch when needed:** suggest `spike` when only running code can settle an unknown.
 
-## Hard-to-undo choices
+## 3. Protect hard-to-undo choices
 
-Spend your scrutiny here—not on easy-to-change details (data model, public interfaces, security boundaries, third-party APIs or first-of-its-kind stack choices).
+Spend scrutiny on one-way doors—data models, migrations, public interfaces, security boundaries, third-party APIs, and first-of-their-kind stack choices—not trivial implementation details.
 
-* **Call out hidden decisions:** when reviewing a written brief or plan, flag hard-to-undo choices it settled silently.
-* **Lay out options without anchoring:** give 2–3 options and what each gives up, then ask what they choose and why—withhold your pick unless asked.
-* **Record as each settles:** invoke `adr`, drafting its reasons from what they said here.
+* **Surface hidden decisions:** when reviewing a brief, story, or plan, flag every hard-to-undo choice it settled silently or left under assumptions.
+* **Present options without anchoring:** lay out 2–3 options and what each gives up, then ask what they choose and why. Withhold your own pick unless asked.
+* **Record as choices settle:** invoke `adr` as each hard-to-undo decision is made, drafting its rationale from what the person said here.
 
-## Wrap up
+## 4. Close and hand off
 
-* **Defend the top 3 assumptions (non-trivial designs):** before finalizing, ask the person to state or confirm in a few lines: (1) what breaks first under failure or load, (2) which invariant must never be violated, and (3) the main trade-off they would defend to a teammate. Skip on trivial single-file changes.
-* **Keep design notes ephemeral by default** using [references/design-note.md](references/design-note.md):
-  * *Single-story / solo or immediate build:* keep the concise summary inline, as an issue comment, or in `/tmp/<slug>-design.md` (passing its path to `building` or `pair-programming`)—do **not** commit point-in-time files under `docs/designs/` where they rot. Durable boundaries graduate into ADRs and executable tests.
-  * *Async team alignment / cross-cutting multi-story RFC:* produce the **Async team RFC** shape (with explicit open decisions and owners) to post on the issue/PR, or save under `docs/designs/<slug>.md` only when the team explicitly tracks RFCs there.
-* **Stage or commit new ADRs before worktree builds:** if any ADRs were written during this session and the next step is `building`, remind the person to commit them (or confirm passing their absolute paths into `building`) so isolated git worktrees and the final PR include them.
-* **Recommend the next step by risk and ownership:** `pair-programming` (risk-tiered steered loops) for walking skeletons, first-of-its-kind architecture, or tricky domain/concurrency/security logic on owned code; `building` for repeatable slices inside established rails or disposable apps; or pausing for async team review. Suggest `/clear` only before large or multi-part builds.
+* **Top-3 assumption check (non-trivial designs):** before wrapping up, ask the person to state or confirm in a few lines: (1) what breaks first under failure or load, (2) which invariant must never be violated, and (3) the main trade-off they would defend to a teammate. Skip on trivial single-file changes.
+* **Write an ephemeral design note (or async team RFC)** using [references/design-note.md](references/design-note.md):
+  * *Single story / immediate build (default):* keep the short summary inline, as an issue comment, or in `/tmp/<slug>-design.md` to pass to `pair-programming` or `building`—do not commit rotting point-in-time notes under `docs/designs/`.
+  * *Async team alignment / cross-cutting RFC:* add the async RFC decision block to post on the issue/PR (commit under `docs/designs/` only if the team explicitly tracks RFCs there).
+* **Recommend the next step:** `pair-programming` for walking skeletons, first-of-a-kind architecture, or tricky domain/concurrency/security logic on owned code; `building` for repeatable slices inside established rails or disposable apps; or pausing for async team feedback.

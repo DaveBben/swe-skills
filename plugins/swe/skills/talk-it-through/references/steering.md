@@ -1,49 +1,49 @@
 # Conversational steering guide
 
-Use this map to steer a design discussion from rough idea to stress-tested approach. Keep the design theirs: draw answers out of the person or group with concrete "what if" scenarios and named side effects—never fill in the design for them.
+Use this map to steer a design discussion from rough direction to stress-tested approach. Keep ownership with the person: probe with concrete "what if" cases and named trade-offs rather than filling in the design yourself.
 
 ## Rules of the room
 
-* **Size to the stakes.** A small feature on an existing service usually needs only problem/fit, shape and data, key failures and test boundaries. A new subsystem, external integration or one-way door warrants the full map. Never grill a small change on multi-region failover or monthly cloud bills.
-* **Track silently, steer organically.** Keep a quiet tally of which areas below apply, which are settled and which are still open. Never announce a checklist or march through headings in order. Follow what they just said—when they mention writing a row and sending a webhook, probe partial failure and duplicates right there. When one area settles, pivot naturally to the highest-risk open area next.
-* **Probe with concrete cases and side effects.** Skip vague questions ("what about failures?"). Ask about the specific crack in what they just proposed ("what happens if the webhook retries while the first worker is still committing `orders`?") and name what an option costs ("splitting this into its own service means two deploys and a cross-service rollback for every schema change").
-* **Surface contradictions and group splits.** Call out any two choices that can't both hold (an in-memory timer on a restarting host; "never send twice" beside "send first, record after"). When several people are designing together, name where two proposals assume different things rather than smoothing them over.
-* **Stop talking when only running code will tell.** When a question turns on live API behaviour, lock contention, real data shape or latency, suggest a `spike` rather than guessing.
+* **Size scrutiny to stakes:** a small change on an existing service needs only fit, shape/data, key failures, and test boundaries. Reserve the full map for new subsystems, external integrations, or one-way doors.
+* **Track silently, steer organically:** keep a quiet tally of which areas apply, which are settled, and which remain open. Follow what they just said—when they mention writing a row and sending a webhook, probe partial failure and duplicates right there. When one area settles, pivot naturally to the riskiest open area.
+* **Be concrete:** skip vague prompts ("what about errors?"). Point at the specific crack ("what happens if the webhook retries while the first worker is still committing `orders`?") and name what an alternative costs.
+* **Surface contradictions and team splits:** call out choices that cannot both hold (an in-memory timer on a restarting host; "never send twice" alongside "send first, record after"). When multiple people disagree silently, name the clash instead of smoothing it over.
+* **Stop talking when running code decides:** suggest `spike` whenever an answer depends on live API quirks, lock contention, real data shape, or performance.
 
 ## Design areas to track
 
-### 1. Problem, numbers and constraints (before technology)
-* **Solution looking for a problem:** technology named before what the system does, or a stack built for 100× the real load.
-* **Vague qualities:** "fast", "reliable" or "scalable" with no number. Ask what must feel instant vs. take seconds, expected load (reads vs. writes, peaks), acceptable downtime or data loss, and 1-year data growth.
-* **Wrong quality optimized:** chasing speed or scale where the real risk is correctness (billing, permissions, data integrity).
-* **Fit with what exists:** callers, existing rows, downstream readers and other repositories that must keep working; budget, deadline, team skills and legal limits (GDPR, HIPAA).
+### 1. Problem, numbers, and constraints
+* Technology picked before the problem, or architecture sized for 100× real load.
+* Unquantified qualities (`fast`, `reliable`, `scalable`): ask what must feel instant vs. take seconds, read/write peaks, acceptable data loss or downtime, and 1-year growth.
+* Optimizing speed or scale where the real risk is correctness (billing, permissions, integrity).
+* Existing callers, data, downstream consumers, deadlines, team skills, and legal limits (GDPR, HIPAA).
 
-### 2. Shape, boundaries and state
-* **Components and contracts:** what moves between parts, public API shape (errors, paging, idempotency, versioning), and build vs. buy.
-* **Coupling and team fit:** distributed monoliths (services sharing a DB, long synchronous chains, lockstep deploys), hidden shared libraries or caches, boundaries that cut across teams, and whether there is a seam for the requirement most likely to change.
-* **State transitions:** every state a request or record passes through, illegal transitions, and where each failure path lands. For a UI, empty, loading, error, partial, offline and accessibility states.
+### 2. Shape, boundaries, and state
+* Component responsibilities, public API shape (errors, paging, idempotency, versioning), and build vs. buy.
+* Coupling and team fit: shared DBs across services, long synchronous chains, lockstep deploys, and seams for the requirement most likely to change.
+* State machine: every valid state, illegal transitions, and where each failure path lands (for UIs: empty, loading, error, partial, offline, and accessibility states).
 
-### 3. Data, ownership and concurrency
-* **Single source of truth:** what is stored, where and in what shape; who owns writes (flag two writers on one table or file); tenant isolation; what deletes do and how long data is kept.
-* **Consistency and partial writes:** must it be consistent immediately or can it lag? What happens when write A commits and write B or an outside call fails, and who repairs it?
-* **Concurrency and time:** races, duplicate requests or messages, ordering, scheduled jobs firing twice, clock skew, time zones and daylight saving.
+### 3. Data, ownership, and concurrency
+* Single source of truth: what is stored, where, who owns writes (flag multiple writers on one table or file), tenant isolation, delete semantics, and retention.
+* Consistency and partial writes: immediate vs. eventual consistency, what happens when write A succeeds and write B or an external call fails, and how recovery works.
+* Concurrency and time: races, duplicate requests/messages, ordering, double-fired scheduled jobs, clock skew, time zones, and DST.
 
-### 4. Failures, limits and performance
-* **Every external or cross-process step:** timeouts, a dependency that slows instead of failing, partial runs, bad input, single points of failure, and what still works degraded.
-* **Backpressure and storms:** unbounded queues or retries, retry storms piling onto a struggling service, rate limiting and load shedding.
-* **Load shape and math:** what breaks first at 10× load; hot keys, top-of-the-hour bursts, one noisy customer; synchronous call chains multiplying latency and failure (four 99.9% calls ≈ 99.6%); hot paths, caches and how caches are invalidated.
+### 4. Failures, limits, and performance
+* Every external or cross-process call: timeouts, slow dependencies, partial runs, bad inputs, single points of failure, and degraded behavior.
+* Backpressure: unbounded queues or retries, retry storms, rate limiting, and load shedding.
+* Load math: what breaks first at 10× load, hot keys, top-of-the-hour bursts, noisy tenants, latency/failure multiplication across synchronous chains, and cache invalidation.
 
 ### 5. Security and privacy
-* **Access and trust boundaries:** where untrusted input enters and what validates it; authn/authz checked server-side where data is read; keeping customers' data apart.
-* **Secrets, personal data and abuse:** where secrets live and how keys rotate, encryption in transit and at rest, PII export/deletion/audit trails, and a quick threat check—who would abuse this, and how?
+* Trust boundaries: where untrusted input enters, server-side authn/authz at data read/write, and tenant isolation.
+* Secrets, PII, and abuse: secret storage and rotation, encryption, PII export/deletion/audit trails, and who could abuse the feature and how.
 
-### 6. Rollout, operations and cost
-* **Migrations and deploy order:** reversible migrations safe while the old code is still live, backfills, new config or secrets, feature flags, and which service deploys first.
-* **Rollback:** how to back out on day one, and what happens to data written in the meantime.
-* **Observability and ownership:** logs with no secrets or PII, metrics and alerts tied to stated targets, how someone debugs it at 3 a.m., who is on call, and what tools support needs to fix one broken account.
-* **Cost:** rough spend and what drives it—watch for per-event pricing on a chatty path or sudden free-tier cliffs.
+### 6. Rollout, operations, and cost
+* Reversible migrations safe while old code still runs, backfills, new config/secrets, feature flags, and deploy order.
+* Day-one rollback and what happens to data written before rollback.
+* Observability and support: secret-free/PII-free logs, metrics/alerts tied to targets, debugging at 3 a.m., on-call ownership, and support tooling.
+* Cost drivers: watch for per-event pricing on chatty paths or free-tier cliffs.
 
-### 7. Testing, verification and unknowns
-* **Proof boundaries:** the cheapest test level that fails on a wrong build for each rule, what is faked vs. real, load or contract tests where a number demands one, and what only a real device, service or live check can prove. For a web or UI change, ask what must be verified in a real rendered browser (layout, mobile viewport, click/submit/reload/multi-tab flows) rather than unit or HTTP-only checks.
-* **Fast inner-loop harness (especially on Story #1 or a repo lacking fast checks):** use the `harness` skill to agree `.swe.json`, one fast local check command, a quick `post_edit_cmd` hook, executable `C-n` fitness checks, `.worktreeinclude` for parallel worktrees, and a headless browser smoke check on web UIs.
-* **Risks and unknowns:** on any non-trivial change, zero named risks usually means an unexamined assumption. Record each open unknown with who owns finding out (or a `spike`).
+### 7. Verification and unknowns
+* Proof boundaries: cheapest test level per risk, what is real vs. faked, load/contract checks where numbers demand them, and browser/mobile checks for web UIs.
+* Fast local harness: on Story #1 or any repo lacking fast deterministic checks, plan to run `harness` alongside the first slice.
+* Open risks: on a non-trivial change, zero named risks usually signals an unexamined assumption. Assign each open unknown an owner or a `spike`.

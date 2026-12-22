@@ -4,7 +4,7 @@
 
 * **Skills:** `start` (manual front-door router), `prd`, `story`, `talk-it-through`, `adr`, `harness`, `pair-programming`, `building`, `bug`, `spike`.
 * **Agents:** `explorer`, `spike-runner`, `story-reviewer`, `code-writer`, `code-reviewer`, `test-reviewer`.
-* **Hooks:** `SessionStart`, `SubagentStart`, `PreToolUse`, `PostToolUse`, and `SubagentStop` (repo `.swe.json` config, auto-detected ADRs injected into sessions and subagents, read-only and secret/prod guards, optional post-edit lint/typecheck backpressure, and clean-handoff verification).
+* **Hooks:** `SessionStart`, `SubagentStart`, `PreToolUse`, `PostToolUse`, `Stop`, and `SubagentStop` (repo `.swe.json` config, auto-detected ADRs, shell-parsed read-only/secret/git/slopsquatting guards, pattern-based post-edit checks, tree-cached PR and opt-in turn-end gates with flake detection and optional cross-model `agy` review, and clean-handoff verification).
 
 ```bash
 claude plugin marketplace add DaveBben/swe-skills

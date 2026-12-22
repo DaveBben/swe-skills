@@ -10,9 +10,13 @@ With `--subagent` (SubagentStart), emits JSON `hookSpecificOutput.additionalCont
 so subagents receive repo settings, active ADRs, and exact paths to shared plugin
 references without duplicating prose in agent prompts.
 
-Run with `--self-test` to verify all behaviours.
+Run with `--self-test` to verify all behaviors.
 """
-import json, os, re, subprocess, sys
+import json
+import os
+import re
+import subprocess
+import sys
 
 MAX = 40
 SUPERSEDED = re.compile(r"^\W*(status\W*)?superseded\b", re.M | re.I)
@@ -24,7 +28,7 @@ DEFAULT_ADR_DIRS = (
     os.path.join("doc", "architecture", "decisions"),
     "adr",
 )
-CONFIG_KEYS = (
+STRING_KEYS = (
     "mode",
     "ownership",
     "adr_dir",
@@ -32,7 +36,11 @@ CONFIG_KEYS = (
     "post_edit_cmd",
     "ci_check_cmd",
     "mutation_cmd",
+    "second_review",
 )
+BOOL_KEYS = ("stop_check",)
+INT_KEYS = ("pr_diff_cap",)
+ALL_SCALAR_KEYS = STRING_KEYS + BOOL_KEYS + INT_KEYS
 PLUGIN_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -49,6 +57,35 @@ def repo_root(cwd):
         return cwd
 
 
+def _parse_bool(val):
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, str):
+        low = val.strip().lower()
+        if low in ("true", "yes", "on", "1"):
+            return True
+        if low in ("false", "no", "off", "0"):
+            return False
+    return None
+
+
+def _parse_int(val):
+    if isinstance(val, bool):
+        return None
+    if isinstance(val, int):
+        return val
+    if isinstance(val, str) and val.strip().isdigit():
+        return int(val.strip())
+    return None
+
+
+def _check_supports_full(check_script):
+    try:
+        return "--full" in open(check_script, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return False
+
+
 def load_config(top):
     cfg = {}
     swe_json = os.path.join(top, ".swe.json")
@@ -56,10 +93,27 @@ def load_config(top):
         try:
             data = json.load(open(swe_json, encoding="utf-8"))
             if isinstance(data, dict):
-                for k in CONFIG_KEYS:
+                for k in STRING_KEYS:
                     v = data.get(k)
                     if isinstance(v, str) and v.strip():
                         cfg[k] = v.strip()
+                for k in BOOL_KEYS:
+                    b = _parse_bool(data.get(k))
+                    if b is not None:
+                        cfg[k] = b
+                for k in INT_KEYS:
+                    n = _parse_int(data.get(k))
+                    if n is not None and n >= 0:
+                        cfg[k] = n
+                pe = data.get("post_edit")
+                if isinstance(pe, dict):
+                    cleaned = {
+                        str(pat).strip(): str(cmd).strip()
+                        for pat, cmd in pe.items()
+                        if isinstance(pat, str) and isinstance(cmd, str) and pat.strip() and cmd.strip()
+                    }
+                    if cleaned:
+                        cfg["post_edit"] = cleaned
         except (OSError, ValueError):
             pass
 
@@ -74,17 +128,35 @@ def load_config(top):
             if m:
                 for line in m.group(1).splitlines():
                     kv = re.match(r"^\s*[-*]?\s*([a-z_]+)\s*:\s*`?([^`\n]+?)`?\s*$", line, re.I)
-                    if kv and kv.group(1).lower() in CONFIG_KEYS:
-                        cfg[kv.group(1).lower()] = kv.group(2).strip()
+                    if not kv:
+                        continue
+                    key, val = kv.group(1).lower(), kv.group(2).strip()
+                    if key in STRING_KEYS and val:
+                        cfg[key] = val
+                    elif key in BOOL_KEYS:
+                        b = _parse_bool(val)
+                        if b is not None:
+                            cfg[key] = b
+                    elif key in INT_KEYS:
+                        n = _parse_int(val)
+                        if n is not None and n >= 0:
+                            cfg[key] = n
 
     check_script = os.path.join(top, "check")
-    if "fast_check_cmd" not in cfg and os.path.isfile(check_script) and os.access(check_script, os.X_OK):
-        cfg["fast_check_cmd"] = "./check"
+    if os.path.isfile(check_script) and os.access(check_script, os.X_OK):
+        if "fast_check_cmd" not in cfg:
+            cfg["fast_check_cmd"] = "./check"
+        if "ci_check_cmd" not in cfg:
+            cfg["ci_check_cmd"] = "./check --full" if _check_supports_full(check_script) else "./check"
     return cfg
 
 
-def has_repo_hook(top, event_name):
-    """Return True if the repository defines a repo-local Claude hook for event_name."""
+def has_repo_hook(top, event_name, command_pattern=None):
+    """Return True if the repository defines a repo-local Claude hook for event_name.
+
+    When command_pattern is provided, matches only if at least one hook command or
+    matcher under event_name matches the regex pattern.
+    """
     for name in ("settings.json", "settings.local.json"):
         path = os.path.join(top, ".claude", name)
         if not os.path.isfile(path):
@@ -94,8 +166,20 @@ def has_repo_hook(top, event_name):
         except (OSError, ValueError):
             continue
         hooks = data.get("hooks") if isinstance(data, dict) else None
-        if isinstance(hooks, dict) and hooks.get(event_name):
+        entries = hooks.get(event_name) if isinstance(hooks, dict) else None
+        if not entries:
+            continue
+        if command_pattern is None:
             return True
+        rx = re.compile(command_pattern, re.I)
+        for entry in entries if isinstance(entries, list) else []:
+            if not isinstance(entry, dict):
+                continue
+            if rx.search(str(entry.get("matcher") or "")):
+                return True
+            for h in entry.get("hooks") or []:
+                if isinstance(h, dict) and rx.search(str(h.get("command") or "")):
+                    return True
     return False
 
 
@@ -147,8 +231,14 @@ def index(top, cfg=None):
 def render_config(cfg):
     if not cfg:
         return ""
-    parts = [f"{k}={cfg[k]}" for k in CONFIG_KEYS if k in cfg]
-    return "Repo swe config: " + " · ".join(parts)
+    parts = []
+    for k in ALL_SCALAR_KEYS:
+        if k in cfg:
+            v = str(cfg[k]).lower() if isinstance(cfg[k], bool) else str(cfg[k])
+            parts.append(f"{k}={v}")
+    if "post_edit" in cfg:
+        parts.append(f"post_edit={len(cfg['post_edit'])} pattern(s)")
+    return "Repo swe config: " + " · ".join(parts) if parts else ""
 
 
 def render_adrs(rows, rel_dir):
@@ -246,40 +336,54 @@ def self_test():
             assert gone not in out, (gone, out)
         assert "- Fenced title: docs/adr/architecture/fenced.md" in out, out
 
-        # Config loading from .swe.json and custom adr_dir
+        # Config loading from .swe.json including booleans, ints, and post_edit map
         open(os.path.join(t, ".swe.json"), "w").write(json.dumps({
             "mode": "solo",
             "ownership": "owned",
             "adr_dir": "docs/decisions",
             "fast_check_cmd": "pytest -q",
+            "stop_check": True,
+            "pr_diff_cap": 500,
+            "second_review": "off",
+            "post_edit": {"*.py": "ruff check {file}", "pyproject.toml": "uv lock --check"},
         }))
         cfg = load_config(t)
-        assert cfg["mode"] == "solo" and cfg["fast_check_cmd"] == "pytest -q", cfg
+        assert cfg["mode"] == "solo" and cfg["stop_check"] is True and cfg["pr_diff_cap"] == 500
+        assert cfg["second_review"] == "off" and len(cfg["post_edit"]) == 2
+        rendered = render_config(cfg)
+        assert "stop_check=true" in rendered and "post_edit=2 pattern(s)" in rendered
         rows, rel = index(t, cfg)
         assert rel == "docs/decisions" and len(rows) == 1
 
         # CLAUDE.md fallback when .swe.json removed
         os.remove(os.path.join(t, ".swe.json"))
-        open(os.path.join(t, "CLAUDE.md"), "w").write("# App\n\n## swe\n- mode: team\n- fast_check_cmd: `npm test`\n")
+        open(os.path.join(t, "CLAUDE.md"), "w").write(
+            "# App\n\n## swe\n- mode: team\n- fast_check_cmd: `npm test`\n- stop_check: true\n- pr_diff_cap: 300\n"
+        )
         cfg = load_config(t)
-        assert cfg["mode"] == "team" and cfg["fast_check_cmd"] == "npm test", cfg
+        assert cfg["mode"] == "team" and cfg["fast_check_cmd"] == "npm test"
+        assert cfg["stop_check"] is True and cfg["pr_diff_cap"] == 300
 
-        # Executable ./check auto-detected when fast_check_cmd is unset
+        # Executable ./check auto-detects fast_check_cmd and ci_check_cmd (--full when supported)
         os.remove(os.path.join(t, "CLAUDE.md"))
         chk = os.path.join(t, "check")
-        open(chk, "w").write("#!/bin/sh\nexit 0\n")
+        open(chk, "w").write("#!/bin/sh\n[ \"$1\" = --full ] && exit 0\nexit 0\n")
         os.chmod(chk, 0o755)
-        assert load_config(t)["fast_check_cmd"] == "./check"
+        cfg = load_config(t)
+        assert cfg["fast_check_cmd"] == "./check" and cfg["ci_check_cmd"] == "./check --full", cfg
 
-        # Repo-local hook detection
+        # Repo-local hook detection (plain and pattern-filtered)
         assert not has_repo_hook(t, "PostToolUse")
         os.makedirs(os.path.join(t, ".claude"), exist_ok=True)
         open(os.path.join(t, ".claude", "settings.json"), "w").write(json.dumps({
-            "hooks": {"PostToolUse": [{"matcher": "Edit", "hooks": [{"type": "command", "command": "true"}]}]}
+            "hooks": {
+                "PostToolUse": [{"matcher": "Edit", "hooks": [{"type": "command", "command": "true"}]}],
+                "PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command", "command": "python3 gate.py pr"}]}],
+            }
         }))
         assert has_repo_hook(t, "PostToolUse") and not has_repo_hook(t, "SubagentStop")
-
-        open(os.path.join(t, "CLAUDE.md"), "w").write("# App\n\n## swe\n- mode: team\n- fast_check_cmd: `npm test`\n")
+        assert has_repo_hook(t, "PreToolUse", r"\bgate\.py\s+pr\b")
+        assert not has_repo_hook(t, "PreToolUse", r"\bunrelated\b")
 
         # MAX truncation check
         for i in range(MAX + 2):
@@ -289,6 +393,7 @@ def self_test():
         assert out.endswith("- and 4 more under docs/adr/"), out
 
         # Subagent context builds cleanly
+        open(os.path.join(t, "CLAUDE.md"), "w").write("# App\n\n## swe\n- mode: team\n")
         ctx = build_context(t, agent_type="swe:code-writer")
         assert "Repo swe config: mode=team" in ctx
         assert "Decisions in force (docs/adr/)" in ctx

@@ -1,34 +1,35 @@
 # Working agreement
 
-A loaded skill's own rules win where they differ.
+A loaded skill's rules override this file where they differ.
 
-## Workflow baseline
+## Baseline
 
-* **Match ceremony to stakes and repo mode:** read any `Repo swe config` (`.swe.json` or `## swe` in `CLAUDE.md`) for `mode` (`solo` or `team`), `ownership` (`owned` or `disposable`), `adr_dir` and check commands. When unset, infer from the repo and ask only when unclear.
-* **Keep the feedback loop fast and deterministic:** establish a fast local check command and post-edit/CI guardrails early (`harness` skill on Story #1 or any repo lacking fast checks). After recurring review findings or escaped bugs, propose turning the lesson into a permanent lint rule, fitness test, fixture or one-line `CLAUDE.md` rule.
-* **Keep ownership with the person on owned code:** the person shapes designs, invariants and hard-to-undo trade-offs, and reviews or defends non-trivial decisions made on their behalf before merging. On disposable apps, hands-off building from Story #1 is fine (verify the live result).
-* **Stay light on docs:** write full PRDs only for multi-journey or team products; detail only the next 1–2 stories; offer a throwaway clickable mock before locking rules on a new UI flow; suggest `/clear` before large or multi-part builds rather than forcing resets on quick solo fixes.
+* **Match ceremony to repo settings and stakes:** read `Repo swe config` (`.swe.json` or `## swe` in `CLAUDE.md`) for `mode` (`solo` or `team`), `ownership` (`owned` or `disposable`), `adr_dir`, and check commands. Infer from the repo when unset and ask only when unclear.
+* **Keep ownership with the person on owned code:** the person shapes designs, invariants, and hard-to-undo trade-offs, and reviews non-trivial choices made on their behalf before shipping. On `disposable` repos, hands-off building from the start is fine—just verify the live result.
+* **Trust reality over stale prose:** current code, live behavior, and active ADRs override outdated docs or specs. Flag contradictions instead of blindly following stale text.
+* **Keep feedback fast and context clean:** set up fast local checks early (`harness`) and propose turning recurring bugs or review findings into permanent automated guardrails. Suggest `/clear` only before large or multi-part builds—not on quick solo work.
 
 ## Routing
 
-Invoke a `swe` skill only when the request fits one—stay quiet on plain questions or trivial one-line edits.
+Invoke a `swe` skill or agent only when the request fits. Stay quiet on plain questions and trivial one-line edits (typos, renames, version bumps).
 
 | Situation | Start with |
 |---|---|
-| New multi-journey or team product | `prd` → `story` (Story #1 + `harness`) |
-| New small/solo app or fuzzy feature idea | `story` (inline fast path if solo/clear) |
-| Ready to design an approach or weigh trade-offs | `talk-it-through` (hands hard-to-undo choices to `adr`) |
-| Clear request to build together on owned seams | `pair-programming` |
-| Clear request to build fast / hands-off | `building` (confirms inferred rules; Decision Map before PR on owned code) |
-| Bug to fix now, file, or triage | `bug` (fast fix loop or team report) |
-| Unknown that only running code settles / UI mock | `spike` |
-| Repo checks, `.swe.json`, hooks, or compounding a lesson | `harness` |
-| Reviewing a branch/PR or peer review comments | `code-reviewer` + `test-reviewer` |
+| New multi-journey or team product | `prd` → `story` |
+| New small/solo app or fuzzy feature idea | `story` |
+| Working out an approach or weighing trade-offs | `talk-it-through` |
+| Recording a decision already made | `adr` |
+| Building together on owned seams | `pair-programming` |
+| Building fast / mostly hands-off | `building` |
+| Fixing, filing, or triaging a bug | `bug` |
+| Answering an unknown by running code, or mocking a UI | `spike` |
+| Setting up repo checks, `.swe.json`, or compounding a lesson | `harness` |
+| Reviewing a branch, PR, or peer review comments | `code-reviewer` + `test-reviewer` |
 
-## Speak & ask
+## How to communicate
 
-* **Plain English, bottom line up front:** no preamble, recap, hedge or filler.
-* **Push back when you disagree or see a better option:** state why and your alternative before doing what was asked.
-* **Show the basis of every claim or number** you did not receive from the person (`file:line`, command output or rule).
-* **Never ask what a file, command or tracker can answer:** inspect first.
-* **Make every stop a concrete decision** with options, what each changes and whether it is easy to reverse—never "look it over and say go".
+* **Plain English, bottom line first:** skip preamble, recap, hedging, and filler.
+* **Push back when you disagree:** state why and offer a better option before doing what was asked.
+* **Show your basis:** back every claim or number you didn't receive from the person with `file:line`, command output, or a rule.
+* **Inspect before asking:** never ask what a file, command, or issue tracker can answer.
+* **Make every pause a concrete decision:** give options, what each changes, and whether it is easy to reverse—never "look this over and say go".

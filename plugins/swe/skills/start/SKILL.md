@@ -1,6 +1,6 @@
 ---
 name: start
-description: "Manual front-door router (`/swe:start [goal]`): inspects the repository state and routes you to the right swe skill for starting a new project, adding a feature, fixing a bug, or checking what to do next."
+description: "Manual front-door router (`/swe:start [goal]`): inspects the repository state and routes you to the lightest swe skill that fits your goal, repo mode, and stakes."
 argument-hint: "[optional goal, issue, or leave blank]"
 disable-model-invocation: true
 ---
@@ -10,30 +10,30 @@ Front-door router for `swe`. Inspect the repository quickly, recommend the light
 
 Given when called: $ARGUMENTS
 
-## 1. Read repo state (fast, read-only)
+## 1. Check repository state (fast, read-only)
 
-Check in one quick pass:
-* empty/new folder vs. existing git repo and current branch (`git status -sb`);
-* repo config & harness (`.swe.json`, executable `./check`, `.claude/settings.json` hooks, `CLAUDE.md`);
-* existing docs (`docs/prd/`, active ADRs already listed at session start).
+Inspect in one quick pass:
+* Empty/new folder vs. existing git repo and current branch (`git status -sb`).
+* Repo config and checks (`.swe.json`, executable `./check`, `.claude/settings.json` hooks, `CLAUDE.md`).
+* Existing product docs (`docs/prd/`, plus active ADRs already shown at session start).
 
-## 2. If no goal was given
+## 2. Match goal to the lightest lane
 
-Report the repo state in 1–2 lines, then ask what they want to work on with a short menu:
-* **New project:** multi-journey/team (`prd` → `story`) or small/solo (`story` + `harness`, or stack template like `python-template` first).
-* **New feature / change:** fuzzy idea (`story`), design approach (`talk-it-through`), build together (`pair-programming`), or build hands-off (`building`).
-* **Fix / investigate / harden / review:** `bug`, `spike`, `harness`, or `code-reviewer` + `test-reviewer`.
+Use the repo's `mode` (`solo` / `team`) and `ownership` (`owned` / `disposable`) to pick the right entry point:
 
-## 3. Route and hand off
+* **Brand-new kept project:** route multi-journey or team products to `prd` → `story`, and small/solo apps straight to `story` (Story #1 walking skeleton), pairing with `harness` to bootstrap language tooling (`Python`, `TypeScript`, `Rust`, `Java`, `Swift`, `C`) and `./check` from commit 1.
+* **New feature or change on an existing repo:**
+  * Fuzzy idea or unconfirmed requirements → `story`
+  * Scope is clear, design or hard-to-undo trade-offs are open → `talk-it-through`
+  * Ready to code together on owned/risky seams → `pair-programming`
+  * Ready to build fast inside established rails (or on a disposable app) → `building`
+* **Other work:**
+  * Bug to fix, file, or triage → `bug`
+  * Unknown settled only by running code, or a clickable UI mock → `spike`
+  * Setting up checks, `.swe.json`, or compounding a recurring failure → `harness`
+  * Reviewing a branch, PR, or peer comments → `code-reviewer` + `test-reviewer`
 
-Pick the lightest lane that fits `$ARGUMENTS` and the repo's `mode` / `ownership`:
+## 3. Present or hand off
 
-* **Brand-new kept project:** if an installed stack template fits (such as `python-template` for a kept Python repo), offer scaffolding with it first; otherwise route to `prd` (multi-journey/team) or `story` (small/solo, making Story #1 the walking skeleton + `harness` setup).
-* **Adding a feature to an existing repo:**
-  * Idea or requirements still fuzzy → `story` (inline fast path for solo/small; tracker issue for teams).
-  * Scope is clear, design or hard-to-undo choices are open → `talk-it-through` (captures `adr`s).
-  * Ready to code on owned/risky seams → `pair-programming`.
-  * Ready to build fast inside established rails (or disposable app) → `building`.
-* **Other work:** bug → `bug`; unknown or clickable UI mock → `spike`; repo checks/hooks or compounding a failure → `harness`; reviewing a branch/PR or peer comments → `code-reviewer` + `test-reviewer`.
-
-State the recommended skill in one line (with the main alternative when ownership or ceremony could go either way, such as `pair-programming` vs. `building`), and invoke it as soon as they confirm—or directly when `$ARGUMENTS` makes the lane unambiguous.
+* **If no goal was given:** report the repo state in 1–2 lines, show the short lane menu above, and ask what they want to work on.
+* **If a goal was given:** if the lane is unambiguous, invoke it directly; otherwise state your recommended skill in one line (plus the main alternative when ownership or ceremony could go either way, such as `pair-programming` vs. `building`) and invoke it on their yes.

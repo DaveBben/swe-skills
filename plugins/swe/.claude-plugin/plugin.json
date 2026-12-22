@@ -1,7 +1,7 @@
 {
   "name": "swe",
   "version": "0.16.0",
-  "description": "Build software you can own at agentic speed—solo or on a team: fast verified agent loops paired with deterministic harness hooks and active human decision ownership. Includes 10 skills (start, prd, story, talk-it-through, adr, harness, pair-programming, building, bug, spike), 6 bounded agents (explorer, spike-runner, story-reviewer, code-writer, code-reviewer, test-reviewer), and lifecycle hooks (SessionStart, SubagentStart, PreToolUse, PostToolUse, SubagentStop) for repo config, active ADRs, read-only/secret guards, post-edit checks, and clean handoffs.",
+  "description": "Build software you can own at agentic speed—solo or on a team: fast verified agent loops paired with deterministic multi-language harness packs, lifecycle hooks, and active human decision ownership. Includes 10 skills (start, prd, story, talk-it-through, adr, harness with Python/TypeScript/Rust/Java/Swift/C packs, pair-programming, building, bug, spike), 6 bounded agents (explorer, spike-runner, story-reviewer, code-writer, code-reviewer, test-reviewer), and lifecycle hooks (SessionStart, SubagentStart, PreToolUse, PostToolUse, Stop, SubagentStop) for repo config, active ADRs, safety/slopsquatting guards, pattern post-edit checks, PR/turn gates, and clean handoffs.",
   "license": "MIT",
   "author": {
     "name": "DaveBben"

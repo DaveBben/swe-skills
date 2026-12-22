@@ -24,11 +24,11 @@ Start a new session or run `/reload-plugins`.
 | **Scope a feature or small app** | `/swe:story` or *"let's scope X"* | Idea, ticket, or PRD | Thin vertical slice with executable `AC-n` scenarios (inline for solo; tracker issue for teams) |
 | **Design the approach** | `/swe:talk-it-through` or *"poke holes in my design"* | Your rough approach + story/goal | Stress-tested design, top-3 assumption defense, ADRs for hard-to-undo choices, ephemeral design note (or async team RFC) |
 | **Record a hard-to-undo decision** | `/swe:adr` or *"record why we chose X over Y"* | Choice + your rationale/trade-off | `<adr_dir>/<name>.md` with your reasons + executable `Detector` check |
-| **Set up fast checks / compound a lesson** | `/swe:harness` or *"set up the repo harness"* | Existing repo (or recurring bug/review lesson) | `.swe.json`, fast/CI check commands, optional post-edit hook, `.worktreeinclude`, executable `C-n`/ADR checks |
+| **Set up language checks / compound a lesson** | `/swe:harness` or *"set up the repo harness"* | New or existing repo (Python, TypeScript, Rust, Java, Swift, C) or recurring bug/review lesson | `./check` (`--full`), language linters/types/architecture checks (incl. Python `.semgrep/` & `conftest.py`), `.swe.json`, `.worktreeinclude` |
 | **Build together & own risky seams** | `/swe:pair-programming <issue or path>` | Story, PRD, or change goal | Fast autonomous loops on plumbing + human-generated invariants/logic on tight seams, live check, stakes-gated review, branch/PR |
 | **Build fast / mostly hands-off** | `/swe:building <issue, path, or request>` | Story, doc, or plain request | Confirmed `AC-n`, parallel/single-part build, CI-parity checks, `code-reviewer` + `test-reviewer`, pre-PR **Decision Map** (owned code), verified branch or PR with **Proof & evidence** |
 | **Reproduce, fix, or file a bug** | `/swe:bug` or *"fix/file bug: X"* | Symptom, repro clue, or backlog | Deterministic failing repro → immediate fix + harness guardrail (solo/now) OR structured bug ticket/triage (team/later) |
-| **Test an unknown or mock a UI** | `/swe:spike` or *"try whether X works"* | Question + pass/fail bar (or UI flow) | Measured answer in scratch dir (never merged); sanitized third-party API traces saved as reusable local test fixtures |
+| **Test an unknown or mock a UI** | `/swe:spike` or *"try whether X works"* | Question + pass/fail bar (or UI flow) | Measured answer in scratch dir (never merged); sanitized third-party API traces saved for recorded local fakes |
 | **Review any branch/PR or peer comments** | *"review this PR"* / *"help respond to these review comments"* | Branch/PR (spec optional) | `code-reviewer` + `test-reviewer` findings proven against code/tests, or accept/push-back guidance for teammate comments |
 
 ---
@@ -38,10 +38,9 @@ Start a new session or run `/reload-plugins`.
 ### 1. Greenfield project (new repo)
 
 **Small or solo app** (skip the PRD):
-1. **Scaffold (optional):** if you use a stack template (e.g. `python-template`), run it first so `./check` and language hooks are wired from commit 1.
-2. **Story #1 (walking skeleton):** run `/swe:story` → confirm 2–4 inline scenarios for the thinnest end-to-end vertical slice (plus a throwaway clickable UI mock via `/swe:spike` first if building a new UI). Leave later features as one-line draft titles.
-3. **Design & rails:** run `/swe:talk-it-through` if there are real architectural seams (records key choices as ADRs), then `/swe:harness` if you don't already have `.swe.json` or `./check`.
-4. **Build Story #1:** run `/swe:pair-programming` on owned code (or `/swe:building` from Story #1 on a disposable app) → **try the live app**, revise your draft titles, then ship repeatable later slices fast via `/swe:building`.
+1. **Story #1 (walking skeleton) + harness:** run `/swe:story` → confirm 2–4 inline scenarios for the thinnest end-to-end vertical slice (plus a throwaway clickable UI mock via `/swe:spike` first if building a new UI), and run `/swe:harness` to set up your language's `./check`, linters, types, and `.swe.json` from commit 1. Leave later features as one-line draft titles.
+2. **Design (if needed):** run `/swe:talk-it-through` when there are real architectural seams (records key choices as ADRs).
+3. **Build Story #1:** run `/swe:pair-programming` on owned code (or `/swe:building` from Story #1 on a disposable app) → **try the live app**, revise your draft titles, then ship repeatable later slices fast via `/swe:building`.
 
 **Multi-journey or team product:**
 1. Run `/swe:prd` → outputs `docs/prd/<slug>.md` (validated by a read-only `explorer` fresh-reader check).
@@ -86,21 +85,30 @@ Created by `/swe:harness` (or place a `## swe` bullet list in `CLAUDE.md`). Ever
   "ownership": "owned",
   "adr_dir": "docs/adr",
   "fast_check_cmd": "./check",
-  "post_edit_cmd": "ruff check {file}",
   "ci_check_cmd": "./check --full",
-  "mutation_cmd": "uv run mutmut run"
+  "post_edit": {
+    "*.py": "ruff check --fix --ignore F401 {file} && ruff format {file} && ruff check --ignore F401 {file}",
+    "pyproject.toml": "uv lock --check"
+  },
+  "mutation_cmd": "uv run mutmut run",
+  "stop_check": false,
+  "second_review": "agy",
+  "pr_diff_cap": 400
 }
 ```
 
-* Executable `./check` at the repo root is auto-detected as `fast_check_cmd` automatically.
-* If your repo already defines repo-local `PostToolUse` or `SubagentStop` hooks in `.claude/settings.json` (for example from a stack template like `python-template`), `swe` automatically defers to them so checks never run twice.
+* An executable `./check` at the repo root is auto-detected for `fast_check_cmd` (`./check`) and `ci_check_cmd` (`./check --full` when supported).
+* `stop_check` defaults to `false` (opt-in turn-end gating so deliberate red-test pauses while pairing aren't blocked). `second_review` defaults to `"agy"` when installed on `PATH` (set `"off"` or `GATE_REVIEW=off` to disable).
+* If a repo already defines its own repo-local hooks in `.claude/settings.json`, `swe` automatically defers to them so checks never run twice.
 
 ---
 
 ## What runs automatically in the background
 
 * **Session & subagent hooks (`SessionStart`, `SubagentStart`):** load the routing table, `.swe.json`, auto-detected active ADRs (`docs/adr`, `doc/adr`, `docs/decisions`, `adr`), and shared reference paths into both your session and launched subagents.
-* **Guardrails (`PreToolUse`, `PostToolUse`, `SubagentStop`):** enforce read-only agents, block `.env` secrets, force-pushes to `main`, destructive infra commands, and `--no-verify`/`SKIP=` hook bypasses; run optional `post_edit_cmd`; verify clean worktrees and probe-worktree cleanup before subagents stop.
+* **Safety guard (`PreToolUse` — `guard.py`):** parses commands through shell wrappers (`env`, `bash -c`, `eval`, `xargs`, `find -exec`, `uv run`) to enforce read-only agents, block `.env` secrets, blanket `git add -A/.`, force-pushes to `main`, `--no-verify`/`SKIP=`/`core.hooksPath` hook bypasses, destructive infra commands, `pip install` in `uv` repos, and `uv add` PyPI slopsquatting.
+* **PR & turn-end gates (`PreToolUse` PR, opt-in `Stop`, `SubagentStop` — `gate.py`, `subagent_stop.py`):** SHA-1 tree-state cached `./check` runs with flaky-test detection, clean worktree & probe-worktree verification, PR diff-size and multi-language check-suppression warnings, surviving-mutant reporting, and optional once-per-branch cross-model review (`agy`).
+* **Post-edit backpressure (`PostToolUse` — `post_edit_check.py`):** runs matching `.swe.json` `post_edit` glob rules (or `post_edit_cmd`) on edited repo files.
 * **Bounded agents (`maxTurns` set on all 6):** `explorer` (fact lookups + Ownership Map mode), `spike-runner`, `story-reviewer`, `code-writer` (green bisect-safe commits + 3-attempt stuck-loop breaker), `code-reviewer`, and `test-reviewer` (post-failure state focus + diff-scoped mutation testing).
 * **Voice:** run `/voice` (or `/voice tap`) in Claude Code to talk through designs hands-free.
 
