@@ -53,7 +53,7 @@ Before read-back, scan every scenario for wording that two builders could interp
 
 ## Scenario template
 
-Keep scenarios short, concrete, and free of implementation details. Never renumber `AC-n` IDs once tests reference them; use a markdown table when one rule has several input/output rows.
+Keep scenarios short, concrete, and free of implementation details. Treat this note as ephemeral working alignment—once implemented, the automated tests are the permanent spec. Use a markdown table when one rule has several input/output rows.
 
 ```markdown
 # <Slice title>

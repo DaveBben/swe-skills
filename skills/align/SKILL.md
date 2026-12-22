@@ -20,7 +20,7 @@ Turn a rough idea into a concrete, testable contract for **one thin vertical sli
 
 ## 1. Inspect reality first
 
-Read existing code, `README.md`, and `SPEC.md` before asking questions. On an existing product, check how the journey behaves today, who depends on it, and what real data looks like. If an unknown blocks alignment (API behavior, feasibility, or a non-obvious UI flow), run a quick throwaway **spike** in a scratch directory—answer the question with a small runnable test or clickable mock, keep the learning, and discard the spike code.
+Read existing code and `README.md` before asking questions. On an existing product, check how the journey behaves today, who depends on it, and what real data looks like. If an unknown blocks alignment (API behavior, feasibility, or a non-obvious UI flow), run a quick throwaway **spike** in a scratch directory—answer the question with a small runnable test or clickable mock, keep the learning, and discard the spike code.
 
 ## 2. Slice vertically
 
@@ -40,9 +40,9 @@ Follow the interview habits and 10 edge probes in [references/edge-cases.md](ref
 * Batch 2–3 related edge questions with a **recommended default** worded so "yes" accepts it, stating what the alternative changes.
 * Ask *"what could go badly a month after launch?"* before finalizing.
 
-## 4. Draft the alignment artifact
+## 4. Draft the alignment contract
 
-Write the slice inline in chat or to `SPEC.md` using the template in [references/edge-cases.md](references/edge-cases.md):
+Write the slice inline in chat (or as an ephemeral scratch note / PR description—let passing tests become the permanent spec instead of maintaining a drifting `SPEC.md`) using the template in [references/edge-cases.md](references/edge-cases.md):
 
 * **Goal:** one sentence stating who gets what outcome.
 * **Constraints (optional):** 1–4 merge-checkable limits (e.g., mobile layout, hard latency, no user accounts) that feed directly into `harness`.

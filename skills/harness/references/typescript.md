@@ -1,60 +1,60 @@
 # TypeScript harness
 
-Strict TypeScript verification stack covering formatting, linting, strict compiler checks, dependency boundaries, dead-code/unused-dependency detection, deterministic tests, browser E2E checks, secret/vulnerability auditing, load-based flake detection, and diff-scoped mutation testing.
+Two-tier TypeScript verification stack: a fast **Day-1 baseline** (<10 s) for solo apps and new repos, plus **Hardening** checks to add once the codebase earns them.
 
-## 1. Core toolchain
+Use the repo's existing package manager (`pnpm`, `npm`, or `bun`; default `pnpm` on greenfield repos with a committed lockfile).
 
-Use the repo's existing package manager (`pnpm`, `npm`, or `bun`; default `pnpm` on greenfield repos with a committed lockfile):
+## 1. Day-1 baseline (start here)
 
-* **Compiler (`tsconfig.json`):** strict mode with zero implicit gaps:
+Keep the inner loop fast and low-friction:
+
+* **Compiler (`tsconfig.json`):** solid strictness without fighting React/ORM/schema libraries:
   ```json
   {
     "compilerOptions": {
       "strict": true,
       "noUncheckedIndexedAccess": true,
-      "exactOptionalPropertyTypes": true,
-      "noImplicitOverride": true,
       "noFallthroughCasesInSwitch": true,
       "noImplicitReturns": true,
-      "noPropertyAccessFromIndexSignature": true,
       "verbatimModuleSyntax": true,
       "isolatedModules": true,
       "noEmit": true
     }
   }
   ```
-* **Lint & format:** prefer **Biome** (`biome check`, single fast Rust binary) on greenfield repos; keep **ESLint (flat config + `typescript-eslint` strictTypeChecked)** + **Prettier** when already installed or when framework plugins (React, Next.js, Vue) require ESLint rules.
-  * Ban `@ts-ignore`, `@ts-nocheck`, `any` (`noExplicitAny` / `@typescript-eslint/no-explicit-any`), floating promises (`no-floating-promises`), `console.log` in library code, and skipped tests (`noSkippedTests` / `vitest/no-disabled-tests`).
-* **Architectural boundaries (`dependency-cruiser`):** define forbidden cross-layer imports and zero circular dependencies in `.dependency-cruiser.cjs`, naming each rule in plain English so failures explain the contract broken.
-* **Dead code & unused deps (`knip`):** catches unused files, exports, types, and `package.json` dependencies in one fast pass.
+* **Lint & format:** prefer **Biome** (`biome check`, single fast Rust binary) on greenfield repos; keep **ESLint (flat config + `typescript-eslint`) + Prettier** when already installed or when framework plugins (React, Next.js, Vue) require ESLint rules.
+  * Ban `@ts-ignore`, `@ts-nocheck`, `any` (`noExplicitAny`), floating promises (`no-floating-promises`), and skipped tests (`noSkippedTests` / `vitest/no-disabled-tests`).
 * **Testing (`vitest`):**
-  * Enable `sequence: { shuffle: true }`, strict `testTimeout` (e.g., `2000` ms for unit tests), branch coverage threshold (`thresholds: { branches: 85, lines: 90 }`, ratcheted upward), and block accidental outbound HTTP (e.g., `msw` with `onUnhandledRequest: 'error'` or `undici` MockAgent).
-  * Property-based tests: `fast-check` (small `numRuns` locally, higher in CI).
-  * Web UIs: **Playwright** E2E tests asserting accessible roles, visible state, desktop + mobile viewports, and zero console/page errors.
-* **Mutation testing (`@stryker-mutator/core`):** run diff-scoped via `--since main` in `./check --full` (reported, not blocking).
-
-## 2. Unified `./check` script
-
-Place an executable `./check` at the repo root (adjusting `pnpm` to `npm`/`bun` if the repo uses those):
+  * Enable `sequence: { shuffle: true }`, short unit timeout (e.g., `testTimeout: 2000`), and block accidental outbound HTTP (`msw` with `onUnhandledRequest: 'error'` or `undici` `MockAgent`).
+* **Unified `./check` script:** runs format check, lint, `tsc --noEmit`, and `vitest` in seconds.
 
 ```bash
 #!/usr/bin/env bash
-#   ./check         format, lint, types, architecture, dead code, unit/component tests
-#   ./check --full  ./check, plus audit, gitleaks, 20x changed-test load check, and Stryker --since
+#   ./check         Day-1 fast gate: format, lint, types, optional structural checks, unit/integration tests
+#   ./check --ui    Playwright browser smoke/E2E check (run per UI slice & in CI)
+#   ./check --full  ./check + --ui (if configured), audit, gitleaks, flake check, diff-scoped Stryker
 set -euo pipefail
 cd "$(dirname "$0")"
 
 mode=${1:-}
-case $mode in "" | --full) ;; *) echo "usage: ./check [--full]" >&2; exit 2 ;; esac
+case $mode in "" | --ui | --full) ;; *) echo "usage: ./check [--ui|--full]" >&2; exit 2 ;; esac
+
+if [ "$mode" = --ui ]; then
+  pnpm exec playwright test
+  exit 0
+fi
 
 pnpm run format:check
 pnpm run lint
 pnpm exec tsc --noEmit
-[ -f .dependency-cruiser.cjs ] && pnpm exec depcruise src --config .dependency-cruiser.cjs
-[ -f knip.json ] || [ -f knip.ts ] && pnpm exec knip
+if [ -f .dependency-cruiser.cjs ]; then pnpm exec depcruise src --config .dependency-cruiser.cjs; fi
+if [ -f knip.json ] || [ -f knip.ts ]; then pnpm exec knip; fi
 pnpm test -- --run
 
 if [ "$mode" = --full ]; then
+  if [ -f playwright.config.ts ] || [ -f playwright.config.js ]; then
+    pnpm exec playwright test
+  fi
   pnpm audit --audit-level=high || echo "audit: vulnerabilities reported above (not gated)"
 
   base_ref=${CHECK_BASE:-main}
@@ -78,23 +78,13 @@ if [ "$mode" = --full ]; then
 fi
 ```
 
-## 3. Optional fast post-edit check
+## 2. Hardening (add only when earned)
 
-`hooks/post_edit_check.py` auto-detects local `biome` for `*.ts`/`*.tsx`/`*.js`/`*.jsx` (~1 s). To use ESLint + Prettier instead, add an executable `./.post-edit` at the repo root (leave `tsc --noEmit` to `./check`):
+Add these once the app has real UI flows, multiple modules, or repeated bugs worth catching mechanically:
 
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-case "$1" in
-  *.ts|*.tsx)
-    pnpm exec eslint --fix "$1"
-    pnpm exec prettier --write "$1"
-    pnpm exec eslint "$1"
-    ;;
-esac
-```
-
-## 4. Pre-commit, CI, and brownfield adoption
-
-* **Pre-commit / CI:** run `format:check`, `lint`, `tsc --noEmit`, `depcruise`, `knip`, and `vitest` (plus Playwright smoke test on web apps) as separate CI steps, with `gitleaks` on PRs.
-* **Brownfield:** enable `strict: true` and `biome`/`eslint` first without `noUncheckedIndexedAccess` if legacy errors are huge; lock new files and touched directories to full strictness and ratchet coverage upward rather than silencing rules with `@ts-ignore` or `eslint-disable`.
+* **Web UI verification (`./check --ui`):** **Playwright** tests asserting accessible roles, visible state, desktop + mobile viewports, and zero console/page errors. Keep Playwright out of the fast inner-loop `./check`.
+* **Stricter compiler flags (libraries/APIs):** add `exactOptionalPropertyTypes`, `noImplicitOverride`, and `noPropertyAccessFromIndexSignature` when framework/ORM types support them cleanly.
+* **Architectural boundaries (`dependency-cruiser`):** forbid cross-layer imports and cycles in `.dependency-cruiser.cjs`, naming each rule in plain English.
+* **Dead code & unused deps (`knip`):** catches unused files, exports, types, and `package.json` dependencies.
+* **Coverage, properties & mutations:** ratchet Vitest thresholds upward (`branches: 85, lines: 90`), use `fast-check` for parsers/invariants, and run diff-scoped `@stryker-mutator/core` (`--since main`) in `./check --full`.
+* **CI & brownfield:** run `format:check`, `lint`, `tsc --noEmit`, `vitest`, Playwright (if web UI), and `gitleaks` in CI. On brownfield repos, start with `strict: true` and lint on touched files/directories and ratchet upward instead of adding `@ts-ignore` or `eslint-disable`.
