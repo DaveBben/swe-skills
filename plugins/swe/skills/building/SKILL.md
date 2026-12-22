@@ -1,84 +1,68 @@
 ---
 name: building
-description: "Use whenever the person tells you to build, implement, add, make, ship or finish something and has not asked to write it with you: a feature, a command, a page, a change to how something works, a bug fix they want made for them, or anything written down in an issue, a story, a brief or a PRD, such as 'build issue 12', 'implement the export' or 'take this to a merge request'. That holds when nothing is written down: the request itself is then the spec. Keeps the person hands-off: plans the work as parts, has code-writer agents build the parts test first, merges them, has the code-reviewer and test-reviewer check the merged change (or each part on large builds), opens one merge request and takes its pipeline to green, and reports every choice made on their behalf at the end. Not for building it together one step at a time, which is the pair-programming skill; not for a change one check proves done, such as a rename, a version bump or a typo, which you make yourself; not for agreeing what to build before anyone builds it, which is the story skill; not for a spike; not for reporting or triaging a bug, which is the bug skill."
+description: "Use whenever the person tells you to build, implement, add, make, ship or finish something and has not asked to write it with you: a feature, a command, a page, a change to how something works, a bug fix they want made for them, or anything written down in an issue, a story, a brief or a PRD, such as 'build issue 12', 'implement the export' or 'take this to a merge request'. That holds when nothing is written down: the request itself is then the spec. Plans the work (single-part fast lane or parallel worktrees), has code-writer agents build test-first against fast local checks, merges and runs local CI-parity checks, runs code-reviewer and test-reviewer on the merged build, pauses on owned code for a concise decision-defense check before pushing, and opens one merge request (or stacked PRs on large team builds, or stops at a verified local branch in solo mode). Not for building together interactively, which is the pair-programming skill; not for a trivial one-check edit like a typo or version bump, which you make yourself; not for agreeing what to build before building, which is the story skill; not for a spike; not for reporting or triaging a bug, which is the bug skill."
 argument-hint: "[issue, path or request]"
 ---
 # Building
 
-The person has told you to build something, and is leaving it to you. You plan the work and hand each part to a `code-writer` agent; write code yourself only for trivial single-check changes that do not justify a part, and to merge the parts, settle merged-branch review findings and turn the merge request's pipeline green. Stop for the person only where this skill says so.
+The person asked you to build something fast and mostly hands-off. Plan cleanly, use isolated `code-writer` loops for parallel speed, enforce deterministic checks and independent review, and keep decision ownership with the person on owned code. Write code yourself only for trivial single-check changes, simple merges, or small review fixes (delegate heavy rework to a fresh `code-writer`).
 
-## The spec
+## 1. Ground the spec and confirm inferred criteria
 
-What the person gave when this skill was called: $ARGUMENTS
+What the person gave: $ARGUMENTS
 
-* **The spec is what the person pointed to,** there or in their request: a story's issue or file, a bug report, a brief or a PRD. Read it whole. Fetch an issue with the tracker's command line tool, such as `gh issue view`.
-* **With nothing written down, the person's request is the spec.** Write the rules it implies as numbered criteria, `AC-1` onward (with concrete examples where helpful), to a file outside the repository such as `/tmp/<slug>-criteria.md`, and give each `code-writer` its path. Pick the reading a careful engineer would expect, and list each rule in your report, so the person sees what was decided for them.
-* **Read what binds it, where present:** the ADRs in force (which the session hook lists), only the PRD constraints (`C-n`) the story names plus PRD `Non-goals` (extracted from `docs/prd/` or wherever the story points—ignore unrelated future `R-n` requirements and add no speculative scaffolding for later stories), and this change's design note from `talk-it-through` (when passed, holding the agreed modules, data flow, failure handling, rollout notes and test boundaries; ignore older design notes in `docs/designs/`, as current repository code and ADRs in force take precedence).
+* **Written spec (story, issue, bug report, brief, PRD):** read it whole (fetch issues via `gh issue view`, `glab issue view`, etc.). Load active ADRs (listed by the session hook), only the story's named `C-n` constraints and `Non-goals` (never future `R-n` requirements), and this change's design summary if passed.
+* **Bare request (no written criteria):** distill the implied rules into 2–6 numbered behavioral scenarios (`AC-1` onward, with concrete examples and failure cases) and key assumptions. **Pause once** to show those few lines in chat for a quick human yes/edit before spawning any worktrees, then write the confirmed criteria to `/tmp/<slug>-criteria.md`.
+* **Uncommitted ADRs or design files:** check `git status` before creating worktrees from the default branch. If new ADRs exist uncommitted in the working tree, ask to commit them first or note their absolute paths to pass to `code-writer`s and copy onto the build branch before PR—otherwise worktrees branched from `main` silently miss them.
 
-## Read the code
+## 2. Read the code
 
-1. **Read how the code stands today.** Read a few files directly; when the spec spans multiple areas or more than a few files, launch `explorer` agents in one message, one per area. Check:
-   * whether the files, modules, tables and interfaces the spec names are as it describes them, and what has changed near them;
-   * which files each criterion will touch, tests and fixtures included;
-   * how the tests and checks are run.
-2. **Where the code contradicts the spec or design note,** such as a module that is gone or a table that already exists, follow the actual repository code and ADRs in force, do what a careful engineer would and put it in your report. When that choice would be hard to undo, such as dropping data or changing a public interface, ask the person first, as one decision with its options, and wait.
+Inspect a few files directly, or launch `explorer` agents in parallel when the change spans multiple areas. Check existing modules, callers, fixtures, `.swe.json` / CI workflows, and `.worktreeinclude`. If repo code contradicts the spec or design summary, follow actual repo code and ADRs in force and report it; pause with options only if the discrepancy is hard to undo.
 
-## Plan the parts
+## 3. Plan (single-part fast lane vs. parallel parts)
 
-If the repository has no established conventions or test harness yet (a greenfield walking skeleton) and the person has not already said to build hands-off or that the app is disposable, pause once with two choices: (1) switch to `pair-programming` on Story #1 to set conventions and build ownership before using `building` on later slices, or (2) proceed hands-off with `building` now (for example, on a disposable short-lived app). Once confirmed—or on any repo with established rails—don't pause again before building.
+If the repo has no conventions or test harness yet (greenfield Story #1) and the person hasn't already chosen hands-off or `ownership=disposable`, pause once: (1) switch to `pair-programming` + `harness` on Story #1 to establish rails and ownership, or (2) proceed hands-off with `building` now.
 
-A part is one branch, built by one `code-writer`: the criteria it builds, every file it will touch, and the parts it needs built first. List the files in full: tests, fixtures, and files many changes share, such as a lockfile, a migration's number, a registry of routes or commands, or CI configuration. Parts with no file in common and no need of each other are built at the same time. Plan within these limits:
+Choose the lightest shape that fits:
 
-* each criterion has one owning part (when a criterion spans layers built across parts, the final part owns its end-to-end test and earlier parts note that handoff);
-* each part is one natural grouping: changes to the same module, layer or flow go together, so a reviewer reads it without switching context. Split by concern, not by line count;
-* where a split could go either way, choose the one that keeps parts' files apart, so more of them run at once;
-* aim for parts a reviewer can read in one sitting, about 400 changed lines with tests;
-* each part passes the repository's checks on its own;
-* across repositories, the receiving side comes first;
-* when the code does not yet connect the components the spec crosses, build the walking skeleton first as one sequential thin part (don't force parallel worktrees onto coupled scaffolding), and parallelize later parts once it lands.
+* **Single-part fast lane (roughly ≤350 lines, one cohesive module/flow):** launch **one** `code-writer` on one branch directly—no multi-worktree merge orchestration needed.
+* **Multi-part parallel plan:** split by concern (not line count) into reviewable ~400-line parts where every `AC-n` has one owning part (if a criterion spans parts, the final part owns its E2E test) and non-overlapping parts run in parallel. For uncoupled scaffolding on greenfield flows, land the walking skeleton as part 1 sequentially, then parallelize.
 
-Tell the person the plan in a few lines: each part, its criteria, and which parts run at once. Then start—don't wait for a go-ahead (except for the one-time greenfield pause above).
+Tell the person the plan in a few lines and start immediately (except for the bare-request confirmation or greenfield pause above). Before the first worktree launch, ensure `.claude/worktrees/` is in `.git/info/exclude` (`git rev-parse --git-path info/exclude`).
 
-## Where the work happens
+## 4. Build the parts
 
-Each `code-writer` runs in a git worktree of its own, which Claude Code makes for it, so several build at once and the person's checkout is never touched. Give each one its base as a branch name: the default branch, or the branch of an earlier part it builds on. Before the first launch, add `.claude/worktrees/` to the repository's `info/exclude` file (`git rev-parse --git-path info/exclude`) unless it is there, so the worktrees stay out of the person's `git status`.
+1. **Launch every ready part in one message.** Pass each `code-writer`:
+   * spec (issue, path, or `/tmp/<slug>-criteria.md`), absolute paths to active ADRs (including any newly created ones), inline `C-n` constraints and `Non-goals` (never the full PRD path), and this change's design summary if present;
+   * owned `AC-n` IDs (and any E2E handoff), repo path, base branch, and branch name;
+   * `Skip review: yes` by default so review runs once on the integrated build; omit `Skip review: yes` only on large builds (>800 lines across 3+ full parts) to keep per-part diffs readable.
+2. **Inner loop stays fast:** each `code-writer` verifies red in its working tree, builds green, runs targeted/impacted tests plus fast checks (`fast_check_cmd`), and returns a clean committed branch without running redundant full CI suites on multi-part builds.
+3. **As parts finish,** launch newly unblocked parts (taking a finished part's branch as base whenever they share files or depend on its code). If a `code-writer` stops on a hard-to-undo question, bring all open questions to the person in one round and resume it with the answer.
 
-## Build each part
+## 5. Integrate, check, and review (once—never skip merged review)
 
-1. **Start every part that is ready, all in one message.** A part is ready when every part it needs is done and no part being built touches any of its files. Launch one `code-writer` per part and pass:
-   * the spec (issue, path, or request quoted in full) and, for a bare request, the criteria file path;
-   * the paths of the ADRs in force, the named PRD constraints (`C-n`) and `Non-goals` quoted inline (do not pass the full PRD path, so future `R-n` requirements stay out of the `code-writer`'s context), and this change's design note from `talk-it-through` (when present);
-   * the criterion IDs this part owns (such as `AC-3` to `AC-7`) and any test of theirs that a later part owns;
-   * the repository's path, the base branch, and a branch name;
-   * `Skip review: yes` by default (you review the merged build once below). Omit `Skip review: yes` only when the planned build exceeds roughly 800 changed lines across 3 or more full parts, where per-part review keeps each review sitting readable.
-2. **Each `code-writer` builds its part in its worktree:** failing tests first, then the code, then fast mechanical checks (and its own review only when per-part review was kept). It stops with its branch committed and not pushed.
-3. **Whenever one finishes, start every part that is now ready.** A part that waited because it shares a file with a finished part takes that part's branch as its base, so their merge requests don't conflict; so does a part that needs an earlier part's code. Otherwise the base is the default branch.
-4. **When a `code-writer` can't finish its part,** report it to the person, hold back the parts that depend on it, and carry on with the rest.
+1. **Merge (multi-part builds):** create one temporary integration worktree (`git worktree add .claude/worktrees/<branch> -b <branch> <default branch>`), merge part branches in build order, and copy in any uncommitted new ADRs from Step 1. For a single-part fast lane, use that part's branch directly. If conflicts are complex, delegate resolution to a fresh `code-writer` rather than bloating coordinator context.
+2. **Run local CI-parity checks once:** run `ci_check_cmd` from `.swe.json`, an executable `./check --full` / `./check` if the repo uses it, or exact local equivalents from `.github/workflows/`, `.gitlab-ci.yml`, `Makefile`, `package.json` (build, types, lint, executable `C-n` checks, full test suite, and browser/E2E checks). Fix failures before review. (If repo-local `PreToolUse` PR hooks already run `./check --full` and cache passing tree hashes, they skip re-running automatically on unchanged trees.)
+3. **Review the integrated build (always, even on large builds):**
+   * Launch `code-reviewer` and `test-reviewer` together in one message (use `model: sonnet` on low-risk routine slices; default `opus` on high-risk logic, security, schemas, or large builds). Pass worktree path, build branch, base branch, spec, ADRs, design summary, inline `C-n`/Non-goals, and each part's rule-to-test table and mutation survivors—nothing of your own reasoning.
+   * On large builds where parts already ran per-part review, instruct both reviewers to focus specifically on **cross-part integration**: contract mismatches, duplicate helpers added across parallel parts, merge-conflict resolutions, and end-to-end scenario coverage.
+   * Settle blocking, test-gap, and unreliable findings without weakening any test (delegate large rework to a fresh `code-writer`), run at most one targeted re-review on changed commits unless a blocking finding remains, and re-run local CI-parity checks once.
 
-## Questions from the code-writers
+## 6. Ownership & decision-defense gate (owned code)
 
-A `code-writer` stops only for a choice that would be hard to undo, and the others keep building meanwhile. Bring the open ones to the person in one round, one decision each, with the options and what each costs. Resume each `code-writer` with its answer. When the answer changes a written spec, update the spec file first (or ask before editing a shared tracker issue).
+Unless `ownership=disposable` (or the person explicitly waived review), **pause before pushing or opening a PR** and present a compact **Decision Map**:
 
-## Open the merge request
+* **Architecture & deciding lines:** 3–5 bullets mapping changed seams and exact `file:line` pointers for key invariants, queries, auth checks, or error paths.
+* **Choices made on your behalf:** inferred criteria, spec-vs-code adjustments, and every `code-writer` `Decided myself` trade-off.
+* **Evidence summary:** checks/scenarios passed, mutation/browser results, and any unfixed non-blocking findings.
+* **Defense check (2–3 quick questions):** highlight the 1–2 trickiest invariants or failure paths and ask whether to adjust any trade-off or confirm ready to ship (encouraging the person to confirm the behavior/trade-off in their own words before putting their name on the PR).
 
-When every `code-writer` has finished, take the whole build through local CI-parity checks and review to one merge request.
+## 7. Ship, clean up, and compound
 
-1. **Merge the parts into one branch, in a worktree of your own,** outside the person's checkout: `git worktree add .claude/worktrees/<branch> -b <branch> <default branch>`, then merge each part's branch in the order the parts were built. Parts with no file in common merge cleanly. Resolve any conflict so every part's tests still pass.
-2. **Run local CI-parity checks there,** and fix what fails before reviewing or pushing. Inspect the repository's CI workflow and scripts (`.github/workflows/`, `.gitlab-ci.yml`, `Makefile`, `package.json`) and run the exact local equivalents: build, type checks, linters, executable `C-n` fitness checks, the whole test suite, and browser/E2E checks where available.
-3. **Review the merged branch once** (when parts ran with `Skip review: yes`, and the diff is more than a one-line change): launch `code-reviewer` and `test-reviewer` together in one message, passing the build worktree's path, the build branch, the default branch, the spec, ADRs, design note, inline `C-n` constraints/Non-goals, and each part's rule-to-test table and mutation-tool survivors (nothing of your own reasoning). Settle blocking, test-gap and unreliable findings in the build worktree—keeping `test: red` / `test: review` commit discipline, never weakening a test, and resuming an owning `code-writer` only for a large part rework—then run at most one re-review round on what changed since the reviewed commit unless a blocking finding remains, and re-run the local CI-parity checks.
-4. **Push the branch and open one merge request** with the forge's command line tool, such as `gh pr create` or `glab mr create`, linking the spec's issue. Don't merge it, approve it, or add reviewers. With no remote, stop here and report the branch.
-   * **Use the repository's merge request template** when it has one, such as `.github/pull_request_template.md`. Keep its sections in order, tick a checkbox only when it holds, and leave the reviewer's and approver's boxes alone.
-   * **Otherwise the body has three parts,** under `**What's changed**`, `**Risks**` and `**Unsure**`: what the change does, naming the criteria it delivers by ID, with their wording when you wrote them from a request; each thing a reviewer should weigh before merging, such as a reviewer's finding left unfixed; and each choice made on the person's behalf. Write "None" under a part with nothing, and leave out how it was proved.
-5. **Watch the pipeline until it finishes,** such as with `gh pr checks --watch` or `glab ci status`. When it goes red, read the failing job's log, fix the behaviour in the build's worktree, commit and push.
-   * **Never skip, loosen or delete a test, or edit CI configuration,** to turn it green. Adding to CI what the change needs in order to run there is fine, in a commit of its own, and goes in your report.
-   * **A failure the change didn't cause:** treat a failure as unrelated only after confirming it also fails on the default branch or is an unambiguous infrastructure error in the log—never dismiss a test this change touched or a module it modified as a pre-existing flake. Retry confirmed unrelated failures once, then report them.
-
-## Report
-
-When every part is done, report:
-
-* the merge request (or the build's branch, when there is no remote), its pipeline, the IDs of the criteria it built with the test that proves each (noting for UI changes whether a real rendered browser test ran vs. HTTP/unit-only checks), and what you fixed to turn it green;
-* every choice made on the person's behalf, in one place: the criteria you wrote for a request, where the code contradicted the spec, and each `code-writer`'s `Decided myself`;
-* reviewer findings left unfixed, and anything not built, and why.
-
-Finish by naming one real result the person can check once the change is live, with the exact command or preview URL to run and inspect it—for UI changes, call out the key screen, interaction and viewport (including mobile) that need human eyes. If this built the walking skeleton, remind the person to try it live and revise the remaining draft stories before starting Story #2.
+* **Clean up temporary worktrees** (`git worktree remove`) once merged/pushed so `.claude/worktrees/` stays tidy.
+* **Solo mode (`mode=solo`, no remote, or user prefers local):** stop at the verified local branch (or merge locally if requested)—do not force PR creation or CI watching.
+* **Team mode:**
+  * For builds over ~600–800 lines across independent parts, offer **stacked / split reviewable PRs** instead of one massive PR.
+  * Push and open the PR (`gh pr create` / `glab mr create`, linked to the issue; never auto-merge or self-approve). Respect any repo PR template; otherwise include four concise sections: **`What's changed`** (with `AC-n` IDs), **`Proof & evidence`** (commands run + results, scenarios verified, UI screenshots/viewport checks, and deciding-line pointers for reviewers), **`Risks & trade-offs`** (including `Decided myself` choices and unfixed findings), and **`Unsure`**.
+  * **Bounded CI watch:** watch pipeline checks (`gh pr checks --watch` / `glab ci status`). If red, fix the behaviour (never weakening tests or CI) up to **3 attempts max**; if still failing or confirmed unrelated (fails on default branch or clear infra error), stop and escalate to the person with logs.
+* **Live verification & compound learning:** end with the exact command or preview URL to verify one real user-facing result (naming desktop/mobile viewports for UIs; on Story #1, remind to revise draft stories before Story #2). If reviewers or CI caught a repeatable mistake class, offer `harness` to add a permanent guardrail.

@@ -1,7 +1,7 @@
 {
   "name": "swe",
-  "version": "0.15.0",
-  "description": "Build software you can own: you design and drive, Claude reviews your design and pairs with you, test-first. The prd skill agrees a new product's problem, scope, requirements and constraints; the constraints are every story's definition of done. The story skill writes thin stories, each one outcome a user can notice, with Given/When/Then criteria. A session hook puts the ADRs in force into every session. The talk-it-through skill steers and stress-tests the design you work out and writes a short shareable design note, and the adr skill records each decision that is hard to undo, in your reasons. The pair-programming skill, given a story or PRD, has Claude pair with you in small, test-first steps, and say so before it writes something it thinks is poor engineering. The building skill builds hands-off: code-writer agents write each part test-first, Claude merges them, runs local CI-parity checks, has the code-reviewer and test-reviewer check the merged build, and opens one merge request. The bug skill reproduces and files bugs, and the spike skill frames timeboxed spikes that spike-runner agents run. Agents: explorer, spike-runner, story-reviewer, code-writer, code-reviewer and test-reviewer.",
+  "version": "0.16.0",
+  "description": "Build software you can own at agentic speed—solo or on a team: fast verified agent loops paired with deterministic harness hooks and active human decision ownership. Includes 10 skills (start, prd, story, talk-it-through, adr, harness, pair-programming, building, bug, spike), 6 bounded agents (explorer, spike-runner, story-reviewer, code-writer, code-reviewer, test-reviewer), and lifecycle hooks (SessionStart, SubagentStart, PreToolUse, PostToolUse, SubagentStop) for repo config, active ADRs, read-only/secret guards, post-edit checks, and clean handoffs.",
   "license": "MIT",
   "author": {
     "name": "DaveBben"

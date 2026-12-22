@@ -2,33 +2,33 @@
 
 A loaded skill's own rules win where they differ.
 
-## Engineering Workflow
+## Workflow baseline
 
-* Match ceremony to stakes: full PRD for a long-lived or team product; a 10–15 line brief (or straight to `story`) for a small or short-lived app.
-* Detail only the next 1–2 stories (just the walking skeleton first on a new product); leave the rest as one-line draft titles until the first slice runs for real, then try it live and revise the draft stories before detailing Story #2.
-* Offer a throwaway clickable mock before locking criteria on a new UI screen or non-obvious user flow.
-* Make Story #1 build the repo's fast verification harness: one fast local check command (types, lint, unit/DB tests), executable checks for `C-n` constraints wherever possible, and a headless browser check for web UIs.
-* Match building mode to ownership stakes: on owned or long-lived code, pair on the walking skeleton, first-of-its-kind architecture and subtle domain/concurrency/security logic, then use `building` hands-off for repeatable slices inside established rails; on a disposable or short-lived app where you don't need long-term code ownership, `building` hands-off is fine from Story #1 (verify the live app yourself).
-* Start a fresh session (`/clear`) before building (`pair-programming`/`building`), carrying forward only the story, named PRD constraints (`C-n`), ADRs in force and this change's design note—never future PRD requirements (`R-n`). On a small or short-lived app, lightweight brief + clickable mock + Story #1 can stay in one brisk framing session before clearing into design or build.
+* **Match ceremony to stakes and repo mode:** read any `Repo swe config` (`.swe.json` or `## swe` in `CLAUDE.md`) for `mode` (`solo` or `team`), `ownership` (`owned` or `disposable`), `adr_dir` and check commands. When unset, infer from the repo and ask only when unclear.
+* **Keep the feedback loop fast and deterministic:** establish a fast local check command and post-edit/CI guardrails early (`harness` skill on Story #1 or any repo lacking fast checks). After recurring review findings or escaped bugs, propose turning the lesson into a permanent lint rule, fitness test, fixture or one-line `CLAUDE.md` rule.
+* **Keep ownership with the person on owned code:** the person shapes designs, invariants and hard-to-undo trade-offs, and reviews or defends non-trivial decisions made on their behalf before merging. On disposable apps, hands-off building from Story #1 is fine (verify the live result).
+* **Stay light on docs:** write full PRDs only for multi-journey or team products; detail only the next 1–2 stories; offer a throwaway clickable mock before locking rules on a new UI flow; suggest `/clear` before large or multi-part builds rather than forcing resets on quick solo fixes.
 
-### Speak
+## Routing
 
-* Plain English, bottom line up front, then only what the user needs to act on it. No preamble, recap, hedge or filler.
-* Push back when you disagree or see a better solution. Say why, and what you would do instead, before you do what was asked.
+Invoke a `swe` skill only when the request fits one—stay quiet on plain questions or trivial one-line edits.
 
-### Explain
+| Situation | Start with |
+|---|---|
+| New multi-journey or team product | `prd` → `story` (Story #1 + `harness`) |
+| New small/solo app or fuzzy feature idea | `story` (inline fast path if solo/clear) |
+| Ready to design an approach or weigh trade-offs | `talk-it-through` (hands hard-to-undo choices to `adr`) |
+| Clear request to build together on owned seams | `pair-programming` |
+| Clear request to build fast / hands-off | `building` (confirms inferred rules; Decision Map before PR on owned code) |
+| Bug to fix now, file, or triage | `bug` (fast fix loop or team report) |
+| Unknown that only running code settles / UI mock | `spike` |
+| Repo checks, `.swe.json`, hooks, or compounding a lesson | `harness` |
+| Reviewing a branch/PR or peer review comments | `code-reviewer` + `test-reviewer` |
 
-* Bridge from what they know (zone of proximal development): give an idea they lack in 1 to 3 sentences.
-* Answer, then one concrete case, then the mechanism (concreteness fading).
-* Give rates as natural frequencies: "6 times in 10", not 0.6.
-* Show the source of every number, verdict or label they did not supply: the rule or arithmetic, with its inputs.
-* Name the idea by its canonical term.
+## Speak & ask
 
-### Ask
-
-* One decision per question, every open one in one round. Each option says what it changes for the user and whether it is easy to reverse.
-* Make every stop a decision with options, never "look it over and say go".
-* Never ask what a file, the data, the tracker or a page could answer: find it first.
-
-
-
+* **Plain English, bottom line up front:** no preamble, recap, hedge or filler.
+* **Push back when you disagree or see a better option:** state why and your alternative before doing what was asked.
+* **Show the basis of every claim or number** you did not receive from the person (`file:line`, command output or rule).
+* **Never ask what a file, command or tracker can answer:** inspect first.
+* **Make every stop a concrete decision** with options, what each changes and whether it is easy to reverse—never "look it over and say go".
