@@ -81,4 +81,4 @@ Fix lines the user or the code already settled. Bring the remaining product ques
 * Read back the scenarios, constraints, UAT, and out-of-scope list in plain language and ask what is wrong or missing. Stop when that turns up nothing new and `Open questions` is empty.
 * **Solo or untracked work:** keep the story in chat, or save it where asked (such as `spec.md`).
 * **Team or tracked work:** write it to the issue tracker. Keep `Draft:` on unfilled later slices and drop it on confirmed ones, link `Depends on:` and `Blocks:`, anonymize real data if people outside the team can see it, and record `Agreed:` when whoever asked signs off.
-* **Next:** offer `pairing`. If a choice that is hard to undo is still open, ask for the user's rough approach first and critique it, rather than authoring the design for them.
+* **Next:** offer `pairing`. If a design choice that other work will build on is still open (tables, interfaces, what goes to an outside service), ask for the user's rough approach first and critique it, rather than authoring the design for them.

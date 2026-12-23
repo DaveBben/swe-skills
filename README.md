@@ -24,8 +24,8 @@ Agree on the problem, why it matters, **one thin vertical slice**, and **checkab
 
 #### 2. Design
 Start with your rough approach (even a few lines) and have the agent critique it rather than author the whole design, so the architecture stays yours to debug and evolve.
-* Have the agent push back on concrete risks to `AC-n` and call out the 2–3 choices that are painful to undo later (data model, concurrency/integrity boundaries, external contracts)—and say plainly when the approach holds.
-* Keep the plan brief (a few bullets in chat or the PR description); only save a durable note for choices that are genuinely hard to reverse.
+* Have the agent push back on concrete risks to `AC-n` and bring you the 2–3 choices that are yours: ones that reach outside the repo, would be wrong without anyone noticing, turn on taste or context it can't see, or will have other things built on them (data model, interfaces, external contracts)—even when they are cheap to change today. It should say plainly when the approach holds.
+* Keep the plan brief (a few bullets in chat or the PR description); only save a durable note for choices that later work will build on.
 
 #### 3. Execute in small committed portions
 Build one small behavioral portion at a time—either pairing interactively or in tight red-green loops—so you always understand and trust the code.
