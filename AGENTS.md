@@ -8,17 +8,19 @@
 * `skills/align/`: canonical portable skill for vertical slicing and edge-case grilling (`SKILL.md` + `references/edge-cases.md`).
 * `skills/harness/`: canonical portable skill for two-tier `./check` verification harness setup (Day-1 baseline vs. Hardening), compounding lessons, `references/verification.md`, Python & TypeScript reference packs (`references/{python,typescript}.md`), and optional Python hardening assets (`assets/python/`).
 * `agents/test-reviewer.md`: read-only, fresh-context test auditor that proves findings against plausible wrong builds or drops them.
-* `hooks/`: zero-dependency, tool-agnostic `guard.py` (supporting Claude Code, Antigravity, and CLI) + `examples/{claude-settings.json,antigravity-hooks.json}`.
-* `.claude-plugin/`: thin Claude Code plugin & marketplace manifests (`marketplace.json`, `plugin.json`, `hooks.json`) pointing at the root canonical `skills/`, `agents/`, and `hooks/guard.py` with no symlinks or duplication.
+* `hooks/`: zero-dependency, tool-agnostic `guard.py` (supporting Claude Code, Antigravity, Codex, DeepSeek Harness bridges, and CLI), thin zero-dep TypeScript shims (`pi-guard.ts` for Pi and `opencode-guard.ts` for OpenCode) that delegate to `guard.py`, and `examples/{claude-settings.json,antigravity-hooks.json,codex-hooks.json,dsh-cordis-patch.yml}`.
+* `.claude-plugin/`: thin Claude Code plugin & marketplace manifests (`marketplace.json`, `plugin.json`, `hooks.json`) pointing at the root canonical `skills/`, `agents/`, and `hooks/guard.py` with no symlinks or duplication (also consumable by DeepSeek Harness's `@deepseek-ai/dsh-hooks-claude-code` bridge).
 * `plugin.json` & `hooks.json`: thin Antigravity native plugin manifest and root hook registration pointing at `./hooks/guard.py`.
+* `.codex-plugin/plugin.json` & `.agents/plugins/marketplace.json`: thin Codex plugin & marketplace manifests pointing at the repo root.
+* `package.json`: thin Pi package manifest (`"pi"`) exposing `./skills`, `./hooks/pi-guard.ts`, and `./agents/test-reviewer.md`.
 * `experiments/`: empirical studies backing this minimal design (`01`–`05`).
 * `research/`: local git-ignored evidence notes.
 
 ## Rules for changes
 
 * **Stay minimal and earned:** only add a skill, agent, or hook when plain methodology reliably falls short in real projects or experiments.
-* **Stay tool-agnostic:** canonical `skills/`, `agents/`, and `hooks/guard.py` must not assume a single vendor's plugin manifest or per-repo config file. Keep hooks stdlib-only and compatible with both Claude Code and Antigravity stdin/stdout contracts, and keep harness packaging strictly in the thin root manifests (`.claude-plugin/`, `plugin.json`, `hooks.json`).
-* **Keep versions in sync:** keep `version` identical across `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, and `plugin.json`, and bump all three together.
+* **Stay tool-agnostic:** canonical `skills/`, `agents/`, and `hooks/guard.py` must not assume a single vendor's plugin manifest or per-repo config file. Keep `guard.py` stdlib-only and keep TypeScript shims zero-dependency; never duplicate rules outside `guard.py`.
+* **Keep versions in sync:** keep `version` identical across `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `plugin.json`, `.codex-plugin/plugin.json`, and `package.json`, and bump all five together.
 * **Write plain English:** short sentences, concrete examples, one idea per bullet. Keep `README.md`, `skills/*/SKILL.md`, and `agents/test-reviewer.md` concise.
 * **Skills and agents cite no research:** the agents executing them don't need citations.
 

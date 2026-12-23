@@ -1,0 +1,22 @@
+{
+  "name": "swe-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal, tool-agnostic methodology and toolkit for agentic software engineering.",
+  "license": "MIT",
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "skills": [
+      "./skills"
+    ],
+    "extensions": [
+      "./hooks/pi-guard.ts"
+    ],
+    "prompts": [
+      "./agents/test-reviewer.md"
+    ]
+  }
+}

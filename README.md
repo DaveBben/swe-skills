@@ -2,7 +2,7 @@
 
 A minimal, tool-agnostic methodology and toolkit for agentic software engineering: **one lightweight two-loop methodology, 2 earned skills, 1 independent reviewer, and 1 lean safety hook.**
 
-Works with Claude Code, Antigravity, Codex, Cursor, or any coding agent that reads markdown files and runs shell commands.
+Works with Claude Code, Antigravity, Codex, Pi, OpenCode, DeepSeek Harness, Cursor, or any coding agent that reads markdown files and runs shell commands.
 
 ---
 
@@ -81,13 +81,13 @@ Only the pieces that earn their keep:
 | **Skill 1: Align** | [skills/align/SKILL.md](skills/align/SKILL.md) | Slice thin and grill for failure/edge cases before writing code |
 | **Skill 2: Harness** | [skills/harness/SKILL.md](skills/harness/SKILL.md) | Bootstrap a Day-1 `./check` (with Python & TypeScript packs), add hardening checks when earned, and compound bugs into checks |
 | **Agent: Test reviewer** | [agents/test-reviewer.md](agents/test-reviewer.md) | Fresh-context, read-only audit of whether tests actually fail on wrong builds |
-| **Hook: Safety guard** | [hooks/guard.py](hooks/guard.py) | Optional workflow rail blocking force-push to `main`, `git add -A/.`, `--no-verify`, secret edits, and destructive infra commands |
+| **Hook: Safety guard** | [hooks/guard.py](hooks/guard.py) | Optional workflow rail blocking force-push to `main`, `git add -A/.`, `--no-verify`, secret edits, and destructive infra commands (with thin shims for Pi and OpenCode) |
 
 ---
 
 ## Quick setup
 
-The canonical `skills/`, `agents/`, and `hooks/guard.py` live at the repo root with thin plugin manifests beside them, so one repository installs cleanly across harnesses with zero duplication.
+The canonical `skills/`, `agents/`, and `hooks/guard.py` live at the repo root with thin harness manifests and shims beside them, so one repository installs cleanly across harnesses with zero duplicated rules.
 
 ### 1. Install the toolkit
 
@@ -107,20 +107,39 @@ The canonical `skills/`, `agents/`, and `hooks/guard.py` live at the repo root w
   agy plugin install ./swe-skills
   ```
   *(Or symlink the cloned repo into `~/.gemini/config/plugins/swe` or `.agents/plugins/swe`.)* Installs `align`, `harness`, `test-reviewer`, and the `guard.py` `PreToolUse` hook automatically.
-* **Codex, Cursor, and other Agent Skills harnesses:**
+* **Codex (plugin / skills + hook):**
+  Includes `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`, plus standard root `skills/`. Install skills with `npx skills add DaveBben/swe-skills` (or `npx codex-marketplace add DaveBben/swe-skills --plugins`), and optionally merge [hooks/examples/codex-hooks.json](hooks/examples/codex-hooks.json) into `~/.codex/hooks.json` (or `.codex/hooks.json`). Run `agents/test-reviewer.md` in a fresh subagent/session to audit a diff's tests.
+* **Pi (package install):**
+  ```bash
+  pi install git:github.com/DaveBben/swe-skills
+  ```
+  *(Or local: `pi install /path/to/swe-skills`.)* Reads `package.json` (`"pi"`), loading `/skill:align`, `/skill:harness`, `/test-reviewer`, and the [hooks/pi-guard.ts](hooks/pi-guard.ts) `tool_call` extension delegating to `hooks/guard.py`.
+* **OpenCode:**
+  ```bash
+  npx skills add DaveBben/swe-skills
+  mkdir -p ~/.config/opencode/agents ~/.config/opencode/plugins
+  ln -s /path/to/swe-skills/agents/test-reviewer.md ~/.config/opencode/agents/test-reviewer.md
+  ln -s /path/to/swe-skills/hooks/opencode-guard.ts ~/.config/opencode/plugins/swe-guard.ts
+  ```
+  *(Or install inside a project under `.agents/skills/`, `.opencode/agents/`, and `.opencode/plugins/`.)* `hooks/opencode-guard.ts` resolves symlinks back to `hooks/guard.py` and blocks unsafe `bash`/`edit`/`write` calls via `tool.execute.before`.
+* **DeepSeek Harness (`dsh`):**
+  Reads `AGENTS.md` and standard `.agents/skills/` (`npx skills add DaveBben/swe-skills`, or symlink `skills/*` into `.agents/skills/`). To enable `guard.py`, mount DeepSeek Harness's Claude Code hooks bridge against `.claude-plugin/hooks.json` using [hooks/examples/dsh-cordis-patch.yml](hooks/examples/dsh-cordis-patch.yml). Run `agents/test-reviewer.md` in a fresh subagent/session to audit tests.
+* **Cursor and other Agent Skills harnesses:**
   ```bash
   npx skills add DaveBben/swe-skills
   ```
-  *(Or symlink `skills/align` and `skills/harness` into `.agents/skills/` or `~/.agents/skills/`.)* Invoke `agents/test-reviewer.md` in a fresh chat/subagent to audit a diff's tests.
+  *(Or symlink `skills/align` and `skills/harness` into `.agents/skills/` or `~/.agents/skills/`.)*
 
 ### 2. Copy the methodology (all harnesses)
 Copy the methodology section above into your project's `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` (or your global agent instructions). It is kept opt-in so installing the plugin never bloats sessions that don't need it.
 
 ### 3. Standalone safety guard hook (optional, without plugin install)
-`hooks/guard.py` auto-detects Claude Code (`tool_name`) and Antigravity (`toolCall`) JSON schemas—and works as a standalone CLI—with zero per-repo config. Treat it as a convenience workflow rail, not a security boundary; pair it with OS sandboxing and native tool permissions for real isolation.
+`hooks/guard.py` auto-detects Claude Code/Codex (`tool_name`) and Antigravity (`toolCall`) JSON schemas—and works as a standalone CLI—with zero per-repo config. Treat it as a convenience workflow rail, not a security boundary; pair it with OS sandboxing and native tool permissions for real isolation.
 
 * **Claude Code:** merge [hooks/examples/claude-settings.json](hooks/examples/claude-settings.json) into `~/.claude/settings.json` (or `.claude/settings.json`), replacing `/path/to/swe-skills`.
 * **Antigravity:** copy [hooks/examples/antigravity-hooks.json](hooks/examples/antigravity-hooks.json) into `~/.gemini/config/hooks.json` (or `.agents/hooks.json`), replacing `/path/to/swe-skills`. *(Note: Antigravity's `PreToolUse` payload does not include `agent_type`, so role-scoped read-only checks only apply in Claude Code and CLI `--role`.)*
+* **Codex:** merge [hooks/examples/codex-hooks.json](hooks/examples/codex-hooks.json) into `~/.codex/hooks.json` (or `.codex/hooks.json`), replacing `/path/to/swe-skills`.
+* **DeepSeek Harness (`dsh`):** merge [hooks/examples/dsh-cordis-patch.yml](hooks/examples/dsh-cordis-patch.yml) into your `dsh` profile patch, replacing `/path/to/swe-skills`.
 
 ---
 

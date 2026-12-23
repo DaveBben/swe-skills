@@ -1,0 +1,7 @@
+# DeepSeek Harness (dsh) profile patch mounting the Claude Code hooks bridge
+# against swe-skills' .claude-plugin/hooks.json. Replace /path/to/swe-skills.
+- id: swe-guard
+  name: '@deepseek-ai/dsh-hooks-claude-code'
+  config:
+    configPath: /path/to/swe-skills/.claude-plugin/hooks.json
+    pluginRoot: /path/to/swe-skills

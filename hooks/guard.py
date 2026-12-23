@@ -2,9 +2,10 @@
 """Tool-agnostic PreToolUse workflow safety rail (stdlib-only).
 
 Supports:
-  - Claude Code hooks (stdin JSON with `tool_name`/`tool_input`; exit 2 + stderr on block)
-  - Antigravity hooks (stdin JSON with `toolCall`; exit 0 + `{"decision":"deny","reason":...}` on block)
-  - Standalone CLI (`--check-cmd "..."` or `--check-path "..."`, exit 2 + stderr on block)
+  - Claude Code / Codex / DeepSeek Harness (`tool_name`/`tool_input`; exit 2 + stderr on block)
+  - Antigravity hooks (`toolCall`; exit 0 + `{"decision":"deny","reason":...}` on block)
+  - Standalone CLI (`--check-cmd "..."` or `--check-path "..."`, exit 2 + stderr on block;
+    also used by the thin `hooks/pi-guard.ts` and `hooks/opencode-guard.ts` shims)
 
 This is a convenience workflow rail, not a security boundary—pair it with OS
 sandboxing and native tool permissions for real blast-radius isolation.
@@ -254,24 +255,24 @@ class CommandGuard:
 
 
 def normalize_payload(payload):
-    """Normalize Claude Code and Antigravity hook payloads to (dialect, kind, value, role)."""
+    """Normalize Claude Code, Codex, and Antigravity hook payloads to (dialect, kind, value, role)."""
     role = role_name(payload.get("agent_type", ""))
     if "toolCall" in payload and isinstance(payload["toolCall"], dict):
         tc = payload["toolCall"]
         name = (tc.get("name") or "").lower()
         args = tc.get("args") or {}
-        if name in ("run_command", "bash", "shell"):
-            return "antigravity", "shell", args.get("CommandLine") or args.get("command") or "", role
-        if name in ("edit_file", "write_file", "multi_edit", "notebook_edit"):
-            return "antigravity", "write", args.get("Path") or args.get("file_path") or args.get("path") or "", role
+        if name in ("run_command", "bash", "shell", "shell_command", "local_shell"):
+            return "antigravity", "shell", args.get("CommandLine") or args.get("command") or args.get("cmd") or "", role
+        if name in ("edit_file", "write_file", "multi_edit", "notebook_edit", "edit", "write"):
+            return "antigravity", "write", args.get("Path") or args.get("file_path") or args.get("filePath") or args.get("path") or "", role
         return "antigravity", "other", "", role
 
-    tool = payload.get("tool_name", "")
+    tool = (payload.get("tool_name") or "").lower()
     inp = payload.get("tool_input") or {}
-    if tool in ("Edit", "Write", "MultiEdit", "NotebookEdit"):
-        return "claude", "write", inp.get("file_path") or inp.get("notebook_path") or "", role
-    if tool == "Bash":
-        return "claude", "shell", inp.get("command") or "", role
+    if tool in ("edit", "write", "multiedit", "multi_edit", "notebookedit", "notebook_edit", "edit_file", "write_file"):
+        return "claude", "write", inp.get("file_path") or inp.get("filePath") or inp.get("notebook_path") or inp.get("path") or "", role
+    if tool in ("bash", "shell", "shell_command", "local_shell", "run_command"):
+        return "claude", "shell", inp.get("command") or inp.get("cmd") or "", role
     return "claude", "other", "", role
 
 
@@ -343,6 +344,11 @@ def self_test():
     assert check({"toolCall": {"name": "run_command", "args": {"CommandLine": "pytest -q"}}}) is None
     assert check({"toolCall": {"name": "edit_file", "args": {"Path": "/repo/.env.production"}}})
     assert check({"toolCall": {"name": "write_file", "args": {"Path": "/repo/.env.example"}}}) is None
+
+    # Codex / generic shell & write payload normalization
+    assert check({"tool_name": "shell_command", "tool_input": {"cmd": "git add -A"}}) == GIT_ADD_MSG
+    assert check({"tool_name": "write_file", "tool_input": {"path": "/repo/.env.production"}})
+    assert check({"tool_name": "edit", "tool_input": {"filePath": "/repo/.env.example"}}) is None
 
     # Read-only test-reviewer allows temp-dir probes, blocks repo edits and mutating git
     assert check({"agent_type": "test-reviewer", "tool_name": "Edit", "tool_input": {"file_path": "/repo/app.py"}})

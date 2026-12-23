@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|shell|shell_command|edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I /path/to/swe-skills/hooks/guard.py"
+          }
+        ]
+      }
+    ]
+  }
+}
