@@ -11,7 +11,7 @@ description: >-
 
 # Align
 
-Turn a rough idea into a concrete, testable contract for **one thin vertical slice**—catching ambiguity and failure cases before any code is written. Keep implementation design out (save that for Design).
+Turn a rough idea into a concrete, testable contract for **one thin vertical slice**—catching ambiguity and failure cases before any code is written. Keep implementation details out until alignment is confirmed.
 
 ## Choose the lane
 
@@ -55,4 +55,4 @@ Before showing the final draft, test every scenario: **could two developers obey
 
 ## 6. Read back and confirm
 
-Show the scenarios, constraints, and out-of-scope list and ask what is wrong or missing. Stop once read-back surfaces nothing new and hand off to Design (or straight to Harness/Build if the design is obvious).
+Show the scenarios, constraints, and out-of-scope list and ask what is wrong or missing. Stop once read-back surfaces nothing new—then move on to designing the approach, setting up `harness` if needed, or implementing the slice.

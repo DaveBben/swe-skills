@@ -17,7 +17,7 @@ People usually know the happy path; they rarely think through empty states, race
 
 A slice is the right size when one person can hold all of it in their head and verify it by trying the live app.
 
-* **Vertical vs. horizontal:** *"host adds a gift and guest claims it"* is vertical; *"build DB schema"* or *"build API layer"* is horizontal (leave task breakdown to Design/Build).
+* **Vertical vs. horizontal:** *"host adds a gift and guest claims it"* is vertical; *"build DB schema"* or *"build API layer"* is horizontal (leave task breakdown to design and implementation).
 * **Split smells:** more than ~5–6 scenarios, *"and"* joining two independent journeys, or inability to state "done" in one sentence.
 * **Split axes** (pick whichever keeps every slice a real user outcome):
   * **Workflow steps:** first and last steps now, middle steps later.
