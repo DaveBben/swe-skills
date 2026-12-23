@@ -1,0 +1,10 @@
+{
+  "name": "swe",
+  "version": "1.0.0",
+  "description": "Minimal, tool-agnostic agentic software engineering toolkit: align & harness skills, a fresh-context test-reviewer agent, and a lean safety guard hook.",
+  "license": "MIT",
+  "author": {
+    "name": "DaveBben"
+  },
+  "repository": "https://github.com/DaveBben/swe-skills"
+}

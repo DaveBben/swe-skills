@@ -1,0 +1,16 @@
+{
+  "description": "PreToolUse workflow safety rail blocking force-push to main, blanket git add, hook bypasses, secret edits, destructive live-infra commands, and writes by read-only test-reviewer.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

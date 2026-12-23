@@ -87,29 +87,36 @@ Only the pieces that earn their keep:
 
 ## Quick setup
 
-### 1. Methodology
-Copy the methodology section above into your project's `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` (or your global agent instructions).
+The canonical `skills/`, `agents/`, and `hooks/guard.py` live at the repo root with thin plugin manifests beside them, so one repository installs cleanly across harnesses with zero duplication.
 
-### 2. Skills & reviewer agent
-Symlink or copy `skills/` and `agents/` into your tool's discovery directory:
+### 1. Install the toolkit
 
-* **Antigravity:**
+* **Claude Code (plugin install):**
   ```bash
-  mkdir -p ~/.gemini/config/skills
-  ln -s /path/to/swe-skills/skills/align ~/.gemini/config/skills/align
-  ln -s /path/to/swe-skills/skills/harness ~/.gemini/config/skills/harness
+  claude plugin marketplace add DaveBben/swe-skills
+  claude plugin install swe@swe-skills
   ```
-  *(Or place under `.agents/skills/` inside a project.)*
-* **Claude Code:**
+  Or inside Claude Code (2.1.275+):
+  ```text
+  /plugin install swe --marketplace DaveBben/swe-skills
+  ```
+  Then start a new session or run `/reload-plugins`. Installs `swe:align`, `swe:harness`, `swe:test-reviewer`, and the `guard.py` `PreToolUse` hook automatically.
+* **Antigravity (plugin install):**
   ```bash
-  mkdir -p ~/.claude/skills ~/.claude/agents
-  ln -s /path/to/swe-skills/skills/align ~/.claude/skills/align
-  ln -s /path/to/swe-skills/skills/harness ~/.claude/skills/harness
-  ln -s /path/to/swe-skills/agents/test-reviewer.md ~/.claude/agents/test-reviewer.md
+  git clone https://github.com/DaveBben/swe-skills.git
+  agy plugin install ./swe-skills
   ```
-* **Codex / Cursor / other tools:** point your skills folder at `skills/` and invoke `agents/test-reviewer.md` in a fresh chat/subagent to audit a diff's tests.
+  *(Or symlink the cloned repo into `~/.gemini/config/plugins/swe` or `.agents/plugins/swe`.)* Installs `align`, `harness`, `test-reviewer`, and the `guard.py` `PreToolUse` hook automatically.
+* **Codex, Cursor, and other Agent Skills harnesses:**
+  ```bash
+  npx skills add DaveBben/swe-skills
+  ```
+  *(Or symlink `skills/align` and `skills/harness` into `.agents/skills/` or `~/.agents/skills/`.)* Invoke `agents/test-reviewer.md` in a fresh chat/subagent to audit a diff's tests.
 
-### 3. Safety guard hook (optional)
+### 2. Copy the methodology (all harnesses)
+Copy the methodology section above into your project's `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` (or your global agent instructions). It is kept opt-in so installing the plugin never bloats sessions that don't need it.
+
+### 3. Standalone safety guard hook (optional, without plugin install)
 `hooks/guard.py` auto-detects Claude Code (`tool_name`) and Antigravity (`toolCall`) JSON schemas—and works as a standalone CLI—with zero per-repo config. Treat it as a convenience workflow rail, not a security boundary; pair it with OS sandboxing and native tool permissions for real isolation.
 
 * **Claude Code:** merge [hooks/examples/claude-settings.json](hooks/examples/claude-settings.json) into `~/.claude/settings.json` (or `.claude/settings.json`), replacing `/path/to/swe-skills`.
@@ -121,6 +128,8 @@ Symlink or copy `skills/` and `agents/` into your tool's discovery directory:
 
 ```bash
 python3 hooks/guard.py --self-test
+agy plugin validate .
+claude plugin validate .
 ```
 
 MIT license.

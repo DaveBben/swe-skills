@@ -4,25 +4,30 @@
 
 ## Layout
 
-* `README.md`: the two-loop methodology (per-slice: **Align & define "done" → Design → Execute → Verify independently**; per-repo: **Harness → Ship, observe & improve**), working rules, toolkit index, and setup.
-* `skills/align/`: vertical slicing and edge-case grilling (`SKILL.md` + `references/edge-cases.md`).
-* `skills/harness/`: two-tier `./check` verification harness setup (Day-1 baseline vs. Hardening), compounding lessons, `references/verification.md`, Python & TypeScript reference packs (`references/{python,typescript}.md`), and optional Python hardening assets (`assets/python/`).
+* `README.md`: the two-loop methodology (per-slice: **Align & define "done" → Design → Execute → Verify independently**; per-repo: **Harness → Ship, observe & improve**), working rules, toolkit index, and cross-harness setup.
+* `skills/align/`: canonical portable skill for vertical slicing and edge-case grilling (`SKILL.md` + `references/edge-cases.md`).
+* `skills/harness/`: canonical portable skill for two-tier `./check` verification harness setup (Day-1 baseline vs. Hardening), compounding lessons, `references/verification.md`, Python & TypeScript reference packs (`references/{python,typescript}.md`), and optional Python hardening assets (`assets/python/`).
 * `agents/test-reviewer.md`: read-only, fresh-context test auditor that proves findings against plausible wrong builds or drops them.
 * `hooks/`: zero-dependency, tool-agnostic `guard.py` (supporting Claude Code, Antigravity, and CLI) + `examples/{claude-settings.json,antigravity-hooks.json}`.
+* `.claude-plugin/`: thin Claude Code plugin & marketplace manifests (`marketplace.json`, `plugin.json`, `hooks.json`) pointing at the root canonical `skills/`, `agents/`, and `hooks/guard.py` with no symlinks or duplication.
+* `plugin.json` & `hooks.json`: thin Antigravity native plugin manifest and root hook registration pointing at `./hooks/guard.py`.
 * `experiments/`: empirical studies backing this minimal design (`01`–`05`).
 * `research/`: local git-ignored evidence notes.
 
 ## Rules for changes
 
 * **Stay minimal and earned:** only add a skill, agent, or hook when plain methodology reliably falls short in real projects or experiments.
-* **Stay tool-agnostic:** skills, agents, and hooks must not assume a single vendor's plugin manifest or per-repo config file. Keep hooks stdlib-only and compatible with both Claude Code and Antigravity stdin/stdout contracts.
+* **Stay tool-agnostic:** canonical `skills/`, `agents/`, and `hooks/guard.py` must not assume a single vendor's plugin manifest or per-repo config file. Keep hooks stdlib-only and compatible with both Claude Code and Antigravity stdin/stdout contracts, and keep harness packaging strictly in the thin root manifests (`.claude-plugin/`, `plugin.json`, `hooks.json`).
+* **Keep versions in sync:** keep `version` identical across `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, and `plugin.json`, and bump all three together.
 * **Write plain English:** short sentences, concrete examples, one idea per bullet. Keep `README.md`, `skills/*/SKILL.md`, and `agents/test-reviewer.md` concise.
 * **Skills and agents cite no research:** the agents executing them don't need citations.
 
 ## Verification
 
-The hook self-test must pass after any change:
+Run the hook self-test and plugin validators after any change:
 
 ```bash
 python3 hooks/guard.py --self-test
+agy plugin validate .
+claude plugin validate .
 ```
