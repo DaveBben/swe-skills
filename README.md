@@ -1,6 +1,6 @@
 # swe-skills
 
-A minimal, tool-agnostic methodology and toolkit for agentic software engineering: **one lightweight two-loop methodology, 3 earned skills, 1 independent reviewer, and 1 lean safety hook.**
+A minimal, tool-agnostic methodology and toolkit for agentic software engineering: **one lightweight two-loop methodology, 3 earned skills, 2 independent reviewers, and 1 lean safety hook.**
 
 Works with Claude Code, Antigravity, Codex, Pi, OpenCode, DeepSeek Harness, Cursor, or any coding agent that reads markdown files and runs shell commands.
 
@@ -39,9 +39,7 @@ Build one small behavioral portion at a time—either pairing interactively or i
 *"The agent says it works" isn't evidence.* Escalate verification in order:
 1. **Fast deterministic checks (`./check`):** format, lint, strict types, and unit/integration tests—keep it fast (<10 s) so you run it constantly.
 2. **Browser and live check (UI or user-facing changes):** exercise the running app in a rendered browser (checking visible state, desktop + mobile viewports, and zero console/network errors), then try it live on your own device before picking the next slice.
-3. **Fresh-context review (non-trivial or risky changes):**
-   * Review the production diff in a fresh context (or with a second model on push/PR) for missing auth/access checks, untrusted input flaws, swallowed errors, and duplicated or bloated code.
-   * For stateful or risky logic (auth, concurrency, money, data writes, tricky bug fixes), run [`agents/test-reviewer.md`](agents/test-reviewer.md) in a separate fresh context to prove the tests actually fail on plausible wrong builds.
+3. **Fresh-context reviews, once, when opening a merge request:** run [`agents/code-reviewer.md`](agents/code-reviewer.md) on the code and [`agents/test-reviewer.md`](agents/test-reviewer.md) on its tests, together and each in its own fresh context. Give them the story and the branch, never the conversation, so they judge the work by its acceptance criteria. They also trace callers, downstream services, and data contracts, because many bugs aren't visible in the diff. They are slow, so don't run them on single portions, and skip them for trivial changes. If the repo has a second-model review, it runs at this point too.
 
 ### Per-repo loop (build once, improve as you go)
 
@@ -71,7 +69,7 @@ Periodically run a small **cleanup slice** to delete dead code, merge duplicated
 Most of the value comes from the methodology and clear task constraints, not a giant stack of skills. Our own empirical studies in [experiments/](experiments/) back this up:
 
 * A two-sentence prompt hit nearly the same bug-catch rate as a full instruction stack ([Experiment 4](experiments/04-bare-prompt/RESULTS.md))—except when requirements were underspecified and the agent guessed wrong (16% vs. 10% invalid tests).
-* A separate `test-reviewer` in a fresh context jumped fault detection from 68% to 85% ([Experiment 2](experiments/02-separate-test-reviewer/RESULTS.md)).
+* A `code-reviewer` with a separate `test-reviewer` beside it found 85% of planted test faults, against 68% for one reviewer doing both jobs ([Experiment 2](experiments/02-separate-test-reviewer/RESULTS.md)).
 * Separate test-writers and hidden tests underperformed or caught 0/57 ([Experiment 1](experiments/01-separate-test-writer/RESULTS.md), [Experiment 3](experiments/03-held-back-tests/RESULTS.md)).
 
 ## The toolkit
@@ -81,9 +79,10 @@ Only the pieces that earn their keep:
 | Piece | Path | Role |
 |---|---|---|
 | **Skill 1: Align** | [skills/align/SKILL.md](skills/align/SKILL.md) | Interview in rounds, map & slice vertically, grill decision boundaries & failure cases, and verify scenarios with a two-products check |
-| **Skill 2: Pairing** | [skills/pairing/SKILL.md](skills/pairing/SKILL.md) | Build together one small behavioral portion at a time, settling choices, probing tests, and committing each green portion to a branch before moving on |
+| **Skill 2: Pairing** | [skills/pairing/SKILL.md](skills/pairing/SKILL.md) | Build together one small behavioral portion at a time, settling choices and committing each green portion to a branch before moving on |
 | **Skill 3: Writing failing tests** | [skills/writing-failing-tests/SKILL.md](skills/writing-failing-tests/SKILL.md) | Write honest red-first tests that protect wiring, defaults, non-zero state transitions, UI navigation, concurrency, and atomicity |
-| **Agent: Test reviewer** | [agents/test-reviewer.md](agents/test-reviewer.md) | Fresh-context, read-only audit of whether tests actually fail on wrong builds |
+| **Agent: Code reviewer** | [agents/code-reviewer.md](agents/code-reviewer.md) | Fresh-context, read-only review of the code for bugs, security holes, broken callers, and missed criteria, before a merge request |
+| **Agent: Test reviewer** | [agents/test-reviewer.md](agents/test-reviewer.md) | Fresh-context, read-only audit of whether tests actually fail on wrong builds, before a merge request |
 | **Hook: Safety guard** | [hooks/guard.py](hooks/guard.py) | Optional workflow rail blocking force-push to `main`, `git add -A/.`, `--no-verify`, secret edits, and destructive infra commands (with thin shims for Pi and OpenCode) |
 
 ---
@@ -103,30 +102,31 @@ The canonical `skills/`, `agents/`, and `hooks/guard.py` live at the repo root w
   ```text
   /plugin install swe --marketplace DaveBben/swe-skills
   ```
-  Then start a new session or run `/reload-plugins`. Installs `swe:align`, `swe:pairing`, `swe:writing-failing-tests`, `swe:test-reviewer`, and the `guard.py` `PreToolUse` hook automatically.
+  Then start a new session or run `/reload-plugins`. Installs `swe:align`, `swe:pairing`, `swe:writing-failing-tests`, `swe:code-reviewer`, `swe:test-reviewer`, and the `guard.py` `PreToolUse` hook automatically.
 * **Antigravity (plugin install):**
   ```bash
   git clone https://github.com/DaveBben/swe-skills.git
   agy plugin install ./swe-skills
   ```
-  *(Or symlink the cloned repo into `~/.gemini/config/plugins/swe` or `.agents/plugins/swe`.)* Installs `align`, `pairing`, `writing-failing-tests`, `test-reviewer`, and the `guard.py` `PreToolUse` hook automatically.
+  *(Or symlink the cloned repo into `~/.gemini/config/plugins/swe` or `.agents/plugins/swe`.)* Installs `align`, `pairing`, `writing-failing-tests`, `code-reviewer`, `test-reviewer`, and the `guard.py` `PreToolUse` hook automatically.
 * **Codex (plugin / skills + hook):**
-  Includes `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`, plus standard root `skills/`. Install skills with `npx skills add DaveBben/swe-skills` (or `npx codex-marketplace add DaveBben/swe-skills --plugins`), and optionally merge [hooks/examples/codex-hooks.json](hooks/examples/codex-hooks.json) into `~/.codex/hooks.json` (or `.codex/hooks.json`). Run `agents/test-reviewer.md` in a fresh subagent/session to audit a diff's tests.
+  Includes `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`, plus standard root `skills/`. Install skills with `npx skills add DaveBben/swe-skills` (or `npx codex-marketplace add DaveBben/swe-skills --plugins`), and optionally merge [hooks/examples/codex-hooks.json](hooks/examples/codex-hooks.json) into `~/.codex/hooks.json` (or `.codex/hooks.json`). Run `agents/code-reviewer.md` and `agents/test-reviewer.md` in fresh subagents or sessions before a merge request.
 * **Pi (package install):**
   ```bash
   pi install git:github.com/DaveBben/swe-skills
   ```
-  *(Or local: `pi install /path/to/swe-skills`.)* Reads `package.json` (`"pi"`), loading `/skill:align`, `/skill:pairing`, `/skill:writing-failing-tests`, `/test-reviewer`, and the [hooks/pi-guard.ts](hooks/pi-guard.ts) `tool_call` extension delegating to `hooks/guard.py`.
+  *(Or local: `pi install /path/to/swe-skills`.)* Reads `package.json` (`"pi"`), loading `/skill:align`, `/skill:pairing`, `/skill:writing-failing-tests`, `/code-reviewer`, `/test-reviewer`, and the [hooks/pi-guard.ts](hooks/pi-guard.ts) `tool_call` extension delegating to `hooks/guard.py`.
 * **OpenCode:**
   ```bash
   npx skills add DaveBben/swe-skills
   mkdir -p ~/.config/opencode/agents ~/.config/opencode/plugins
+  ln -s /path/to/swe-skills/agents/code-reviewer.md ~/.config/opencode/agents/code-reviewer.md
   ln -s /path/to/swe-skills/agents/test-reviewer.md ~/.config/opencode/agents/test-reviewer.md
   ln -s /path/to/swe-skills/hooks/opencode-guard.ts ~/.config/opencode/plugins/swe-guard.ts
   ```
   *(Or install inside a project under `.agents/skills/`, `.opencode/agents/`, and `.opencode/plugins/`.)* `hooks/opencode-guard.ts` resolves symlinks back to `hooks/guard.py` and blocks unsafe `bash`/`edit`/`write` calls via `tool.execute.before`.
 * **DeepSeek Harness (`dsh`):**
-  Reads `AGENTS.md` and standard `.agents/skills/` (`npx skills add DaveBben/swe-skills`, or symlink `skills/*` into `.agents/skills/`). To enable `guard.py`, mount DeepSeek Harness's Claude Code hooks bridge against `.claude-plugin/hooks.json` using [hooks/examples/dsh-cordis-patch.yml](hooks/examples/dsh-cordis-patch.yml). Run `agents/test-reviewer.md` in a fresh subagent/session to audit tests.
+  Reads `AGENTS.md` and standard `.agents/skills/` (`npx skills add DaveBben/swe-skills`, or symlink `skills/*` into `.agents/skills/`). To enable `guard.py`, mount DeepSeek Harness's Claude Code hooks bridge against `.claude-plugin/hooks.json` using [hooks/examples/dsh-cordis-patch.yml](hooks/examples/dsh-cordis-patch.yml). Run `agents/code-reviewer.md` and `agents/test-reviewer.md` in fresh subagents or sessions before a merge request.
 * **Cursor and other Agent Skills harnesses:**
   ```bash
   npx skills add DaveBben/swe-skills

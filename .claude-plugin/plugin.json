@@ -1,7 +1,7 @@
 {
   "name": "swe",
-  "version": "2.1.0",
-  "description": "Minimal, tool-agnostic agentic software engineering toolkit: align (story interviewing, vertical slicing & boundary grilling), pairing (portion-by-portion collaborative building with per-portion local commits), writing-failing-tests (honest red-first tests), test-reviewer (fresh-context, read-only test auditor), and guard.py (PreToolUse git/secret/infra safety rail).",
+  "version": "2.2.0",
+  "description": "Minimal, tool-agnostic agentic software engineering toolkit: align (story interviewing, vertical slicing & boundary grilling), pairing (portion-by-portion collaborative building with per-portion local commits), writing-failing-tests (honest red-first tests), code-reviewer and test-reviewer (fresh-context, read-only reviews before a merge request), and guard.py (PreToolUse git/secret/infra safety rail).",
   "license": "MIT",
   "author": {
     "name": "DaveBben"

@@ -1,6 +1,6 @@
 {
   "name": "swe-skills",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "description": "Minimal, tool-agnostic methodology and toolkit for agentic software engineering.",
@@ -16,6 +16,7 @@
       "./hooks/pi-guard.ts"
     ],
     "prompts": [
+      "./agents/code-reviewer.md",
       "./agents/test-reviewer.md"
     ]
   }

@@ -19,8 +19,8 @@ bash -c, eval, xargs, find -exec):
     `helm install/upgrade/uninstall`, `DROP DATABASE`) without `--dry-run`/`plan`.
   - Secret file edits (`.env.prod*`, `id_rsa`, `id_ed25519`, `*.pem`; plus any real `.env` in
     subagents when `agent_type` is present, allowing `.env.example`/`.sample`/`.template`/`.test`/`.ci`/`.dist`).
-  - Read-only `test-reviewer` (Claude Code / CLI `--role`; Antigravity does not pass `agent_type`):
-    blocks repo edits outside TMPDIR and mutating git commands.
+  - Read-only `code-reviewer` and `test-reviewer` (Claude Code / CLI `--role`; Antigravity does not
+    pass `agent_type`): blocks repo edits outside TMPDIR and mutating git commands.
 
 Run with `--self-test` to verify all rules.
 """
@@ -33,7 +33,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-REVIEWER_READONLY = {"test-reviewer"}
+REVIEWER_READONLY = {"code-reviewer", "test-reviewer"}
 
 GIT_ADD_MSG = (
     "Blocked: do not stage with `git add -A`, `--all`, `.`, or `*`—a blanket add sweeps "
@@ -350,7 +350,9 @@ def self_test():
     assert check({"tool_name": "write_file", "tool_input": {"path": "/repo/.env.production"}})
     assert check({"tool_name": "edit", "tool_input": {"filePath": "/repo/.env.example"}}) is None
 
-    # Read-only test-reviewer allows temp-dir probes, blocks repo edits and mutating git
+    # Read-only reviewers allow temp-dir probes, block repo edits and mutating git
+    assert check({"agent_type": "swe:code-reviewer", "tool_name": "Edit", "tool_input": {"file_path": "/repo/app.py"}})
+    assert check({"agent_type": "code-reviewer", "tool_name": "Bash", "tool_input": {"command": "git push origin feature"}})
     assert check({"agent_type": "test-reviewer", "tool_name": "Edit", "tool_input": {"file_path": "/repo/app.py"}})
     assert check({"agent_type": "test-reviewer", "tool_name": "Edit", "tool_input": {"file_path": "/tmp/probe/app.py"}}) is None
     assert check({"agent_type": "test-reviewer", "tool_name": "Bash", "tool_input": {"command": "git worktree add /tmp/probe HEAD"}}) is None
