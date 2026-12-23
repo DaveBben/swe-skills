@@ -79,7 +79,7 @@ Only the pieces that earn their keep:
 | Piece | Path | Role |
 |---|---|---|
 | **Skill 1: Align** | [skills/align/SKILL.md](skills/align/SKILL.md) | Slice thin and grill for failure/edge cases before writing code |
-| **Skill 2: Harness** | [skills/harness/SKILL.md](skills/harness/SKILL.md) | Bootstrap a Day-1 `./check` (with Python & TypeScript packs), add hardening checks when earned, and compound bugs into checks |
+| **Skill 2: Harness** | [skills/harness/SKILL.md](skills/harness/SKILL.md) | Bootstrap a Day-1 `./check` (with Python, TypeScript, Rust, Java, Swift, and C packs), add hardening checks when earned, and compound bugs into checks |
 | **Agent: Test reviewer** | [agents/test-reviewer.md](agents/test-reviewer.md) | Fresh-context, read-only audit of whether tests actually fail on wrong builds |
 | **Hook: Safety guard** | [hooks/guard.py](hooks/guard.py) | Optional workflow rail blocking force-push to `main`, `git add -A/.`, `--no-verify`, secret edits, and destructive infra commands (with thin shims for Pi and OpenCode) |
 

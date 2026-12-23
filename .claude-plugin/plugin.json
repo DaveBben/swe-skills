@@ -1,7 +1,7 @@
 {
   "name": "swe",
   "version": "1.0.0",
-  "description": "Minimal, tool-agnostic agentic software engineering toolkit: align (vertical slicing & edge-case grilling), harness (two-tier ./check setup for Python/TypeScript & compounding lessons), test-reviewer (fresh-context, read-only test auditor), and guard.py (PreToolUse git/secret/infra safety rail).",
+  "description": "Minimal, tool-agnostic agentic software engineering toolkit: align (vertical slicing & edge-case grilling), harness (two-tier ./check setup for Python/TypeScript/Rust/Java/Swift/C & compounding lessons), test-reviewer (fresh-context, read-only test auditor), and guard.py (PreToolUse git/secret/infra safety rail).",
   "license": "MIT",
   "author": {
     "name": "DaveBben"
