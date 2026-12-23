@@ -33,10 +33,10 @@ Use [references/edge-cases.md](references/edge-cases.md) to keep slices thin:
 
 ## 3. Grill for rules and edge cases
 
-Follow the interview habits and 10 edge probes in [references/edge-cases.md](references/edge-cases.md):
+Follow the interview habits and edge-case probes in [references/edge-cases.md](references/edge-cases.md):
 
-* Ask **who, what, and why** open first (no anchoring), grounded in the last real case or current workaround.
-* Probe **only edges that can actually happen** here—empty states, limits, hostile input, retries/double-submits, concurrency, auth, halfway failures and post-failure state, mid-flow interruptions (refresh/back/dead tab), time/expiry, and undo or deleted/edited parents.
+* Ask **who, what, and why** open first (one question at a time, no anchoring), grounded in the last real case or current workaround; check for rule variations (same action, different outcome) and secondary side effects (notifications, logs, events, other affected roles).
+* Probe **only edges that can actually happen** here—empty/uninitialized states, resource limits, bad/corrupt input, retries/out-of-order events, concurrency, auth/OS permissions, offline/flaky links or sensors, halfway failures and post-failure state, crashes/backgrounding/power loss, clocks/watchdogs/expiry, upgrades/version skew, undo or edited/deleted parents, and unattended fail-safe recovery.
 * Batch 2–3 related edge questions with a **recommended default** worded so "yes" accepts it, stating what the alternative changes.
 * Ask *"what could go badly a month after launch?"* before finalizing.
 
@@ -45,7 +45,7 @@ Follow the interview habits and 10 edge probes in [references/edge-cases.md](ref
 Write the slice inline in chat (or as an ephemeral scratch note / PR description—let passing tests become the permanent spec instead of maintaining a drifting `SPEC.md`) using the template in [references/edge-cases.md](references/edge-cases.md):
 
 * **Goal:** one sentence stating who gets what outcome.
-* **Constraints (optional):** 1–4 merge-checkable limits (e.g., mobile layout, hard latency, no user accounts) that feed directly into `harness`.
+* **Constraints (optional):** 1–4 merge-checkable limits (e.g., mobile layout, hard latency, RAM/flash cap, offline-first, no user accounts) that feed directly into `harness`.
 * **Scenarios / "done" criteria (`AC-1`, `AC-2`, …):** stable IDs with something verifiable—concrete `Given / When / Then` scenarios, a markdown table for multi-case rules, a measurable metric, or golden example outputs—covering happy path, boundaries, and failure outcomes including preserved post-failure state.
 * **Out of scope** and **Open questions (if any):** drop N/A items; never start building while an open question could still change a scenario.
 
@@ -55,4 +55,4 @@ Before showing the final draft, test every scenario: **could two developers obey
 
 ## 6. Read back and confirm
 
-Show the scenarios, constraints, and out-of-scope list and ask what is wrong or missing. Stop once read-back surfaces nothing new—then move on to designing the approach, setting up `harness` if needed, or implementing the slice.
+Show the scenarios, constraints, and out-of-scope list and ask what is wrong or missing. Stop once read-back surfaces nothing new—or when the user asks to finalize now (listing any leftover gaps under `Open questions` with who can answer them)—then move on to designing the approach, setting up `harness` if needed, or implementing the slice.

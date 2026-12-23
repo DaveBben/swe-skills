@@ -17,7 +17,7 @@ Agentic work runs as **two loops**: a fast loop per thin slice, and a compoundin
 #### 1. Align and define "done"
 Agree on the problem, why it matters, **one thin vertical slice**, and **checkable acceptance criteria** before writing code.
 * Write "done" in a form something can verify—executable `Given / When / Then` scenarios, a test table, a measurable metric, or golden example outputs. An agent cannot verify its work against a vague goal.
-* Surface failure and edge cases upfront (empty states, limits, retries, concurrency, auth, halfway failures, interruptions, expiry, undo), and state what is out of scope for now.
+* Surface failure and edge cases upfront (empty/uninitialized states, resource limits, retries/out-of-order events, concurrency, auth/OS permissions, offline/flaky links, halfway failures, crashes/power loss, clocks/expiry, version skew, safe fallback, undo), and state what is out of scope for now.
 * If an unknown blocks alignment (API behavior, feasibility, or a new UI flow), run a quick throwaway **spike** first—keep the answer and discard the code.
 * Keep slice specs ephemeral (in chat, a scratch note, or the PR description) and let passing tests become the permanent record—avoid maintaining a prose spec that drifts from code.
 * Load [`skills/align/SKILL.md`](skills/align/SKILL.md) when requirements are fuzzy or you want structured slicing and edge-case grilling.

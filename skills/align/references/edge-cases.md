@@ -4,10 +4,12 @@ People usually know the happy path; they rarely think through empty states, race
 
 ## How to ask
 
-* **Open before closed:** ask who, what, and why open—no options or recommendation—so you don't anchor the goal.
+* **Open before closed, one at a time:** ask who, what, and why open—one question per turn, in the user's words, with no options or recommendation—so you don't anchor the goal.
+* **Hold back dependent questions:** wait to ask follow-ups whose relevance depends on a question still open.
 * **Past before hypothetical:** *"walk me through the last time this happened"* (or the closest workaround used today) beats *"what would you want?"*.
 * **Recommend bounded defaults on edges:** batch 2–3 closely related edge cases with a recommended default so "yes" accepts them, stating what the alternative changes.
 * **Concrete values over fuzzy words:** replace *"fast"*, *"valid"*, or *"handles errors"* with real values and exact visible outcomes.
+* **Check variations and side effects:** ask where the same action gives a different result (states, modes, tiers) and what secondary side effects must occur (notifications, audit logs, webhooks, events, metrics, or other affected roles).
 * **Probe solutions gently:** when someone names a mechanism (*"add a cache"*, *"use OAuth"*), ask why once to uncover the real need—often a simpler design eliminates entire failure classes.
 * **Catch overloaded words:** flag domain terms that could mean two things (*"does 'claimed' mean temporarily reserved or permanently taken?"*).
 * **Distinguish `N/A` from `unknown`:** drop topics that cannot happen; record real unknowns under `Open questions` with who can answer them.
@@ -15,31 +17,34 @@ People usually know the happy path; they rarely think through empty states, race
 
 ## Vertical slicing guide
 
-A slice is the right size when one person can hold all of it in their head and verify it by trying the live app.
+A slice is the right size when one person can hold all of it in their head and verify it against the live system (app, API, CLI, or device).
 
-* **Vertical vs. horizontal:** *"host adds a gift and guest claims it"* is vertical; *"build DB schema"* or *"build API layer"* is horizontal (leave task breakdown to design and implementation).
+* **Vertical vs. horizontal:** *"host adds a gift and guest claims it"* (or *"sensor reads value, persists it, and exposes it over the API"*) is vertical; *"build DB schema"* or *"write driver layer"* is horizontal (leave task breakdown to design and implementation).
 * **Split smells:** more than ~5–6 scenarios, *"and"* joining two independent journeys, or inability to state "done" in one sentence.
 * **Split axes** (pick whichever keeps every slice a real user outcome):
   * **Workflow steps:** first and last steps now, middle steps later.
   * **Business rules:** core rule now, exceptions and variations later.
   * **Data shape:** single item or one format now, bulk or extra formats later.
   * **Simple before clever:** exact match or basic view now, search/ranking/optimization later.
-* **Slice order:** Slice #1 is the walking skeleton (real persistence + real UI path + `./check`). After it runs live, order remaining slices by riskiest assumption/learning first, then user value.
+* **Slice order:** Slice #1 is the walking skeleton (real end-to-end path across storage/hardware/interface + `./check`). After it runs live, order remaining slices by riskiest assumption/learning first, then user value.
 
-## Ten edge-case probes
+## Edge-case probes
 
 Skip any probe that cannot occur or is already out of scope; drop rare, low-cost noise:
 
-1. **Nothing there:** empty state, zero items, all items consumed/claimed, or first-run user.
-2. **Too much / limits:** max lengths, zero or negative counts, pagination, bulk input, or overflow.
-3. **Bad or hostile input:** malformed URLs/text, missing required fields, abusive content, or injection.
-4. **Happens twice (idempotency):** double-click submit, browser retry, or replayed request.
-5. **Two actors at once:** concurrent edits or last-item race—who wins, and what does the loser see?
-6. **Not allowed:** unauthorized role, wrong/missing link or token, expired session, or another user's record.
-7. **Fails halfway & post-failure state:** DB, network, or downstream error midway—what state must stay clean and untouched?
-8. **Interrupted partway:** back button, page refresh, dead tab, or signed-out deep link.
-9. **Time, expiry & ordering:** stale tabs, expired links/invites, timezones, and tie-breaking sort order.
-10. **Lifecycle & undo:** accidental action/undo, or parent record edited/deleted after someone acted on it.
+1. **Nothing there / uninitialized:** empty state, zero items, missing config or calibration, first boot, or cold cache.
+2. **Limits & resource exhaustion:** zero/negative/max values, integer overflow, memory/flash/disk/queue full, rate limits, pagination, or bulk input.
+3. **Bad, corrupt, or hostile input:** malformed, truncated, or out-of-range payloads, bad encoding/units/checksums, missing fields, abusive content, or injection.
+4. **Happens twice or out of order (idempotency & ordering):** duplicate webhooks/events, retries, double-submits, replayed packets, or late/out-of-order messages.
+5. **Concurrent actors & races:** simultaneous writes, last-item race, multi-thread/ISR contention, or lock/deadlock—who wins, and what does the loser see?
+6. **Not allowed / missing permissions:** unauthorized role or tenant, wrong/expired token, revoked OS permission (camera, location, notifications, files), or locked hardware interface.
+7. **Offline, flaky links & dependency loss:** airplane mode, slow or down upstream, reconnect sync conflicts, dropped Bluetooth/serial/peripheral link, or noisy/missing sensor readings.
+8. **Fails halfway & post-failure state:** DB, network, downstream, or flash/disk write error midway—what state must stay atomic, clean, and untouched?
+9. **Interrupted, backgrounded, or power-lost:** process `SIGTERM`, app backgrounded or OS-killed, browser refresh/back, dropped connection mid-stream, or brownout/power loss mid-write.
+10. **Time, clocks & expiry:** timezones/DST, clock skew (wall vs. monotonic clock), expired tokens/leases/TTLs, timeouts/watchdogs, and tie-breaking sort order.
+11. **Upgrades, migrations & version skew:** old client talking to new server (or vice versa), rolling deploys, schema/config/EEPROM migration, rollback, or interrupted OTA update.
+12. **Lifecycle, edits & undo:** accidental action/undo, parent record edited/deleted after action, or stale persisted/cached state.
+13. **Unattended failure & safe fallback:** when no user is watching (background jobs, daemons, firmware), what is the safe/degraded resting state, what retries vs. dead-letters, and how is a human alerted?
 
 ## Two-products ambiguity check
 
@@ -59,7 +64,7 @@ Keep scenarios short, concrete, and free of implementation details. Treat this n
 # <Slice title>
 
 **Goal:** <One sentence: who can do what, and why.>
-**Constraints:** <Optional 1–4 merge-checkable limits, e.g., mobile viewport, no user accounts>
+**Constraints:** <Optional 1–4 merge-checkable limits, e.g., mobile viewport, <50 ms p95, RAM/flash cap, offline-first, no user accounts>
 
 ## Scenarios
 
