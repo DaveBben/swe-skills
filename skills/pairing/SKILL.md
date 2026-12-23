@@ -34,6 +34,8 @@ Repeat steps 1–4 for each portion. Do not start the next portion until the cur
 
 * State briefly what this portion will build and what its first failing tests will prove.
 * Surface **1–2 concrete product or design choices** that this portion depends on—each with bounded options, trade-offs, and your recommendation—and wait for the user's call before writing code.
+* **Show the data model before storing anything:** in the portion that first saves data, and whenever a later one changes its shape, show a small table of what each record holds, how records relate, what must be unique, and what is kept or thrown away over time. Say which parts are hard to change once real data exists, recommend, and wait for a yes. Naming the database is not enough.
+* **Treat other hard-to-undo choices the same way:** a public API or file format, what is sent to an outside service, and how simultaneous writes are kept safe. Bring each up as a choice before building it, never as a detail in the report.
 * **Explain on request:** if the user asks to compare approaches or asks what a library/pattern is, give a short plain-English comparison table or 2–3 sentence explanation grounded in this project's constraints.
 * **Push back with concrete examples:** if the user's choice has a sharp side effect (like ignoring punctuation merging `C` and `C++` when delete is out of scope), show the concrete case clearly so they can decide with eyes open. Follow their call once they weigh it.
 * **Keep the spec honest:** whenever pairing settles a product rule or resolves an open question, update the spec file (if one exists in the repo) in the same portion so the spec never drifts from the code.
