@@ -1,12 +1,13 @@
 # Guide for agents
 
-`swe-skills` is a minimal, tool-agnostic methodology and toolkit for agentic software engineering: one two-loop methodology, two earned skills (`align` and `harness`), one empirically proven independent agent (`test-reviewer`), and one lean self-contained safety hook (`guard.py`).
+`swe-skills` is a minimal, tool-agnostic methodology and toolkit for agentic software engineering: one two-loop methodology, three earned skills (`align`, `pairing`, and `writing-failing-tests`), one empirically proven independent agent (`test-reviewer`), and one lean self-contained safety hook (`guard.py`). Repository verification harnesses belong in per-language template/harness plugins (such as `python-template`), not here.
 
 ## Layout
 
-* `README.md`: the two-loop methodology (per-slice: **Align & define "done" → Design → Execute → Verify independently**; per-repo: **Harness → Ship, observe & improve**), working rules, toolkit index, and cross-harness setup.
-* `skills/align/`: canonical portable skill for vertical slicing and edge-case grilling (`SKILL.md` + `references/edge-cases.md`).
-* `skills/harness/`: canonical portable skill for two-tier `./check` verification harness setup (Day-1 baseline vs. Hardening), compounding lessons, `references/verification.md`, 6 on-demand language packs (`references/{python,typescript,rust,java,swift,c}.md`), and optional Python hardening assets (`assets/python/`).
+* `README.md`: the two-loop methodology (per-slice: **Align & define "done" → Design → Execute in small committed portions → Verify independently**; per-repo: **Repository harness → Ship, observe & improve**), working rules, toolkit index, and cross-harness setup.
+* `skills/align/`: canonical portable skill for story interviewing, vertical slicing/mapping, decision-boundary grilling, and two-products checks (`SKILL.md` + on-demand `references/{interview,slicing,edge-cases,template}.md`).
+* `skills/pairing/`: canonical portable skill for building an agreed spec together one behavioral portion at a time, settling choices before each portion, writing failing tests first, probing tests by removing each added piece, committing to a branch before moving to the next portion, and ending with a merge request.
+* `skills/writing-failing-tests/`: canonical portable skill for writing honest red-first tests (`SKILL.md` + on-demand `references/{test-levels,wrong-build-traps}.md`).
 * `agents/test-reviewer.md`: read-only, fresh-context test auditor that proves findings against plausible wrong builds or drops them.
 * `hooks/`: zero-dependency, tool-agnostic `guard.py` (supporting Claude Code, Antigravity, Codex, DeepSeek Harness bridges, and CLI), thin zero-dep TypeScript shims (`pi-guard.ts` for Pi and `opencode-guard.ts` for OpenCode) that delegate to `guard.py`, and `examples/{claude-settings.json,antigravity-hooks.json,codex-hooks.json,dsh-cordis-patch.yml}`.
 * `.claude-plugin/`: thin Claude Code plugin & marketplace manifests (`marketplace.json`, `plugin.json`, `hooks.json`) pointing at the root canonical `skills/`, `agents/`, and `hooks/guard.py` with no symlinks or duplication (also consumable by DeepSeek Harness's `@deepseek-ai/dsh-hooks-claude-code` bridge).

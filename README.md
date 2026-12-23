@@ -1,6 +1,6 @@
 # swe-skills
 
-A minimal, tool-agnostic methodology and toolkit for agentic software engineering: **one lightweight two-loop methodology, 2 earned skills, 1 independent reviewer, and 1 lean safety hook.**
+A minimal, tool-agnostic methodology and toolkit for agentic software engineering: **one lightweight two-loop methodology, 3 earned skills, 1 independent reviewer, and 1 lean safety hook.**
 
 Works with Claude Code, Antigravity, Codex, Pi, OpenCode, DeepSeek Harness, Cursor, or any coding agent that reads markdown files and runs shell commands.
 
@@ -16,40 +16,42 @@ Agentic work runs as **two loops**: a fast loop per thin slice, and a compoundin
 
 #### 1. Align and define "done"
 Agree on the problem, why it matters, **one thin vertical slice**, and **checkable acceptance criteria** before writing code.
-* Write "done" in a form something can verify—executable `Given / When / Then` scenarios, a test table, a measurable metric, or golden example outputs. An agent cannot verify its work against a vague goal.
-* Surface failure and edge cases upfront (empty/uninitialized states, resource limits, retries/out-of-order events, concurrency, auth/OS permissions, offline/flaky links, halfway failures, crashes/power loss, clocks/expiry, version skew, safe fallback, undo), and state what is out of scope for now.
-* If an unknown blocks alignment (API behavior, feasibility, or a new UI flow), run a quick throwaway **spike** first—keep the answer and discard the code.
-* Keep slice specs ephemeral (in chat, a scratch note, or the PR description) and let passing tests become the permanent record—avoid maintaining a prose spec that drifts from code.
-* Load [`skills/align/SKILL.md`](skills/align/SKILL.md) when requirements are fuzzy or you want structured slicing and edge-case grilling.
+* Write "done" in a form something can verify—executable `Given / When / Then` scenarios with concrete examples, a test table, short multi-step traces, or golden outputs. An agent cannot verify its work against a vague goal.
+* Grill decision boundaries inside each rule upfront—exact matching (case, spaces, punctuation), zero-item empty states, tie-breaking order, what happens after a reset/retry, time anchors, max waits/fallbacks, preserved-state scope on Back/refresh, and what is out of scope.
+* If an unknown blocks alignment (API behavior, feasibility, or a new UI flow), run a quick throwaway **spike** first—keep the answer, discard the code, and return to grilling the remaining criteria.
+* Resolve all open questions that could change a scenario before moving to design or coding.
+* Load [`skills/align/SKILL.md`](skills/align/SKILL.md) to interview in rounds, map and slice vertically, grill boundaries, and run a two-products check.
 
 #### 2. Design
-Talk through the simplest approach before coding.
-* Have the agent push back on assumptions and call out the 2–3 choices that are painful to undo later (data model, concurrency/integrity boundaries, external contracts).
+Start with your rough approach (even a few lines) and have the agent critique it rather than author the whole design, so the architecture stays yours to debug and evolve.
+* Have the agent push back on concrete risks to `AC-n` and call out the 2–3 choices that are painful to undo later (data model, concurrency/integrity boundaries, external contracts)—and say plainly when the approach holds.
 * Keep the plan brief (a few bullets in chat or the PR description); only save a durable note for choices that are genuinely hard to reverse.
 
-#### 3. Execute in small slices
-Build, run `./check`, and fix one piece at a time against the agreed criteria.
+#### 3. Execute in small committed portions
+Build one small behavioral portion at a time—either pairing interactively or in tight red-green loops—so you always understand and trust the code.
+* **Pair by default on code you own:** load [`skills/pairing/SKILL.md`](skills/pairing/SKILL.md) to walk through ordered portions, settle choices before each portion, update the spec when rules settle, save every check as a test, and **commit each green portion to a branch before moving to the next**.
+* **Write honest failing tests first:** load [`skills/writing-failing-tests/SKILL.md`](skills/writing-failing-tests/SKILL.md) to protect real wiring, production defaults, non-zero state transitions, rendered UI navigation, overlapping concurrency, and crash-mid-write atomicity—and verify every test fails on its rule assertion before implementing.
 * **Keep context clean:** start a fresh session (`/clear`) for each slice—and between align/design and coding when context gets long—so stale logs don't degrade execution.
-* **Checkpoint and reset on loops:** commit green checkpoints before risky edits. If 2–3 fix attempts loop on the same failure, `git reset` to the last green checkpoint and rethink fresh instead of layering patches on broken code.
-* **Rule:** a change is not done until `./check` passes.
+* **Checkpoint and reset on loops:** if 2–3 fix attempts loop on the same failure, `git reset` to the last green commit and rethink fresh instead of layering patches on broken code.
+* **Rule:** a portion is not done until `./check` passes.
 
 #### 4. Verify independently
 *"The agent says it works" isn't evidence.* Escalate verification in order:
 1. **Fast deterministic checks (`./check`):** format, lint, strict types, and unit/integration tests—keep it fast (<10 s) so you run it constantly.
-2. **Browser and live check (UI or user-facing changes):** exercise the running app in a headless browser (`./check --ui` or a quick Playwright pass checking visible state, desktop + mobile, and zero console/network errors), then click through it yourself before picking the next slice.
+2. **Browser and live check (UI or user-facing changes):** exercise the running app in a rendered browser (checking visible state, desktop + mobile viewports, and zero console/network errors), then try it live on your own device before picking the next slice.
 3. **Fresh-context review (non-trivial or risky changes):**
-   * Review the production diff in a fresh context for missing auth/access checks, untrusted input flaws, swallowed errors, and duplicated or bloated code.
-   * For stateful or risky logic (auth, concurrency, money, data writes, tricky bug fixes), also run [`agents/test-reviewer.md`](agents/test-reviewer.md) in a separate fresh context to prove the tests actually fail on plausible wrong builds.
+   * Review the production diff in a fresh context (or with a second model on push/PR) for missing auth/access checks, untrusted input flaws, swallowed errors, and duplicated or bloated code.
+   * For stateful or risky logic (auth, concurrency, money, data writes, tricky bug fixes), run [`agents/test-reviewer.md`](agents/test-reviewer.md) in a separate fresh context to prove the tests actually fail on plausible wrong builds.
 
 ### Per-repo loop (build once, improve as you go)
 
-#### Set up the harness
-Give the agent the context, tools, permissions, and fast `./check` feedback loop it needs once per repository. Start with a **Day-1 baseline** (format, lint, strict types, tests, fast `./check`), and add heavier checks only as the repo earns them. Load [`skills/harness/SKILL.md`](skills/harness/SKILL.md) to bootstrap a stack or tighten checks.
+#### Set up the repository harness
+Harness engineering belongs with the repository and its language stack—use a dedicated language template/harness skill (such as `python-template` / `python-harness` for Python, or an equivalent skill for your stack) rather than generic cross-language boilerplate. Give every repo a fast `<10 s` Day-1 `./check` (format, lint, strict types, deterministic tests), wire git `pre-push` and CI gates (plus second-model branch review where supported), and add heavier checks as the codebase earns them.
 
 #### Ship, observe, and improve
 When something fails in review, live use, or production:
 1. Fix the output.
-2. Compound the lesson into the cheapest permanent guardrail so it does not recur—**type/schema constraint → lint/static check → regression test → one-line prose rule** as a last resort.
+2. Compound the lesson into the cheapest permanent repo guardrail so it does not recur—**type/schema constraint → lint/static check → regression test → one-line prose rule** as a last resort.
 
 Periodically run a small **cleanup slice** to delete dead code, merge duplicated helpers, and reverse structural drift before it compounds.
 
@@ -78,8 +80,9 @@ Only the pieces that earn their keep:
 
 | Piece | Path | Role |
 |---|---|---|
-| **Skill 1: Align** | [skills/align/SKILL.md](skills/align/SKILL.md) | Slice thin and grill for failure/edge cases before writing code |
-| **Skill 2: Harness** | [skills/harness/SKILL.md](skills/harness/SKILL.md) | Bootstrap a Day-1 `./check` (with Python, TypeScript, Rust, Java, Swift, and C packs), add hardening checks when earned, and compound bugs into checks |
+| **Skill 1: Align** | [skills/align/SKILL.md](skills/align/SKILL.md) | Interview in rounds, map & slice vertically, grill decision boundaries & failure cases, and verify scenarios with a two-products check |
+| **Skill 2: Pairing** | [skills/pairing/SKILL.md](skills/pairing/SKILL.md) | Build together one small behavioral portion at a time, settling choices, probing tests, and committing each green portion to a branch before moving on |
+| **Skill 3: Writing failing tests** | [skills/writing-failing-tests/SKILL.md](skills/writing-failing-tests/SKILL.md) | Write honest red-first tests that protect wiring, defaults, non-zero state transitions, UI navigation, concurrency, and atomicity |
 | **Agent: Test reviewer** | [agents/test-reviewer.md](agents/test-reviewer.md) | Fresh-context, read-only audit of whether tests actually fail on wrong builds |
 | **Hook: Safety guard** | [hooks/guard.py](hooks/guard.py) | Optional workflow rail blocking force-push to `main`, `git add -A/.`, `--no-verify`, secret edits, and destructive infra commands (with thin shims for Pi and OpenCode) |
 
@@ -100,20 +103,20 @@ The canonical `skills/`, `agents/`, and `hooks/guard.py` live at the repo root w
   ```text
   /plugin install swe --marketplace DaveBben/swe-skills
   ```
-  Then start a new session or run `/reload-plugins`. Installs `swe:align`, `swe:harness`, `swe:test-reviewer`, and the `guard.py` `PreToolUse` hook automatically.
+  Then start a new session or run `/reload-plugins`. Installs `swe:align`, `swe:pairing`, `swe:writing-failing-tests`, `swe:test-reviewer`, and the `guard.py` `PreToolUse` hook automatically.
 * **Antigravity (plugin install):**
   ```bash
   git clone https://github.com/DaveBben/swe-skills.git
   agy plugin install ./swe-skills
   ```
-  *(Or symlink the cloned repo into `~/.gemini/config/plugins/swe` or `.agents/plugins/swe`.)* Installs `align`, `harness`, `test-reviewer`, and the `guard.py` `PreToolUse` hook automatically.
+  *(Or symlink the cloned repo into `~/.gemini/config/plugins/swe` or `.agents/plugins/swe`.)* Installs `align`, `pairing`, `writing-failing-tests`, `test-reviewer`, and the `guard.py` `PreToolUse` hook automatically.
 * **Codex (plugin / skills + hook):**
   Includes `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`, plus standard root `skills/`. Install skills with `npx skills add DaveBben/swe-skills` (or `npx codex-marketplace add DaveBben/swe-skills --plugins`), and optionally merge [hooks/examples/codex-hooks.json](hooks/examples/codex-hooks.json) into `~/.codex/hooks.json` (or `.codex/hooks.json`). Run `agents/test-reviewer.md` in a fresh subagent/session to audit a diff's tests.
 * **Pi (package install):**
   ```bash
   pi install git:github.com/DaveBben/swe-skills
   ```
-  *(Or local: `pi install /path/to/swe-skills`.)* Reads `package.json` (`"pi"`), loading `/skill:align`, `/skill:harness`, `/test-reviewer`, and the [hooks/pi-guard.ts](hooks/pi-guard.ts) `tool_call` extension delegating to `hooks/guard.py`.
+  *(Or local: `pi install /path/to/swe-skills`.)* Reads `package.json` (`"pi"`), loading `/skill:align`, `/skill:pairing`, `/skill:writing-failing-tests`, `/test-reviewer`, and the [hooks/pi-guard.ts](hooks/pi-guard.ts) `tool_call` extension delegating to `hooks/guard.py`.
 * **OpenCode:**
   ```bash
   npx skills add DaveBben/swe-skills
@@ -128,7 +131,7 @@ The canonical `skills/`, `agents/`, and `hooks/guard.py` live at the repo root w
   ```bash
   npx skills add DaveBben/swe-skills
   ```
-  *(Or symlink `skills/align` and `skills/harness` into `.agents/skills/` or `~/.agents/skills/`.)*
+  *(Or symlink `skills/align`, `skills/pairing`, and `skills/writing-failing-tests` into `.agents/skills/` or `~/.agents/skills/`.)*
 
 ### 2. Copy the methodology (all harnesses)
 Copy the methodology section above into your project's `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` (or your global agent instructions). It is kept opt-in so installing the plugin never bloats sessions that don't need it.

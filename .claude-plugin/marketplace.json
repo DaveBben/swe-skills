@@ -4,13 +4,13 @@
   "owner": {
     "name": "DaveBben"
   },
-  "description": "A minimal, tool-agnostic methodology and toolkit for agentic software engineering: align & harness skills, a fresh-context test-reviewer agent, and a lean safety guard hook.",
+  "description": "A minimal, tool-agnostic methodology and toolkit for agentic software engineering: align, pairing, and writing-failing-tests skills, a fresh-context test-reviewer agent, and a lean safety guard hook.",
   "plugins": [
     {
       "name": "swe",
       "source": "./",
-      "description": "Minimal, tool-agnostic agentic software engineering toolkit: align (vertical slicing & edge-case grilling), harness (two-tier ./check setup for Python/TypeScript/Rust/Java/Swift/C & compounding lessons), test-reviewer (fresh-context, read-only test auditor), and guard.py (PreToolUse git/secret/infra safety rail).",
-      "version": "1.0.0",
+      "description": "Minimal, tool-agnostic agentic software engineering toolkit: align (story interviewing, vertical slicing & boundary grilling), pairing (portion-by-portion collaborative building with per-portion local commits), writing-failing-tests (honest red-first tests), test-reviewer (fresh-context, read-only test auditor), and guard.py (PreToolUse git/secret/infra safety rail).",
+      "version": "2.0.0",
       "license": "MIT",
       "author": {
         "name": "DaveBben"

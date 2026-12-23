@@ -10,7 +10,7 @@
         "source": "local",
         "path": "./"
       },
-      "description": "Minimal, tool-agnostic agentic software engineering toolkit: align & harness skills, a fresh-context test-reviewer agent, and a lean safety guard hook.",
+      "description": "Minimal, tool-agnostic agentic software engineering toolkit: align, pairing, and writing-failing-tests skills, a fresh-context test-reviewer agent, and a lean safety guard hook.",
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"

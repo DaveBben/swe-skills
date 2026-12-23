@@ -1,58 +1,84 @@
 ---
 name: align
 description: >-
-  Use before designing or coding when an idea, feature request, or new app is fuzzy
-  or needs concrete behavioral scenarios and edge-case grilling ("help me scope X",
-  "let's align on what to build", "what edge cases am I missing", "write scenarios
-  for X"). Produces one thin vertical slice with executable Given/When/Then scenarios
-  and explicit failure cases. Not for implementation design, setting up tests/linters
-  (use harness), or trivial one-line edits.
+  Use first, before any design or code, when an idea, feature request, PRD, ticket,
+  or new product is fuzzy or could be built two different ways ("help me scope X",
+  "let's align on what to build", "write a story for X", "split this PRD into slices",
+  "what edge cases am I missing", "write scenarios for X"). Interviews in rounds,
+  maps and slices vertically into one user journey, grills concrete decision
+  boundaries and failure cases, runs a two-products check, and produces a testable
+  story with executable Given/When/Then scenarios and UAT steps. Not for pairing on
+  an agreed spec (use pairing), writing tests (use writing-failing-tests), auditing
+  tests (use test-reviewer), or trivial one-line edits.
 ---
 
 # Align
 
-Turn a rough idea into a concrete, testable contract for **one thin vertical slice**—catching ambiguity and failure cases before any code is written. Keep implementation details out until alignment is confirmed.
+Turn a rough idea, feature request, or PRD into a testable **story for one thin vertical slice**: what the product must do and why, with failure boundaries settled before any code. Keep implementation design out until the story is confirmed.
+
+Load each reference file only at the step that names it.
 
 ## Choose the lane
 
-* **Fast path:** when the change is already clear and 2–3 concrete scenarios cover it cleanly, skip the full interview. Propose the one-line goal, `AC-n` scenarios (plus any obvious missing edge and out-of-scope line), confirm, and move on.
-* **Full align path:** when the idea is fuzzy, multi-slice, or touches risky rules (auth, money, concurrency, external APIs), follow steps 1–6 below.
+* **Fast path (small clear change):** 2–3 concrete scenarios capture it and nothing is ambiguous. Load [references/template.md](references/template.md), propose the one-line goal, `AC-n` scenarios with real values, any obvious edge, and what is out of scope in chat. Confirm and move on.
+* **Full path (new product, multi-slice, team, or risky rules):** follow steps 1–7.
 
 ## 1. Inspect reality first
 
-Read existing code and `README.md` before asking questions. On an existing product, check how the journey behaves today, who depends on it, and what real data looks like. If an unknown blocks alignment (API behavior, feasibility, or a non-obvious UI flow), run a quick throwaway **spike** in a scratch directory—answer the question with a small runnable test or clickable mock, keep the learning, and discard the spike code.
+* Read the ticket, PRD, thread, `README.md`, and code before asking. Never ask what a file, page, or data sample can answer.
+* If an issue already exists in a tracker, fill it in there instead of opening a duplicate.
+* On an existing product, check how this journey behaves today, who depends on it, and what real data looks like. Existing code is context, not the spec.
+* **Spike a blocking unknown** in a scratch directory, or mock a new screen so the user reacts to a real layout. Keep the learning and discard the code. A spike that proves feasibility settles nothing else: turn the failures and thresholds it found into criteria, and still do step 4.
 
-## 2. Slice vertically
+## 2. Frame the problem
 
-Use [references/edge-cases.md](references/edge-cases.md) to keep slices thin:
+Load [references/interview.md](references/interview.md) for how to ask.
 
-* **Vertical, not horizontal:** every slice cuts across all layers to deliver one visible user outcome (never "build backend" or "build UI").
-* **Walking skeleton first:** on a new project, Slice #1 is the thinnest end-to-end pass of the main journey; order later slices by riskiest assumption first, then user value.
-* **Detail just in time:** write full scenarios only for the next slice and leave later slices as one-line draft titles until the first slice runs live.
-* **Split smells:** if a slice grows past ~5–6 scenarios or cannot be summarized as "done" in one sentence, split it.
+* Ask who, what, and why open, one question at a time, with no options or recommendation.
+* Get the last real case, what today's workaround costs, and what visible change proves this worked.
+* Ask for three ways this could go badly a month after launch before offering risks of your own.
 
-## 3. Grill for rules and edge cases
+## 3. Slice vertically
 
-Follow the interview habits and edge-case probes in [references/edge-cases.md](references/edge-cases.md):
+Load [references/slicing.md](references/slicing.md) for a PRD, a whole product, or an oversized request.
 
-* Ask **who, what, and why** open first (one question at a time, no anchoring), grounded in the last real case or current workaround; check for rule variations (same action, different outcome) and secondary side effects (notifications, logs, events, other affected roles).
-* Probe **only edges that can actually happen** here—empty/uninitialized states, resource limits, bad/corrupt input, retries/out-of-order events, concurrency, auth/OS permissions, offline/flaky links or sensors, halfway failures and post-failure state, crashes/backgrounding/power loss, clocks/watchdogs/expiry, upgrades/version skew, undo or edited/deleted parents, and unattended fail-safe recovery.
-* Batch 2–3 related edge questions with a **recommended default** worded so "yes" accepts it, stating what the alternative changes.
-* Ask *"what could go badly a month after launch?"* before finalizing.
+* Every slice delivers one outcome a user can see. On a new product, the first is the thinnest end-to-end pass of the main journey.
+* Ask *"if only some of these could ship this week, which?"* Criteria for different weeks belong in different slices.
+* Write full scenarios only for the next slice. Keep later slices as one-line titles.
 
-## 4. Draft the alignment contract
+## 4. Grill the rules
 
-Write the slice inline in chat (or as an ephemeral scratch note / PR description—let passing tests become the permanent spec instead of maintaining a drifting `SPEC.md`) using the template in [references/edge-cases.md](references/edge-cases.md):
+Do this apart from headline scope choices, so a behavioral default never hides inside a big draft. Naming a topic such as "duplicates" is not enough. Pin what happens at the edge of each rule:
 
-* **Goal:** one sentence stating who gets what outcome.
-* **Constraints (optional):** 1–4 merge-checkable limits (e.g., mobile layout, hard latency, RAM/flash cap, offline-first, no user accounts) that feed directly into `harness`.
-* **Scenarios / "done" criteria (`AC-1`, `AC-2`, …):** stable IDs with something verifiable—concrete `Given / When / Then` scenarios, a markdown table for multi-case rules, a measurable metric, or golden example outputs—covering happy path, boundaries, and failure outcomes including preserved post-failure state.
-* **Out of scope** and **Open questions (if any):** drop N/A items; never start building while an open question could still change a scenario.
+* **Matching:** what counts as the same (case, spaces, punctuation), shown with one match and one near miss, such as `C` and `C++`.
+* **Order:** what breaks a tie.
+* **Resets and retries:** what the next success gives after a failure (`pass → fail → pass`), whether a retry can be edited, and whether a pending failure blocks everything after it.
+* **Time:** which clock applies, and which moment a schedule counts from when an action is late or finishes on a retry.
+* **Outside services:** what the user sees when one is down, slow, refuses, or returns a blank field, and how long they wait.
+* **Judgment calls** (grading, ranking, generated text): how many wrong passes and wrong fails are acceptable. Then try mixed input: a right idea with a false claim beside it, and a right answer that differs from the reference.
+* **Kept state:** what survives refresh, Back, and closing the tab, and that clearing one item leaves the others alone.
+* **What you left out:** for each out-of-scope item, what happens to someone who needs it. With no delete, how is a typo or a wrong generated result put right?
 
-## 5. Run the two-products self-check
+Load [references/edge-cases.md](references/edge-cases.md) and probe only the edges that can happen here, including side effects on other people, records, and notifications.
 
-Before showing the final draft, test every scenario: **could two developers obey this text and build visibly different behavior?** Fix unquantified or time words (`fast`, `recent`, `overnight`), single examples that hide ties/ordering/caps, overloaded domain terms, leaked implementation details, and contradicting lines. Bring any remaining product ambiguities back as 1–3 batched choices.
+**How to ask:** batch 2–3 related questions. Give each a recommended answer worded so "yes" accepts it, and say what the alternative would change. Never settle a choice the user would notice without asking. End with *"what didn't I ask that I should have?"*
 
-## 6. Read back and confirm
+## 5. Draft the story
 
-Show the scenarios, constraints, and out-of-scope list and ask what is wrong or missing. Stop once read-back surfaces nothing new—or when the user asks to finalize now (listing any leftover gaps under `Open questions` with who can answer them)—then move on to designing the approach, setting up `harness` if needed, or implementing the slice.
+Load [references/template.md](references/template.md) and write the story to it. Every rule gets an example with real values, and every failure says what stays unchanged.
+
+**Never move to design, pairing, or coding while an open question could change a scenario.** Resolve it, or cut that behavior to a later slice.
+
+## 6. Check it with fresh eyes
+
+* **Your own pass:** try to invent two visibly different builds that both obey every `AC-n`, using the table in [references/template.md](references/template.md).
+* **A fresh reader, on every full-path story:** give a read-only subagent only the draft story, plus the repository path on an existing product, and none of your reasoning. Ask it: *"Name the failing tests you would write for each criterion. Wherever you would have to guess the expected result, give the question, two readings that differ, and whether the user or the builder should decide."*
+
+Fix lines the user or the code already settled. Bring the remaining product questions back as in step 4.
+
+## 7. Confirm, file, and hand off
+
+* Read back the scenarios, constraints, UAT, and out-of-scope list in plain language and ask what is wrong or missing. Stop when that turns up nothing new and `Open questions` is empty.
+* **Solo or untracked work:** keep the story in chat, or save it where asked (such as `spec.md`).
+* **Team or tracked work:** write it to the issue tracker. Keep `Draft:` on unfilled later slices and drop it on confirmed ones, link `Depends on:` and `Blocks:`, anonymize real data if people outside the team can see it, and record `Agreed:` when whoever asked signs off.
+* **Next:** offer `pairing`. If a choice that is hard to undo is still open, ask for the user's rough approach first and critique it, rather than authoring the design for them.
