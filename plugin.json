@@ -1,6 +1,6 @@
 {
   "name": "swe",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Minimal, tool-agnostic methodology and toolkit for agentic software engineering: align, pairing, and writing-failing-tests skills, fresh-context code-reviewer and test-reviewer agents, and a lean safety guard hook.",
   "license": "MIT",
   "author": {

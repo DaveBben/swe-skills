@@ -1,6 +1,6 @@
 {
   "name": "swe",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Minimal, tool-agnostic agentic software engineering toolkit: align, pairing, and writing-failing-tests skills, fresh-context code-reviewer and test-reviewer agents, and a lean safety guard hook.",
   "skills": "./skills/"
 }

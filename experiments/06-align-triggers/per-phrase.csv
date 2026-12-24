@@ -1,0 +1,76 @@
+phrase,should_load,old_loaded,new_loaded
+make the schedule page better,True,False,True
+"people keep missing their shifts, can we do something about that",True,True,True
+add notifications,True,True,True
+we need some kind of reporting,True,True,True
+"onboarding new staff is confusing, improve it",True,True,True
+make it work well on phones,True,False,False
+add search,True,False,True
+I want this to feel more like a real product,True,True,True
+"managers say the schedule is hard to read, fix that",True,False,True
+can we make it easier to fill empty shifts,True,True,True
+add shift swapping between staff,True,True,True
+let staff request time off,True,True,True
+I want managers to approve shift swaps before they happen,True,True,True
+support multiple locations,True,True,True
+add user roles and permissions,True,True,True
+we should integrate with our payroll provider,True,True,True
+let people export their hours,True,True,True
+add a dashboard for managers,True,True,True
+can you add recurring shifts,True,True,True
+add login so each person only sees their own shifts,True,False,True
+sync shifts to google calendar,True,True,True
+add overtime tracking,True,True,True
+let staff clock in and out from the app,True,False,True
+add an undo for schedule changes,True,False,True
+build an import so managers can upload a spreadsheet of shifts,True,False,True
+add shift templates,True,True,True
+email everyone their schedule each week,True,False,True
+auto-generate the schedule from who is available,True,True,True
+I have an idea: staff could bid on open shifts,True,True,True
+I want to build an app that tells me when to water my plants,True,True,True
+"thinking about a mobile app version of this, where do we start",True,True,True
+what if the app used AI to suggest who should cover a shift,True,True,True
+write a user story for copying last week's schedule,True,True,True
+help me scope labor cost tracking,True,True,True
+what edge cases am I missing for shift swaps,True,True,True
+let's figure out what holiday pay should do before we build it,True,True,True
+here's the ticket: 'As a manager I want to lock the schedule so nobody changes it late.' can you build it,True,True,True
+"split this into slices: staff profiles, certifications, expiry alerts and a compliance report",True,True,True
+"not sure how split shifts should work, can you help me think it through",True,True,True
+write acceptance criteria for a waitlist on popular shifts,True,True,True
+add a button to go back,False,False,False
+change the log format to debug,False,False,False
+set the log level to warning,False,False,False
+change the save button color to green,False,False,False
+"fix the typo in the README, it says shedule",False,False,False
+rename create_shift to add_shift everywhere,False,False,False
+sort the staff list alphabetically,False,False,False
+return a 404 instead of a 500 when the shift id doesn't exist,False,False,False
+disable the submit button while the form is submitting,False,False,False
+add a created_at timestamp column to the shifts table,False,False,False
+make the header sticky,False,False,False
+set the session timeout to 30 minutes,False,False,False
+delete the debug print in app.py,False,False,False
+add a favicon,False,False,False
+make the date column wider,False,False,False
+change 'Staff' to 'Team' in the nav,False,False,False
+add an index on shifts.day,False,False,False
+add type hints to app.py,False,False,False
+move the database path into an environment variable,False,False,False
+log the shift id when a shift gets created,False,False,False
+add a link to the staff page in the nav,False,False,False
+limit the notes field to 200 characters,False,False,False
+add placeholder text to the notes field that says Optional,False,False,False
+show 'No shifts yet' when the schedule is empty,False,False,False
+"the week view starts on Sunday, it should start on Monday",False,False,False
+run the tests,False,False,False
+why does the schedule page use week_bounds?,False,False,False
+how do I run this locally?,False,False,False
+extract the database code in app.py into db.py,False,False,False
+commit this,False,False,False
+add a .gitignore for python,False,False,False
+upgrade the dependencies,False,False,False
+write a failing test for creating a shift that ends before it starts,False,False,False
+"let's pair on the agreed story in story.md, one portion at a time",False,False,False
+review this branch before I open a PR,False,False,False

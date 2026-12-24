@@ -9,6 +9,7 @@ Each folder is one experiment on how this plugin is built. `SPEC.md` holds enoug
 | [03-held-back-tests](03-held-back-tests/) | Do tests hidden from the builder catch builds fitted to the visible ones? | No. 0 catches on 57 tasks. | Held-back tests removed. |
 | [04-bare-prompt](04-bare-prompt/) | How does a two-sentence prompt compare with the plugin's instruction files? | About the same kill rate, 56.3%, with more wrong tests. | None on its own. |
 | [05-pairing-ownership](05-pairing-ownership/) | Does pairing leave the person better able to explain and change what was built than delegating it to agents? | Proposed, not run. | — |
+| [06-align-triggers](06-align-triggers/) | Does `align` load for vague and feature-level requests and stay out of small, clear tasks? | Yes, after a new description: 74 of 75 phrases right against 66. | New description shipped in 2.2.1. |
 
 Experiments 1 to 4 ran on 2026-12-07 and 2026-12-08, on 60 real changes from SWE-bench Pro's ansible, openlibrary and qutebrowser tasks, with Sonnet at high effort as the agent under test and Opus writing answer keys and judging.
 

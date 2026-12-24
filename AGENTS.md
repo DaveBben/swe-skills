@@ -15,7 +15,7 @@
 * `plugin.json` & `hooks.json`: thin Antigravity native plugin manifest and root hook registration pointing at `./hooks/guard.py`.
 * `.codex-plugin/plugin.json` & `.agents/plugins/marketplace.json`: thin Codex plugin & marketplace manifests pointing at the repo root.
 * `package.json`: thin Pi package manifest (`"pi"`) exposing `./skills`, `./hooks/pi-guard.ts`, and both `./agents/*.md`.
-* `experiments/`: empirical studies backing this minimal design (`01`–`05`).
+* `experiments/`: empirical studies backing this minimal design (`01`–`06`).
 * `research/`: local git-ignored evidence notes.
 
 ## Rules for changes

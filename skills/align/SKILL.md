@@ -1,14 +1,18 @@
 ---
 name: align
 description: >-
-  Use first, before any design or code, when an idea, feature request, PRD, ticket,
-  or new product is fuzzy or could be built two different ways ("help me scope X",
-  "let's align on what to build", "write a story for X", "split this PRD into slices",
-  "what edge cases am I missing", "write scenarios for X"). Interviews the user and
-  produces a testable story for one thin vertical slice, with Given/When/Then
-  scenarios and failure cases. Not for building an agreed spec together (use
-  pairing), writing tests (use writing-failing-tests), auditing tests (use
-  test-reviewer), or trivial one-line edits.
+  Use first, before any design or code, whenever a request is vague or asks for a
+  feature: anything that deserves a user story. That covers new behavior with rules
+  still to settle, an open-ended improvement, a ticket, a PRD, or a new product, even
+  when it is one short line that sounds ready to build ("add wishlists", "let customers
+  leave reviews", "make checkout nicer", "write a story for X", "help me scope X",
+  "split this PRD into slices", "what edge cases am I missing"). Interviews the user
+  and produces a testable story for one thin vertical slice, with Given/When/Then
+  scenarios and failure cases. Not for a clear task with one obvious result ("rename
+  this field", "raise the upload limit to 10 MB", "add a close icon"), a bug whose
+  right behavior is known, a refactor, or a question about the code. Not for building
+  an agreed story together (use pairing), writing tests (use writing-failing-tests),
+  or auditing tests (use test-reviewer).
 ---
 
 # Align
