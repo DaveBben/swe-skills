@@ -6,7 +6,7 @@
 
 * `README.md`: the two-loop methodology (per-slice: **Align & define "done" → Design → Execute in small committed portions → Verify independently**; per-repo: **Repository harness → Ship, observe & improve**), working rules, toolkit index, and cross-harness setup.
 * `skills/align/`: canonical portable skill for story interviewing, vertical slicing/mapping, decision-boundary grilling, and two-products checks (`SKILL.md` + on-demand `references/{interview,slicing,edge-cases,template}.md`).
-* `skills/pairing/`: canonical portable skill for building an agreed spec together one behavioral portion at a time, settling choices before each portion, writing failing tests first, committing to a branch before moving to the next portion, and ending with both reviews and a merge request.
+* `skills/pairing/`: canonical portable skill for building an agreed story together one behavioral portion at a time, settling choices before each portion, writing failing tests first, committing to a branch before moving to the next portion, and ending with both reviews and a merge request.
 * `skills/writing-failing-tests/`: canonical portable skill for writing honest red-first tests (`SKILL.md` + on-demand `references/test-levels.md`).
 * `agents/code-reviewer.md`: read-only, fresh-context reviewer of the code that proves its findings or drops them. Both reviewers are slow, so they run once, when a merge request is about to be opened.
 * `agents/test-reviewer.md`: read-only, fresh-context test auditor that proves findings against plausible wrong builds or drops them.

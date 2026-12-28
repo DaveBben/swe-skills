@@ -6,7 +6,7 @@ description: >-
   criteria into tests", "write a regression test for this bug"). Covers which level
   to test at, how to write tests a wrong build can't pass, and how to check they
   fail for the right reason. Not for scoping requirements (use align), building a
-  spec together (use pairing), or auditing a finished branch's tests (use
+  story together (use pairing), or auditing a finished branch's tests (use
   test-reviewer).
 ---
 

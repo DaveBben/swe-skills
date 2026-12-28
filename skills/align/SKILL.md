@@ -30,7 +30,7 @@ Load each reference file only at the step that names it.
 
 * Read the ticket, PRD, thread, `README.md`, and code before asking. Never ask what a file, page, or data sample can answer.
 * If a tracker issue already exists, fill it in instead of opening a duplicate.
-* On an existing product, check how this journey behaves today, who depends on it, and what real data looks like. Existing code is context, not the spec.
+* On an existing product, check how this journey behaves today, who depends on it, and what real data looks like. Existing code is context, not the story.
 * **Spike a blocking unknown** in a scratch directory, or mock a new screen so the user reacts to a real layout. Keep the learning and discard the code. A spike that proves feasibility settles nothing else: turn the failures and thresholds it found into criteria, and still do step 4.
 
 ## 2. Frame the problem
@@ -78,6 +78,6 @@ Fix lines the user or the code already settled. Bring the remaining product ques
 ## 7. Confirm, file, and hand off
 
 * Read back the scenarios, constraints, UAT, and out-of-scope list in plain language and ask what is wrong or missing. Stop when that turns up nothing new and no open question is left.
-* **Solo or untracked work:** keep the story in chat, or save it where asked (such as `spec.md`).
+* **Solo or untracked work:** keep the story in chat, or save it where asked (such as `story.md`).
 * **Team or tracked work:** write it to the issue tracker. Keep `Draft:` on unfilled later slices and drop it on confirmed ones, link what it depends on and blocks, anonymize real data if people outside the team can see it, and record `Agreed:` when whoever asked signs off.
 * **Next:** offer `pairing`. If a design choice that other work will build on is still open (tables, interfaces, what goes to an outside service), ask for the user's rough approach first and critique it, rather than authoring the design for them.

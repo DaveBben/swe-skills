@@ -32,4 +32,4 @@ Use an offline eval when a criterion sets a metric threshold over a labeled samp
 * **Take thresholds from the criteria**, never from a passing run.
 * **Block degenerate classifiers:** fail with a non-zero exit code on *both* false positives and excessive false negatives—an eval that exits `0` when a model rejects every good input is broken.
 * **Exclude short-circuited inputs from model scores:** inputs rejected deterministically before the model runs (such as blank text) belong in unit tests, not in the model's denominator.
-* **Cover exact spec cases and breakouts:** include exact criterion examples, delimiter/prompt breakout attempts, and checks that every required output field (such as a failure reason) is non-empty.
+* **Cover the story's exact cases and breakouts:** include exact criterion examples, delimiter/prompt breakout attempts, and checks that every required output field (such as a failure reason) is non-empty.

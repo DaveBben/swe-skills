@@ -1,9 +1,9 @@
 ---
 name: pairing
 description: >-
-  Use when building an agreed spec, story, or feature together with the user, one
+  Use when building an agreed story or feature together with the user, one
   small portion at a time, so they stay in control and can explain the result
-  ("let's pair on this", "pair program on this spec", "build this with me", "let's
+  ("let's pair on this", "pair program on this story", "build this with me", "let's
   go one step/portion at a time"). Settles choices with the user, writes failing
   tests first, and commits each portion before starting the next. Not for scoping
   a fuzzy idea (use align), reviewing a finished branch (use code-reviewer or
@@ -12,7 +12,7 @@ description: >-
 
 # Pairing
 
-Build an agreed story (or spec) with the user one small portion at a time, so they can explain, debug, and change everything in it. Never build a whole slice in one pass.
+Build an agreed story with the user one small portion at a time, so they can explain, debug, and change everything in it. Never build a whole slice in one pass.
 
 ## 1. Set up
 

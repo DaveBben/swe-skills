@@ -29,7 +29,7 @@ Start with your rough approach (even a few lines) and have the agent critique it
 
 #### 3. Execute in small committed portions
 Build one small behavioral portion at a time—either pairing interactively or in tight red-green loops—so you always understand and trust the code.
-* **Pair by default on code you own:** load [`skills/pairing/SKILL.md`](skills/pairing/SKILL.md) to walk through ordered portions, settle choices before each portion, update the spec when rules settle, save every check as a test, and **commit each green portion to a branch before moving to the next**.
+* **Pair by default on code you own:** load [`skills/pairing/SKILL.md`](skills/pairing/SKILL.md) to walk through ordered portions, settle choices before each portion, update the story when rules settle, save every check as a test, and **commit each green portion to a branch before moving to the next**.
 * **Write honest failing tests first:** load [`skills/writing-failing-tests/SKILL.md`](skills/writing-failing-tests/SKILL.md) to protect real wiring, production defaults, non-zero state transitions, rendered UI navigation, overlapping concurrency, and crash-mid-write atomicity—and verify every test fails on its rule assertion before implementing.
 * **Keep context clean:** start a fresh session (`/clear`) for each slice—and between align/design and coding when context gets long—so stale logs don't degrade execution.
 * **Checkpoint and reset on loops:** if 2–3 fix attempts loop on the same failure, `git reset` to the last green commit and rethink fresh instead of layering patches on broken code.

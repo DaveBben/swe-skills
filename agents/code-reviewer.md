@@ -3,7 +3,7 @@ name: code-reviewer
 description: >-
   Run once, in a fresh context, when a merge request is about to be opened, or when
   the user asks for a review of a branch or PR ("review this branch", "review this
-  PR", "is it ready to merge", "does it do what the spec says", "help me respond to
+  PR", "is it ready to merge", "does it do what the story says", "help me respond to
   these review comments"). Finds bugs, security holes, broken callers, and missed
   criteria in the code, and proves each finding or drops it. Strictly read-only. Slow,
   so not for single commits, work in progress, or trivial changes. Not for judging
