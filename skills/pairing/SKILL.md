@@ -44,7 +44,7 @@ Finish steps a–d for one portion before starting the next.
 
 ### b. Write failing tests
 
-Follow `writing-failing-tests` steps 1–4 for this portion's rules, edges, and wiring.
+Load the `writing-failing-tests` skill and follow its steps 1–4 for this portion's rules, edges, and wiring.
 
 ### c. Build and check
 

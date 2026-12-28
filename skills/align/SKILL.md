@@ -23,7 +23,7 @@ Load each reference file only at the step that names it.
 
 ## Choose the lane
 
-* **Fast path (small clear change):** 2–3 concrete scenarios capture it and nothing is ambiguous. Load [references/template.md](references/template.md), propose the one-line goal, `AC-n` scenarios with real values, any obvious edge, and what is out of scope in chat. Confirm and move on.
+* **Fast path (small clear change):** 2–3 concrete scenarios capture it and nothing is ambiguous. Load [references/template.md](references/template.md), propose the one-line goal, `AC-n` scenarios with real values, any obvious edge, and what is out of scope in chat. Confirm, then hand off as in step 7.
 * **Full path (new product, multi-slice, team, or risky rules):** follow steps 1–7.
 
 ## 1. Inspect reality first
@@ -80,4 +80,4 @@ Fix lines the user or the code already settled. Bring the remaining product ques
 * Read back the scenarios, constraints, UAT, and out-of-scope list in plain language and ask what is wrong or missing. Stop when that turns up nothing new and no open question is left.
 * **Solo or untracked work:** keep the story in chat, or save it where asked (such as `story.md`).
 * **Team or tracked work:** write it to the issue tracker. Keep `Draft:` on unfilled later slices and drop it on confirmed ones, link what it depends on and blocks, anonymize real data if people outside the team can see it, and record `Agreed:` when whoever asked signs off.
-* **Next:** offer `pairing`. If a design choice that other work will build on is still open (tables, interfaces, what goes to an outside service), ask for the user's rough approach first and critique it, rather than authoring the design for them.
+* **Next:** offer `pairing`. If the user wants it built without pairing, load the `writing-failing-tests` skill before writing any code. If a design choice that other work will build on is still open (tables, interfaces, what goes to an outside service), ask for the user's rough approach first and critique it, rather than authoring the design for them.
