@@ -18,6 +18,7 @@ description: >-
 
 * Read the acceptance criteria or bug report, the code and callers you will touch, and the repo's test runner and fixtures.
 * **If a criterion is vague, contradictory, or leaves a visible outcome open** (an empty failure reason, a tie), settle it with the user before writing a test for it.
+* **Find the tests that already cover this code:** search the test suite for the function, route, table, or rule you will change, and read what those tests assert. You will extend or update them before adding new ones.
 * Take input shapes from the codebase's migrations, schemas, parsers, or recorded samples. Don't invent tidy ones.
 * Copy the layout and naming of nearby tests, not their weak assertions or heavy mocks.
 * Never touch production hosts, real credentials, or personal data.
@@ -35,6 +36,8 @@ Load [references/test-levels.md](references/test-levels.md) when the right level
 
 Before writing each test, name one wrong build it must fail, such as `>` for `>=`, a constant return, or a skipped reset. If you can't name one, strengthen the test or drop it.
 
+* **If an existing test already fails on that wrong build, don't write another.** If it covers the rule but misses your case, add the case to it. Start a new test file only for behavior no existing file covers, not for a new story or review round.
+* **Don't test that something was removed.** When a feature, flag, or setting goes, delete its tests and add none for its absence, even if a criterion says it is gone. Rules that live code follows still need tests, such as "a rejected request makes no call".
 * **Work out expected values by hand** from the criteria. Never reuse product helpers, constants, or formulas, or paste printed output. Don't assert private fields or calls between your own modules.
 * **Check everything the `Then` and the test's name claim,** both visible and saved: pending states, error text, redirects, disabled controls. A test named "moves the schedule once" that checks only the verdict says nothing about the schedule.
 * **Start from built-up state:** test a reset, or "unchanged on failure", from progress above zero, and check it both during the failure and after recovery. Starting at `0` hides a wipe.
@@ -58,6 +61,6 @@ Before writing each test, name one wrong build it must fail, such as `>` for `>=
 * **Check that the tests notice a wrong build:** run the repo's mutation tool on the changed code, and add a test for each survivor a user would notice. By hand, remove only what the tool can't reach, one piece at a time: page elements, client scripts, settings, and guards against overlapping requests. With no tool, do this for every piece you added.
 * **Save every check you ran:** turn each throwaway script, `curl`, or browser session that proved something into a test. A race you ran by hand protects nothing tomorrow.
 * **Keep every criterion tested in CI:** never leave its only test behind a skipped marker such as `slow`.
-* **Never weaken, skip, or delete a test to make code pass.** If a test contradicts the criteria, change the expectation openly and say why.
+* **Never weaken, skip, or delete a test to make code pass.** If a test contradicts the criteria, change the expectation openly and say why. Deleting the tests of a removed feature is fine.
 * **Delete template tests** that guard no product rule.
 * Run `./check`, then commit the tests and code together. Leave `test-reviewer` until the merge request.

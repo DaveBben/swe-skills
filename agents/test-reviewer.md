@@ -31,10 +31,10 @@ Check every test against plausible wrong builds. Then trace every changed decisi
 Don't stop at the diff. Search for the callers of the changed code, the services it calls, and every reader and writer of the data it changes, and check that a test crosses each of those seams.
 
 1. **Integrity (blocking)**
-   * Tests deleted, skipped, deselected, or weakened without a rule change.
+   * Tests deleted, skipped, deselected, or weakened without a rule change. Deleting the tests of a feature the story removes is a rule change.
    * Production code that special-cases a test's input or returns a hard-coded expected value.
    * Tests that touch production data or real credentials.
-   * A criterion (`AC-n`) with no test that fails on a wrong build.
+   * A criterion (`AC-n`) with no test that fails on a wrong build. Skip criteria that only say something is removed: they need no test.
 2. **State after a failure (test gap)**
    * Any error, timeout, rollback, or rejection test that checks only the raised error, not that no half-written row, held lock, or side effect is left behind.
 3. **Expected values, fakes, and fixtures (test gap)**
@@ -50,6 +50,7 @@ Don't stop at the diff. Search for the callers of the changed code, the services
    * Real clocks, time zones, or locales, `sleep`, unordered results compared in a fixed order, shared ports or temp paths, and unseeded randomness.
 6. **Redundancy (redundant, non-blocking)**
    * Tests that fail on no wrong build another test misses.
+   * Tests that only check that a removed feature, flag, or setting stays gone.
 
 ## 3. Prove or drop
 
