@@ -20,7 +20,8 @@ Agree on the problem, why it matters, **one thin vertical slice**, and **checkab
 * Grill decision boundaries inside each rule upfront—exact matching (case, spaces, punctuation), zero-item empty states, tie-breaking order, what happens after a reset/retry, time anchors, max waits/fallbacks, preserved-state scope on Back/refresh, and what is out of scope.
 * If an unknown blocks alignment (API behavior, feasibility, or a new UI flow), run a quick throwaway **spike** first—keep the answer, discard the code, and return to grilling the remaining criteria.
 * Resolve all open questions that could change a scenario before moving to design or coding.
-* Load [`skills/align/SKILL.md`](skills/align/SKILL.md) to interview in rounds, map and slice vertically, grill boundaries, and run a two-products check.
+* Before agreeing, judge 2–3 real cases yourself, including a borderline one, without seeing the agent's answer first. Saying "yes" to a recommendation is easy to do without picturing the result. Your answers become the story's examples, and then its tests.
+* Load [`skills/align/SKILL.md`](skills/align/SKILL.md) to interview in rounds, map and slice vertically, grill boundaries, judge real cases, and run a two-products check.
 
 #### 2. Design
 Start with your rough approach (even a few lines) and have the agent critique it rather than author the whole design, so the architecture stays yours to debug and evolve.
@@ -39,7 +40,7 @@ Build one small behavioral portion at a time—either pairing interactively or i
 *"The agent says it works" isn't evidence.* Escalate verification in order:
 1. **Fast deterministic checks (`./check`):** format, lint, strict types, and unit/integration tests—keep it fast (<10 s) so you run it constantly.
 2. **Browser and live check (UI or user-facing changes):** exercise the running app in a rendered browser (checking visible state, desktop + mobile viewports, and zero console/network errors), then try it live on your own device before picking the next slice.
-3. **Fresh-context reviews, once, when opening a merge request:** run [`agents/code-reviewer.md`](agents/code-reviewer.md) on the code and [`agents/test-reviewer.md`](agents/test-reviewer.md) on its tests, together and each in its own fresh context. Give them the story and the branch, never the conversation, so they judge the work by its acceptance criteria. They also trace callers, downstream services, and data contracts, because many bugs aren't visible in the diff. They are slow, so don't run them on single portions, and skip them for trivial changes. If the repo has a second-model review, it runs at this point too.
+3. **Fresh-context reviews, once, when opening a merge request:** run [`agents/code-reviewer.md`](agents/code-reviewer.md) on the code and [`agents/test-reviewer.md`](agents/test-reviewer.md) on its tests, together and each in its own fresh context. Give them the story and the branch, never the conversation, so they judge the work by its acceptance criteria. They also trace callers, downstream services, and data contracts, because many bugs aren't visible in the diff. The code reviewer also flags any new branch, validation, or abstraction that no criterion or real input needs. They are slow, so don't run them on single portions, and skip them for trivial changes. If the repo has a second-model review, it runs at this point too.
 
 ### Per-repo loop (build once, improve as you go)
 
@@ -81,7 +82,7 @@ Only the pieces that earn their keep:
 | **Skill 1: Align** | [skills/align/SKILL.md](skills/align/SKILL.md) | Interview in rounds, map & slice vertically, grill decision boundaries & failure cases, and verify scenarios with a two-products check |
 | **Skill 2: Pairing** | [skills/pairing/SKILL.md](skills/pairing/SKILL.md) | Build together one small behavioral portion at a time, settling choices and committing each green portion to a branch before moving on |
 | **Skill 3: Writing failing tests** | [skills/writing-failing-tests/SKILL.md](skills/writing-failing-tests/SKILL.md) | Write honest red-first tests that protect wiring, defaults, non-zero state transitions, UI navigation, concurrency, and atomicity |
-| **Agent: Code reviewer** | [agents/code-reviewer.md](agents/code-reviewer.md) | Fresh-context, read-only review of the code for bugs, security holes, broken callers, and missed criteria, before a merge request |
+| **Agent: Code reviewer** | [agents/code-reviewer.md](agents/code-reviewer.md) | Fresh-context, read-only review of the code for bugs, security holes, broken callers, missed criteria, and excess code, before a merge request |
 | **Agent: Test reviewer** | [agents/test-reviewer.md](agents/test-reviewer.md) | Fresh-context, read-only audit of whether tests actually fail on wrong builds, before a merge request |
 | **Hook: Safety guard** | [hooks/guard.py](hooks/guard.py) | Optional workflow rail blocking force-push to `main`, `git add -A/.`, `--no-verify`, secret edits, and destructive infra commands (with thin shims for Pi and OpenCode) |
 

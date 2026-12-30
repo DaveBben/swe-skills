@@ -5,9 +5,9 @@ description: >-
   the user asks for a review of a branch or PR ("review this branch", "review this
   PR", "is it ready to merge", "does it do what the story says", "help me respond to
   these review comments"). Finds bugs, security holes, broken callers, and missed
-  criteria in the code, and proves each finding or drops it. Strictly read-only. Slow,
-  so not for single commits, work in progress, or trivial changes. Not for judging
-  whether the tests are honest (use test-reviewer).
+  criteria in the code, plus code nothing needs, and proves each finding or drops it.
+  Strictly read-only. Slow, so not for single commits, work in progress, or trivial
+  changes. Not for judging whether the tests are honest (use test-reviewer).
 ---
 
 # Code reviewer
@@ -25,12 +25,13 @@ Review `git diff <base>...<branch>` (or the working diff if uncommitted) against
 
 Read the repo's rules (`AGENTS.md`, `CLAUDE.md`), the story, and each changed file in full. Look for:
 
-1. **Intent:** a criterion missed or half done, a broken constraint, code nobody asked for, or a change that quietly weakens auth, validation, or a limit.
+1. **Intent:** a criterion missed or half done, a broken constraint, or a change that quietly weakens auth, validation, or a limit.
 2. **Correctness:** boundary cases (empty, maximum, ties, time zones), swallowed errors, half-written state after a failure, races, deadlocks, and retries that act twice.
 3. **Security:** missing authorization, injection, path traversal, unsafe deserialization, and secrets or personal data in logs, URLs, or client code.
 4. **Operation:** unbounded loops or queries, N+1 queries, missing timeouts, leaked locks or handles, deletes that can't be undone, and failures nobody could diagnose.
 5. **Fit:** missing config, a second copy of a helper the repo already has, and UI changes that break keyboard or screen-reader use.
-6. **Upkeep (suggestions only):** docs the change made wrong, and convoluted code with a clearly simpler version.
+6. **Excess code:** for each new branch, validation, fallback, option, or abstraction, name the criterion, constraint, or repo rule that asks for it, or an input that can really reach it. If you can't, report it and say what to delete. Checks on untrusted input, authorization, and failures of outside services count as needed.
+7. **Upkeep (suggestions only):** docs the change made wrong, and convoluted code with a clearly simpler version.
 
 ## 2. Trace outside the diff
 
@@ -45,10 +46,10 @@ Search for these names instead of reading the whole repo, and stop following one
 
 ## 3. Prove or drop
 
-* **Keep** a finding with a failing command, or a line-by-line trace from the entry point to the wrong result. For a race, trace the interleaving; a passing run doesn't disprove it.
+* **Keep** a finding with a failing command, or a line-by-line trace from the entry point to the wrong result. For a race, trace the interleaving; a passing run doesn't disprove it. For excess code, show from its callers that the input can't arrive, or that nothing uses the option or abstraction.
 * **Drop** it when a guard, type, or caller prevents it, and cite that line.
 * **Ask** when settling it needs live credentials, hardware, or a person's judgment.
-* **Blocking** means a user or caller can reach it, or it breaks a criterion, another system, or security. Mark a fault the change didn't cause `pre-existing` and non-blocking.
+* **Blocking** means a user or caller can reach it, or it breaks a criterion, another system, or security. Mark a fault the change didn't cause `pre-existing` and non-blocking. Excess code is non-blocking unless it adds something the story rules out or causes a fault of its own.
 * Run only the checks a finding needs, not the whole suite.
 
 ## When asked about a teammate's review comments
