@@ -23,8 +23,8 @@ Load each reference file only at the step that names it.
 
 ## Choose the lane
 
-* **Fast path (small clear change):** 2–3 concrete scenarios capture it and nothing is ambiguous. Load [references/template.md](references/template.md), propose the one-line goal, `AC-n` scenarios with real values, any obvious edge, and what is out of scope in chat. Confirm, then hand off as in step 7.
-* **Full path (new product, multi-slice, team, or risky rules):** follow steps 1–7.
+* **Fast path (small clear change):** 2–3 concrete scenarios capture it and nothing is ambiguous. Load [references/template.md](references/template.md), propose the one-line goal, `AC-n` scenarios with real values, any obvious edge, and what is out of scope in chat. If a rule decides which items match, qualify, or rank, do step 5 first. Confirm, then hand off as in step 8.
+* **Full path (new product, multi-slice, team, or risky rules):** follow steps 1–8.
 
 ## 1. Inspect reality first
 
@@ -62,20 +62,31 @@ Then load [references/edge-cases.md](references/edge-cases.md) and probe only th
 
 **How to ask:** send 2–3 related questions per message, and hold back any that depend on an unsettled answer. Give each a recommended answer worded so "yes" accepts it, and say what the alternative would change. Show the case where the choice bites: *"if we ignore punctuation, `C` and `C++` collide. Still ignore it?"* Never settle a choice the user would notice without asking. End with *"what didn't I ask that I should have?"*
 
-## 5. Draft the story
+## 5. Have the user judge real cases
+
+A "yes" to your recommendation doesn't show that the user pictured the result. Before drafting, test the rules on 2–3 real cases:
+
+* **Pick them from real data:** one ordinary case and at least one borderline case where a plausible reading of the rules gives a different result. On a new product, use the user's last real case or spike output. If you have to invent one, say so.
+* **Ask before you answer:** show only the facts of each case and ask what should happen, and where the user would see it. Don't give a recommendation, a hint, or what the rules say yet. This is the one exception to step 4's recommended answers.
+* **Then compare:** show what the agreed rules, and today's product if it has this journey, would do with each case. Where that differs from the user's answer, settle which is right and fix the rule. If the user isn't sure, the rule isn't settled, so go back to step 4.
+* **Keep the answers:** each case becomes an `AC-n` example with its real values, so it ends up as a test.
+
+Skip this only when no rule leaves room for a different result, and say that you skipped it.
+
+## 6. Draft the story
 
 Load [references/template.md](references/template.md) and write the story to it.
 
 **Never move to design or coding while an open question could change a scenario.** Resolve it, or cut that behavior to a later slice.
 
-## 6. Check it with fresh eyes
+## 7. Check it with fresh eyes
 
 * **Two-products check:** for each `AC-n`, try to invent two visibly different builds that both obey it, going back through the step 4 list. Also look for words with two meanings, contradictions, implementation details, and rules the user never confirmed.
 * **Fresh reader:** give a read-only subagent only the draft story, plus the repository path on an existing product, and none of your reasoning. Ask it: *"Name the failing tests you would write for each criterion. Wherever you would have to guess the expected result, give the question, two readings that differ, and whether the user or the builder should decide."*
 
 Fix lines the user or the code already settled. Bring the remaining product questions back as in step 4.
 
-## 7. Confirm, file, and hand off
+## 8. Confirm, file, and hand off
 
 * Read back the scenarios, constraints, UAT, and out-of-scope list in plain language and ask what is wrong or missing. Stop when that turns up nothing new and no open question is left.
 * **Solo or untracked work:** keep the story in chat, or save it where asked (such as `story.md`).
